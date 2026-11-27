@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.16 秒
-      CPU 时间          0.10 秒
+      实际时间          0.29 秒
+      CPU 时间          0.23 秒
       
 1          /*===============================================================================
 2           * dir_attr_err_02.sas - Negative test: DIR= does not exist
@@ -50,13 +50,13 @@ NOTE: “SAS 初始化”所用时间:
 479        %qc_abort_marker;
 #####QC_ABORT_MARKER n=1
 480        %dir_attr(dir=&_QCQC_.\no_such_dir_xyz,attr=NMEMS);
-ERROR: Directory C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\no_such_dir_xyz not exist.
+ERROR: Directory C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\no_such_dir_xyz not exist.
 ERROR: 已通过 %ABORT CANCEL 语句取消执行。
 NOTE: 由于收到 CANCEL 请求，SAS 系统已停止处理。
 ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.17 秒
-      CPU 时间          0.14 秒
+      实际时间          0.32 秒
+      CPU 时间          0.26 秒
       

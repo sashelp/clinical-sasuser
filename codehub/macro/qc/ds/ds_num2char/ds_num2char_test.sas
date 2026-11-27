@@ -175,6 +175,11 @@ run;
 %ds_num2char(data=n2c10,out=qcwork.n2c10out,var=n);
 %qc_expect_var(ds=qcwork.n2c10out, var=n, type=C, desc=C10 libname out n char);
 %qc_expect_ds(ds=qcwork.n2c10out, desc=C10 libname out exists);
+/* cleanup: do not leave the permanent output in qc/_results */
+proc datasets lib=qcwork nolist nowarn;
+  delete n2c10out;
+quit;
+libname qcwork clear;
 
 /*----------------------------------------------------------------------------
  * CASE 11 : empty dataset (0 obs) structure-only conversion

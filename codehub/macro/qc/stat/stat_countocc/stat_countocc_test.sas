@@ -524,6 +524,11 @@ libname qcstat "&_QCRES_.";
 %qc_expect_ds(ds=qcstat.sc_lib, desc=C14 library qualified output exists);
 %qc_expect_var(ds=qcstat.sc_lib, var=ns1, type=N, desc=C14 library qualified output structure);
 %qc_expect_nobs(ds=qcstat.sc_lib, expect=4, desc=C14 library qualified output rows);
+/* cleanup: do not leave the permanent output in qc/_results */
+proc datasets lib=qcstat nolist nowarn;
+  delete sc_lib;
+quit;
+libname qcstat clear;
 
 /*----------------------------------------------------------------------------
  * CASE 15 : denominator level order does not change the class mapping

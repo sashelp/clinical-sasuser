@@ -507,6 +507,10 @@ libname qcstat "&_QCRES_.";
 %qc_expect_ds(ds=qcstat.stat_summaryn_o19, desc=C19 output created in permanent library);
 %qc_expect_nobs(ds=qcstat.stat_summaryn_o19, expect=5, desc=C19 permanent output rows);
 %_qc_rows(ds=qcstat.stat_summaryn_o19, where=%str(_statidx_=2 and trt99='20.0(6.63)' and trt1='14.0(3.16)'), expect=1, desc=C19 permanent output values);
+/* cleanup: do not leave the permanent output in qc/_results */
+proc datasets lib=qcstat nolist nowarn;
+  delete stat_summaryn_o19;
+quit;
 libname qcstat clear;
 
 /*----------------------------------------------------------------------------

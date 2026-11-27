@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.14 秒
+      实际时间          0.44 秒
+      CPU 时间          0.32 秒
       
 1          /*===============================================================================
 2           * sdtm_fulldomain_bug_chidvar.sas - Bug regression: character IDVAR fails
@@ -66,13 +66,13 @@ NOTE: “SAS 初始化”所用时间:
 659          length usubjid $10 aeterm $20 aespid $8;
 660          usubjid='S01'; aeseq=1; aeterm='Headache'; aespid='1'; output;
 661          usubjid='S01'; aeseq=2; aeterm='Nausea'; aespid='2'; output;
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 662        run;
 
 NOTE: 数据集 WORK.BUG_AE 有 2 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -86,7 +86,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 数据集 WORK.BUG_SUPP_AE 有 1 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 669        
@@ -97,7 +97,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.BUG_SUPP_AE. 读取了 1 个观测
 NOTE: 数据集 WORK.SDTM_FULLDOMAIN1 有 1 个观测和 6 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -128,16 +128,16 @@ NOTE: 从数据集 WORK.SDTM_FULLDOMAIN1. 读取了 1 个观测
 NOTE: 数据集 WORK.BUG_FULL 有 2 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 正在删除 WORK.SDTM_FULLDOMAIN1 (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
-      实际时间          0.02 秒
-      CPU 时间          0.01 秒
+      实际时间          0.09 秒
+      CPU 时间          0.06 秒
       
 
 672        options obs=max;
@@ -155,6 +155,6 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.27 秒
-      CPU 时间          0.21 秒
+      实际时间          0.69 秒
+      CPU 时间          0.54 秒
       

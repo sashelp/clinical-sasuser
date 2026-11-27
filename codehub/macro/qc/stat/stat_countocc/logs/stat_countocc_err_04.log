@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.15 秒
-      CPU 时间          0.09 秒
+      实际时间          0.29 秒
+      CPU 时间          0.26 秒
       
 1          /*==============================================================================
 2           * stat_countocc_err_04.sas - Negative test: DENOM= empty
@@ -65,11 +65,11 @@ ERROR: Parameter DENOM= not specified.
 ERROR: 已通过 %ABORT CANCEL 语句取消执行。
 NOTE: 由于收到 CANCEL 请求，SAS 系统已停止处理。
 ERROR: 打印以下页时出错: 1.
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.17 秒
-      CPU 时间          0.09 秒
+      实际时间          0.33 秒
+      CPU 时间          0.29 秒
       

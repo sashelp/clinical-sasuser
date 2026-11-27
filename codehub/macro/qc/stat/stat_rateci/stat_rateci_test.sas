@@ -395,6 +395,11 @@ libname qcstat "&_QCRES_.";
 %qc_expect_ds(ds=qcstat.rateci_lib, desc=C14 library qualified output exists);
 %qc_expect_nobs(ds=qcstat.rateci_lib, expect=4, desc=C14 library qualified output rows);
 %qc_expect_var(ds=qcstat.rateci_lib, var=_prop_, type=N, desc=C14 output structure kept);
+/* cleanup: do not leave the permanent output in qc/_results */
+proc datasets lib=qcstat nolist nowarn;
+  delete rateci_lib;
+quit;
+libname qcstat clear;
 
 /*----------------------------------------------------------------------------
  * CASE 15 : DEBUG= keeps or deletes the intermediate datasets

@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.13 秒
+      实际时间          0.35 秒
+      CPU 时间          0.32 秒
       
 1          /*==============================================================================
 2           * ds_num2char_err_05.sas - Negative test: VAR= points to a character variable
@@ -45,8 +45,8 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.N2CE5 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 573        %qc_begin(prog=ds_num2char_err_05, macro=ds_num2char);
@@ -64,8 +64,8 @@ ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
-      实际时间          0.17 秒
-      CPU 时间          0.13 秒
+      实际时间          0.40 秒
+      CPU 时间          0.39 秒
       

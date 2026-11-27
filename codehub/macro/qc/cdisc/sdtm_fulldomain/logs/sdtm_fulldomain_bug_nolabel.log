@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.19 秒
-      CPU 时间          0.17 秒
+      实际时间          0.52 秒
+      CPU 时间          0.45 秒
       
 1          /*===============================================================================
 2           * sdtm_fulldomain_bug_nolabel.sas - Bug regression: SUPP QVAL without a label
@@ -66,7 +66,7 @@ NOTE: “SAS 初始化”所用时间:
 659        data bug_lb;
 660          length usubjid $10 lbcat $8 lbtestcd $8 lborres $10;
 661          usubjid='S01'; lbseq=1; lbcat='CHEM'; lbtestcd='ALT'; lborres='10'; output;
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 662          usubjid='S01'; lbseq=2; lbcat='CHEM'; lbtestcd='AST'; lborres='20'; output;
 663          usubjid='S02'; lbseq=1; lbcat='HEMA'; lbtestcd='HGB'; lborres='13'; output;
@@ -74,7 +74,7 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.BUG_LB 有 3 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
@@ -101,12 +101,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.BUG_SUPP_NOLABEL. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_FULLDOMAIN1 有 3 个观测和 5 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.02 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -114,8 +114,8 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.SDTM_FULLDOMAIN1. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_FULLDOMAIN1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -134,14 +134,14 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 
 
 NOTE: 正在删除 WORK.SDTM_FULLDOMAIN1 (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-      实际时间          0.02 秒
-      CPU 时间          0.03 秒
+      实际时间          0.04 秒
+      CPU 时间          0.04 秒
       
 
 676        options obs=max;
@@ -161,6 +161,6 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.31 秒
-      CPU 时间          0.24 秒
+      实际时间          0.76 秒
+      CPU 时间          0.68 秒
       

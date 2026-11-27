@@ -1,11 +1,11 @@
 ﻿SAS Macro Acceptance Test Summary
-Generated : 2026-11-09 14:06:34
-Total tests: 222   PASS: 206   FAIL: 0   ERROR: 0   DEFECT: 1   FIXED: 15
+Generated : 2026-11-27 12:07:06
+Total tests: 240   PASS: 221   FAIL: 0   ERROR: 0   DEFECT: 1   FIXED: 18
 
 Macro Summary
 THEME        MACRO            POSITIVE   NEGATIVE               BUG_TRACK        VERDICT
 -----        -----            --------   --------               --------         -------
-cdisc        sdtm_epoch       PASS       11/11 PASS             0 DEFECT, 1 FIXED PASS
+cdisc        sdtm_epoch       PASS       13/13 PASS             0 DEFECT, 3 FIXED PASS
 cdisc        sdtm_fulldomain  PASS       7/7 PASS               0 DEFECT, 2 FIXED PASS
 cdisc        sdtm_lobxfl      PASS       18/18 PASS             0 DEFECT, 1 FIXED PASS
 dir          dir_attr         PASS       6/6 PASS               -                PASS
@@ -13,6 +13,7 @@ dir          dir_exist        PASS       1/1 PASS               -               
 dir          dir_memlist      PASS       8/8 PASS               0 DEFECT, 1 FIXED PASS
 ds           ds_attr          PASS       4/4 PASS               -                PASS
 ds           ds_num2char      PASS       8/8 PASS               -                PASS
+ds           ds_splitvar      PASS       9/9 PASS               0 DEFECT, 1 FIXED PASS
 ds           ds_varlist       PASS       5/5 PASS               -                PASS
 ds           ds_zipvarlen     PASS       4/4 PASS               0 DEFECT, 1 FIXED PASS
 file         file_attr        PASS       3/3 PASS               -                PASS
@@ -20,8 +21,8 @@ lib          lib_memlist      PASS       4/4 PASS               0 DEFECT, 1 FIXE
 lib          lib_zipvarlen    PASS       5/5 PASS               0 DEFECT, 1 FIXED PASS
 stat         stat_countocc    PASS       17/17 PASS             -                PASS
 stat         stat_rateci      PASS       20/20 PASS             0 DEFECT, 4 FIXED PASS
-stat         stat_summaryc    PASS       19/19 PASS             1 DEFECT, 2 FIXED DEFECT
-stat         stat_summaryn    PASS       19/19 PASS             0 DEFECT, 1 FIXED PASS
+stat         stat_summaryc    PASS       21/21 PASS             1 DEFECT, 2 FIXED DEFECT
+stat         stat_summaryn    PASS       20/20 PASS             0 DEFECT, 1 FIXED PASS
 var          var_attr         PASS       4/4 PASS               -                PASS
 var          var_coexist      PASS       8/8 PASS               -                PASS
 var          var_exist        PASS       7/7 PASS               -                PASS
@@ -29,7 +30,9 @@ var          var_nlevel       PASS       7/7 PASS               -               
 
 STATUS   KIND            FILE                                                 DESCRIPTION                                                                    NCASE    NFAIL    DETAIL                                         REVISION
 ------   ------------    ----                                                 -----------                                                                    -----    -----    -------                                        --------
-FIXED    bug-regression  cdisc\sdtm_epoch\sdtm_epoch_bug_gatevar.sas          Bug regression: mapping gated on hard-coded VSDTC                              0        0        defect no longer reproduces (test now PASSES)  已修正 2026-11-09：第 61 行匹配门控改为 if &dtc.^=''，不再依赖 VSDTC；缺陷回归保留
+FIXED    bug-regression  cdisc\sdtm_epoch\sdtm_epoch_bug_gatevar.sas          Bug regression: mapping gated on hard-coded VSDTC                              0        0        defect no longer reproduces (test now PASSES)  VSDTC 门控缺陷已于 2026-11-09 修复，保留回归
+FIXED    bug-regression  cdisc\sdtm_epoch\sdtm_epoch_bug_trtepochdefault.sas  Bug regression: TRTEPOCH= documented default                                   0        0        defect no longer reproduces (test now PASSES)  TRTEPOCH= 默认值 "TREATMENT" 已于 2026-11-09 补齐，保留回归
+FIXED    bug-regression  cdisc\sdtm_epoch\sdtm_epoch_bug_trtstale.sas         Bug regression: stale TRT values when unmatched                                0        0        defect no longer reproduces (test now PASSES)  TRT 分支残留值已于 2026-11-09 修正（循环结束后统一 call missing），保留回归
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_01.sas               Negative test: DATA= empty                                                     1        0                                                       -
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_02.sas               Negative test: DATA= dataset does not exist                                    1        0                                                       -
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_03.sas               Negative test: SE= empty                                                       1        0                                                       -
@@ -41,7 +44,9 @@ PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_08.sas               Ne
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_09.sas               Negative test: SE= has 0 observations                                          1        0                                                       -
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_10.sas               Negative test: DATA= and SE= are the same dataset                              1        0                                                       -
 PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_11.sas               Negative test: DTC= empty                                                      1        0                                                       -
-PASS     positive        cdisc\sdtm_epoch\sdtm_epoch_test.sas                 Positive (functional) acceptance tests                                         11       0                                                       -
+PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_12.sas               Negative test: TRTEPOCH= empty                                                 1        0                                                       -
+PASS     negative        cdisc\sdtm_epoch\sdtm_epoch_err_13.sas               Negative test: TRTEPOCH= not quoted                                            1        0                                                       -
+PASS     positive        cdisc\sdtm_epoch\sdtm_epoch_test.sas                 Positive (functional) acceptance tests                                         16       0                                                       -
 FIXED    bug-regression  cdisc\sdtm_fulldomain\sdtm_fulldomain_bug_chidvar.sas Bug regression: character IDVAR fails                                          0        0        defect no longer reproduces (test now PASSES)  dev/cdisc/sdtm_fulldomain.sas: 先判断父域 IDVAR 变量类型；字符型 IDVAR 不应 input(idvarval,best.) 转成数值键
 FIXED    bug-regression  cdisc\sdtm_fulldomain\sdtm_fulldomain_bug_nolabel.sas Bug regression: SUPP QVAL without a label                                      0        0        defect no longer reproduces (test now PASSES)  dev/cdisc/sdtm_fulldomain.sas: 合并前按元数据判断 _LABEL_ 是否存在再决定 drop（QVAL 无标签时 PROC TRANSPOSE 不生成 _LABEL_）
 PASS     negative        cdisc\sdtm_fulldomain\sdtm_fulldomain_err_01.sas     Negative test: DOMAIN= empty                                                   1        0                                                       -
@@ -105,6 +110,17 @@ PASS     negative        ds\ds_num2char\ds_num2char_err_06.sas                Ne
 PASS     negative        ds\ds_num2char\ds_num2char_err_07.sas                Negative test: MISSING= invalid value                                          1        0                                                       -
 PASS     negative        ds\ds_num2char\ds_num2char_err_08.sas                Negative test: SAS view passed as DATA=                                        1        0                                                       -
 PASS     positive        ds\ds_num2char\ds_num2char_test.sas                  Positive (functional) acceptance tests                                         14       0                                                       -
+FIXED    bug-regression  ds\ds_splitvar\ds_splitvar_bug_tempdel.sas           Bug regression: user WORK datasets deleted                                     0        0        defect no longer reproduces (test now PASSES)  -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_01.sas                Negative test: DATA= empty                                                     1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_02.sas                Negative test: DATA= dataset does not exist                                    1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_03.sas                Negative test: OUT= empty                                                      1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_04.sas                Negative test: LEADINGSPACE= invalid value                                     1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_05.sas                Negative test: NAMEMAXLEN= below 8                                             1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_06.sas                Negative test: NAMEMAXLEN= above 32                                            1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_07.sas                Negative test: VAR= variable does not exist                                    1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_08.sas                Negative test: VAR= variable is numeric                                        1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_09.sas                Negative test: VAR= empty                                                      1        0                                                       -
+PASS     positive        ds\ds_splitvar\ds_splitvar_test.sas                  Positive (functional) acceptance tests                                         15       0                                                       -
 PASS     negative        ds\ds_varlist\ds_varlist_err_01.sas                  Negative test: DATA= empty                                                     1        0                                                       -
 PASS     negative        ds\ds_varlist\ds_varlist_err_02.sas                  Negative test: dataset not exist                                               1        0                                                       -
 PASS     negative        ds\ds_varlist\ds_varlist_err_03.sas                  Negative test: TYPE= invalid value                                             1        0                                                       -
@@ -199,7 +215,9 @@ PASS     negative        stat\stat_summaryc\stat_summaryc_err_16.sas          Ne
 PASS     negative        stat\stat_summaryc\stat_summaryc_err_17.sas          Negative test: BY= variable does not exist                                     1        0                                                       -
 PASS     negative        stat\stat_summaryc\stat_summaryc_err_18.sas          Negative test: CLASS= variable does not exist                                  1        0                                                       -
 PASS     negative        stat\stat_summaryc\stat_summaryc_err_19.sas          Negative test: DEBUG= invalid value with TEST=CHISQ                            1        0                                                       -
-PASS     positive        stat\stat_summaryc\stat_summaryc_test.sas            Positive (functional) acceptance tests                                         21       0                                                       -
+PASS     negative        stat\stat_summaryc\stat_summaryc_err_20.sas          Negative test: TOTCLASSLAB= not quoted                                         1        0                                                       -
+PASS     negative        stat\stat_summaryc\stat_summaryc_err_21.sas          Negative test: TOTLEVELLAB= not quoted                                         1        0                                                       -
+PASS     positive        stat\stat_summaryc\stat_summaryc_test.sas            Positive (functional) acceptance tests                                         22       0                                                       -
 FIXED    bug-regression  stat\stat_summaryn\stat_summaryn_bug_gmlabel.sas     Bug regression: GM_LCLM and GM_UCLM expose internal variable names as labels   0        0        defect no longer reproduces (test now PASSES)  dev/stat/stat_summaryn.sas: LABEL 语句为 __stat_gm_lclm 与 __stat_gm_uclm 补标签（如 GM 95% CI Lower / Upper）
 PASS     negative        stat\stat_summaryn\stat_summaryn_err_01.sas          Negative test: DATA= not specified                                             1        0                                                       -
 PASS     negative        stat\stat_summaryn\stat_summaryn_err_02.sas          Negative test: input dataset does not exist                                    1        0                                                       -
@@ -220,7 +238,8 @@ PASS     negative        stat\stat_summaryn\stat_summaryn_err_16.sas          Ne
 PASS     negative        stat\stat_summaryn\stat_summaryn_err_17.sas          Negative test: BY= variable does not exist                                     1        0                                                       -
 PASS     negative        stat\stat_summaryn\stat_summaryn_err_18.sas          Negative test: CLASS= contains more than one variable                          1        0                                                       -
 PASS     negative        stat\stat_summaryn\stat_summaryn_err_19.sas          Negative test: CLASS= variable does not exist                                  1        0                                                       -
-PASS     positive        stat\stat_summaryn\stat_summaryn_test.sas            Positive (functional) acceptance tests                                         26       0                                                       -
+PASS     negative        stat\stat_summaryn\stat_summaryn_err_20.sas          Negative test: TOTCLASSLAB= not quoted                                         1        0                                                       -
+PASS     positive        stat\stat_summaryn\stat_summaryn_test.sas            Positive (functional) acceptance tests                                         27       0                                                       -
 PASS     negative        var\var_attr\var_attr_err_01.sas                     Negative test: variable does not exist in DATA=                                1        0                                                       -
 PASS     negative        var\var_attr\var_attr_err_02.sas                     Negative test: ATTR= empty                                                     1        0                                                       -
 PASS     negative        var\var_attr\var_attr_err_03.sas                     Negative test: ATTR= invalid value                                             1        0                                                       -

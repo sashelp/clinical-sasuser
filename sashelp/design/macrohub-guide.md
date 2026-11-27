@@ -13,10 +13,10 @@
 ```
 sashelp/
 ├─ index.html                     # 站点首页（SAS/HELP）
-├─ site.json                      # 全站唯一事实源：分类、条目、页头链接
 ├─ build/
 │  └─ build.ps1                   # 构建与校验脚本
 ├─ assets/
+│  ├─ site.json                   # 全站唯一事实源：分类、条目、页头链接
 │  ├─ base.css                    # 公共骨架：页头、导航、内容区、代码块、表格
 │  ├─ macrohub.css                # 宏程序库差异样式
 │  ├─ macrohub_copy.js            # 自动为代码块添加“复制”按钮

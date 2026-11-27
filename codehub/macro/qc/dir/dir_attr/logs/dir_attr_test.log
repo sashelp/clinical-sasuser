@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.12 秒
+      实际时间          0.28 秒
+      CPU 时间          0.26 秒
       
 1          /*===============================================================================
 2           * dir_attr_test.sas - Positive (functional) acceptance tests
@@ -54,6 +54,20 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
       CPU 时间          0.00 秒
       
 
@@ -66,8 +80,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
       CPU 时间          0.00 秒
       
 
@@ -90,26 +102,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f1.txt" 
+      是:
       
-
-
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f1.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f1.txt,
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f1
+      .txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f1.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f1.txt" 
+      中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -118,14 +123,21 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f2.sas" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f2.sas,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f2.sas" 
+      是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f2
+      .sas,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\f2.sas" 中。
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\f2.sas" 
+      中。
       最小记录长度是 15。
       最大记录长度是 15。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -134,16 +146,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f3.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f3.txt,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub1\f3.txt
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\su
+      b1\f3.txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f3.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub1\f3.txt
+      " 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -152,14 +167,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f4.log" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f4.log,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub1\f4.log
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\su
+      b1\f4.log,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub1\f4.log" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub1\f4.log
+      " 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -168,30 +188,42 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub2\f5.csv" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub2\f5.csv,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub2\f5.csv
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\su
+      b2\f5.csv,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d1\sub2\f5.csv" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d1\sub2\f5.csv
+      " 中。
       最小记录长度是 13。
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d2\f6.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d2\f6.txt,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d2\f6.txt" 
+      是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d2\f6
+      .txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分44秒,
-      创建时间=2026年11月09日 14时04分44秒
+      上次修改时间=2026年11月27日 12时04分07秒,
+      创建时间=2026年11月27日 12时04分07秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_attr_test_10348\d2\f6.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_attr_test_24296\d2\f6.txt" 
+      中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -202,8 +234,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 584        
 585        %qc_begin(prog=dir_attr_test, macro=dir_attr);
 #####QC_BEGIN prog=dir_attr_test macro=dir_attr
-4                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
 586        
 587        /*----------------------------------------------------------------------------
 588         * CASE 1 : NMEMS of sandbox d1 equals 4
@@ -240,6 +270,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 612        %let _r=%dir_attr(dir=&_QCSB_D1_.,attr=DIRECTORY);
 613        %qc_check_eq(actual=&_r., expect=&_QCSB_D1_., desc=C4 d1 full path returned);
 #####QC_PASS n=4 desc=C4 d1 full path returned
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
 614        
 615        /*----------------------------------------------------------------------------
 616         * CASE 5 : ATTR value is case-insensitive
@@ -270,8 +302,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 635        %let _r=%dir_attr(dir=&_QCSB_D1S1_.,attr=NMEMS);
 636        %qc_check_eq(actual=&_r., expect=2, desc=C7 sub1 has 2 members);
 #####QC_PASS n=7 desc=C7 sub1 has 2 members
-5                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
 637        
 638        /*----------------------------------------------------------------------------
 639         * CASE 8 : NMEMS of an empty directory equals 0
@@ -307,6 +337,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.19 秒
-      CPU 时间          0.15 秒
+      实际时间          0.37 秒
+6                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
+      CPU 时间          0.34 秒
       

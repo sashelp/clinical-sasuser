@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.12 秒
+      实际时间          0.35 秒
+      CPU 时间          0.32 秒
       
 1          /*==============================================================================
 2           * var_coexist_test.sas - Positive (functional) acceptance tests
@@ -60,13 +60,13 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.VC1 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
 454        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w), expect=1,
 455          desc=C1 all exist BOOLEAN=1);
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 #####QC_PASS n=1 desc=C1 all exist BOOLEAN=1
 456        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,resulttype=boolean), expect=1,
@@ -134,7 +134,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 #####QC_PASS n=6 desc=C6 uppercase names BOOLEAN=1
 504        
 505        /*----------------------------------------------------------------------------
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 506         * CASE 7 : single variable
 507         *--------------------------------------------------------------------------*/
@@ -155,7 +155,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 518        libname qcwork "&_QCRES_.";
 NOTE: 已成功分配逻辑库引用名“QCWORK”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_results
+       物理名: C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_results
 519        data qcwork.vc8;
 520          a=1; b=2;
 521        run;
@@ -172,84 +172,97 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 524        %qc_check_eq(actual=%var_coexist(data=qcwork.vc8,var=b c), expect=0,
 525          desc=C8 libname dataset missing one);
 #####QC_PASS n=8 desc=C8 libname dataset missing one
-526        
-527        /*----------------------------------------------------------------------------
-528         * CASE 9 : DATA= with dataset options e.g. (keep=)  -> first token before '('
-529         *--------------------------------------------------------------------------*/
-530        %qc_case(desc=9 dataset with member-options syntax);
-#####QC_CASE n=9 desc=9 dataset with member-options syntax
-531        %qc_check_eq(actual=%var_coexist(data=vc1(keep=x y),var=x y), expect=1,
-532          desc=C9 keep option subset all exist);
-#####QC_PASS n=9 desc=C9 keep option subset all exist
-533        %qc_check_eq(actual=%var_coexist(data=vc1(keep=x),var=x z), expect=0,
-534          desc=C9 keep option subset missing z);
-#####QC_PASS n=9 desc=C9 keep option subset missing z
-535        
-536        /*----------------------------------------------------------------------------
-537         * CASE 10 : RESULTTYPE value-case insensitivity
-538         *--------------------------------------------------------------------------*/
-539        %qc_case(desc=10 resulttype case-insensitive);
-#####QC_CASE n=10 desc=10 resulttype case-insensitive
-540        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y,resulttype=BOOLean), expect=1,
-541          desc=C10 mixed-case BOOLEAN);
-#####QC_PASS n=10 desc=C10 mixed-case BOOLEAN
-542        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y,resulttype=position), expect=1,
-543          desc=C10 lowercase position all exist);
-#####QC_PASS n=10 desc=C10 lowercase position all exist
-544        %let _r=%var_coexist(data=vc1,var=nope x,resulttype=POSITION);
-545        %qc_check_eq(actual=&_r., expect=-1,
-546          desc=C10 uppercase position missing);
-#####QC_PASS n=10 desc=C10 uppercase position missing
-547        
-548        /*----------------------------------------------------------------------------
-4                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+526        /* cleanup: do not leave the permanent input dataset in qc/_results */
+527        proc datasets lib=qcwork nolist nowarn;
+528          delete vc8;
+529        quit;
 
-549         * CASE 11 : usable inside a macro %if %then %else (standard usage)
-550         *           (open-code %IF is not supported by SAS, so wrap in a macro)
-551         *--------------------------------------------------------------------------*/
-552        %qc_case(desc=11 usable in conditional IF inside a macro);
+NOTE: 正在删除 QCWORK.VC8 (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.07 秒
+      CPU 时间          0.07 秒
+      
+
+530        libname qcwork clear;
+NOTE: 已取消对逻辑库引用名 QCWORK 的分配。
+531        
+532        /*----------------------------------------------------------------------------
+533         * CASE 9 : DATA= with dataset options e.g. (keep=)  -> first token before '('
+534         *--------------------------------------------------------------------------*/
+535        %qc_case(desc=9 dataset with member-options syntax);
+#####QC_CASE n=9 desc=9 dataset with member-options syntax
+536        %qc_check_eq(actual=%var_coexist(data=vc1(keep=x y),var=x y), expect=1,
+537          desc=C9 keep option subset all exist);
+#####QC_PASS n=9 desc=C9 keep option subset all exist
+538        %qc_check_eq(actual=%var_coexist(data=vc1(keep=x),var=x z), expect=0,
+539          desc=C9 keep option subset missing z);
+#####QC_PASS n=9 desc=C9 keep option subset missing z
+540        
+541        /*----------------------------------------------------------------------------
+542         * CASE 10 : RESULTTYPE value-case insensitivity
+543         *--------------------------------------------------------------------------*/
+544        %qc_case(desc=10 resulttype case-insensitive);
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
+
+#####QC_CASE n=10 desc=10 resulttype case-insensitive
+545        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y,resulttype=BOOLean), expect=1,
+546          desc=C10 mixed-case BOOLEAN);
+#####QC_PASS n=10 desc=C10 mixed-case BOOLEAN
+547        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y,resulttype=position), expect=1,
+548          desc=C10 lowercase position all exist);
+#####QC_PASS n=10 desc=C10 lowercase position all exist
+549        %let _r=%var_coexist(data=vc1,var=nope x,resulttype=POSITION);
+550        %qc_check_eq(actual=&_r., expect=-1,
+551          desc=C10 uppercase position missing);
+#####QC_PASS n=10 desc=C10 uppercase position missing
+552        
+553        /*----------------------------------------------------------------------------
+554         * CASE 11 : usable inside a macro %if %then %else (standard usage)
+555         *           (open-code %IF is not supported by SAS, so wrap in a macro)
+556         *--------------------------------------------------------------------------*/
+557        %qc_case(desc=11 usable in conditional IF inside a macro);
 #####QC_CASE n=11 desc=11 usable in conditional IF inside a macro
-553        %macro _qc_use_coexist(ds=,var=,expect_branch=);
-554          %if %var_coexist(data=&ds.,var=&var.) %then %do;
-555            %let branch=THEN;
-556          %end;
-557          %else %do;
-558            %let branch=ELSE;
-559          %end;
-560          %qc_check_eq(actual=&branch., expect=&expect_branch., desc=C11 branch chosen);
-561        %mend _qc_use_coexist;
-562        
-563        %_qc_use_coexist(ds=vc1,var=x y z w,expect_branch=THEN);
+558        %macro _qc_use_coexist(ds=,var=,expect_branch=);
+559          %if %var_coexist(data=&ds.,var=&var.) %then %do;
+560            %let branch=THEN;
+561          %end;
+562          %else %do;
+563            %let branch=ELSE;
+564          %end;
+565          %qc_check_eq(actual=&branch., expect=&expect_branch., desc=C11 branch chosen);
+566        %mend _qc_use_coexist;
+567        
+568        %_qc_use_coexist(ds=vc1,var=x y z w,expect_branch=THEN);
 #####QC_PASS n=11 desc=C11 branch chosen
-564        %_qc_use_coexist(ds=vc1,var=x zzz,expect_branch=ELSE);
+569        %_qc_use_coexist(ds=vc1,var=x zzz,expect_branch=ELSE);
 #####QC_PASS n=11 desc=C11 branch chosen
-565        
-566        /* also usable with %let capture */
-567        %let _r = %var_coexist(data=vc1,var=x y z w);
-568        %qc_check(cond=&_r.=1, desc=C11 captured return value 1);
+570        
+571        /* also usable with %let capture */
+572        %let _r = %var_coexist(data=vc1,var=x y z w);
+573        %qc_check(cond=&_r.=1, desc=C11 captured return value 1);
 #####QC_PASS n=11 desc=C11 captured return value 1
-569        
-570        /*----------------------------------------------------------------------------
-571         * CASE 12 : TYPE=ALL explicit
-572         *--------------------------------------------------------------------------*/
-573        %qc_case(desc=12 TYPE ALL explicit);
+574        
+575        /*----------------------------------------------------------------------------
+576         * CASE 12 : TYPE=ALL explicit
+577         *--------------------------------------------------------------------------*/
+578        %qc_case(desc=12 TYPE ALL explicit);
 #####QC_CASE n=12 desc=12 TYPE ALL explicit
-574        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=ALL), expect=1,
-575          desc=C12 TYPE ALL all exist);
+579        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=ALL), expect=1,
+580          desc=C12 TYPE ALL all exist);
 #####QC_PASS n=12 desc=C12 TYPE ALL all exist
-576        %qc_check_eq(actual=%var_coexist(data=vc1,var=x nope,type=ALL), expect=0,
-577          desc=C12 TYPE ALL missing var);
+581        %qc_check_eq(actual=%var_coexist(data=vc1,var=x nope,type=ALL), expect=0,
+582          desc=C12 TYPE ALL missing var);
 #####QC_PASS n=12 desc=C12 TYPE ALL missing var
-578        
-579        /*----------------------------------------------------------------------------
-580         * CASE 13 : TYPE=C, all listed variables must be character
-581         *--------------------------------------------------------------------------*/
-582        %qc_case(desc=13 TYPE C);
+583        
+584        /*----------------------------------------------------------------------------
+585         * CASE 13 : TYPE=C, all listed variables must be character
+586         *--------------------------------------------------------------------------*/
+587        %qc_case(desc=13 TYPE C);
 #####QC_CASE n=13 desc=13 TYPE C
-583        data vc13;
-584          length c1 $5;
-585          c1='a'; n1=1;
-586        run;
+588        data vc13;
+589          length c1 $5;
+590          c1='a'; n1=1;
+591        run;
 
 NOTE: 数据集 WORK.VC13 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -257,62 +270,62 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-587        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1,type=C), expect=1,
-588          desc=C13 char var matches C);
-#####QC_PASS n=13 desc=C13 char var matches C
-589        %qc_check_eq(actual=%var_coexist(data=vc13,var=n1,type=C), expect=0,
-590          desc=C13 num var fails C);
-#####QC_PASS n=13 desc=C13 num var fails C
-591        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1 n1,type=C), expect=0,
-592          desc=C13 mixed vars fail C);
-#####QC_PASS n=13 desc=C13 mixed vars fail C
-593        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1 nope,type=C), expect=0,
-594          desc=C13 char plus missing fails C);
-#####QC_PASS n=13 desc=C13 char plus missing fails C
-595        %qc_check_eq(actual=%var_coexist(data=vc13,var=C1,type=c), expect=1,
-5                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
-596          desc=C13 lowercase type c);
+592        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1,type=C), expect=1,
+593          desc=C13 char var matches C);
+#####QC_PASS n=13 desc=C13 char var matches C
+594        %qc_check_eq(actual=%var_coexist(data=vc13,var=n1,type=C), expect=0,
+595          desc=C13 num var fails C);
+#####QC_PASS n=13 desc=C13 num var fails C
+596        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1 n1,type=C), expect=0,
+597          desc=C13 mixed vars fail C);
+#####QC_PASS n=13 desc=C13 mixed vars fail C
+598        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1 nope,type=C), expect=0,
+599          desc=C13 char plus missing fails C);
+#####QC_PASS n=13 desc=C13 char plus missing fails C
+600        %qc_check_eq(actual=%var_coexist(data=vc13,var=C1,type=c), expect=1,
+601          desc=C13 lowercase type c);
 #####QC_PASS n=13 desc=C13 lowercase type c
-597        
-598        /*----------------------------------------------------------------------------
-599         * CASE 14 : TYPE=N, all listed variables must be numeric
-600         *--------------------------------------------------------------------------*/
-601        %qc_case(desc=14 TYPE N);
+602        
+603        /*----------------------------------------------------------------------------
+604         * CASE 14 : TYPE=N, all listed variables must be numeric
+605         *--------------------------------------------------------------------------*/
+606        %qc_case(desc=14 TYPE N);
 #####QC_CASE n=14 desc=14 TYPE N
-602        %qc_check_eq(actual=%var_coexist(data=vc13,var=n1,type=N), expect=1,
-603          desc=C14 num var matches N);
+607        %qc_check_eq(actual=%var_coexist(data=vc13,var=n1,type=N), expect=1,
+608          desc=C14 num var matches N);
 #####QC_PASS n=14 desc=C14 num var matches N
-604        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1,type=N), expect=0,
-605          desc=C14 char var fails N);
+609        %qc_check_eq(actual=%var_coexist(data=vc13,var=c1,type=N), expect=0,
+610          desc=C14 char var fails N);
 #####QC_PASS n=14 desc=C14 char var fails N
-606        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=N), expect=1,
-607          desc=C14 all numeric match N);
+611        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=N), expect=1,
+612          desc=C14 all numeric match N);
 #####QC_PASS n=14 desc=C14 all numeric match N
-608        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=n), expect=1,
-609          desc=C14 lowercase type n);
+613        %qc_check_eq(actual=%var_coexist(data=vc1,var=x y z w,type=n), expect=1,
+614          desc=C14 lowercase type n);
 #####QC_PASS n=14 desc=C14 lowercase type n
-610        
-611        /*----------------------------------------------------------------------------
-612         * CASE 15 : POSITION reports -i for the first type mismatch
-613         *--------------------------------------------------------------------------*/
-614        %qc_case(desc=15 POSITION type mismatch);
+615        
+616        /*----------------------------------------------------------------------------
+617         * CASE 15 : POSITION reports -i for the first type mismatch
+618         *--------------------------------------------------------------------------*/
+619        %qc_case(desc=15 POSITION type mismatch);
 #####QC_CASE n=15 desc=15 POSITION type mismatch
-615        %let _r=%var_coexist(data=vc13,var=c1 n1,resulttype=POSITION,type=N);
-616        %qc_check_eq(actual=&_r., expect=-1, desc=C15 1st var wrong type -> -1);
+620        %let _r=%var_coexist(data=vc13,var=c1 n1,resulttype=POSITION,type=N);
+621        %qc_check_eq(actual=&_r., expect=-1, desc=C15 1st var wrong type -> -1);
 #####QC_PASS n=15 desc=C15 1st var wrong type -> -1
-617        %let _r=%var_coexist(data=vc13,var=n1 c1,resulttype=POSITION,type=N);
-618        %qc_check_eq(actual=&_r., expect=-2, desc=C15 2nd var wrong type -> -2);
+622        %let _r=%var_coexist(data=vc13,var=n1 c1,resulttype=POSITION,type=N);
+623        %qc_check_eq(actual=&_r., expect=-2, desc=C15 2nd var wrong type -> -2);
 #####QC_PASS n=15 desc=C15 2nd var wrong type -> -2
-619        %let _r=%var_coexist(data=vc13,var=n1 c1,resulttype=POSITION,type=C);
-620        %qc_check_eq(actual=&_r., expect=-1, desc=C15 1st var wrong type for C -> -1);
+624        %let _r=%var_coexist(data=vc13,var=n1 c1,resulttype=POSITION,type=C);
+625        %qc_check_eq(actual=&_r., expect=-1, desc=C15 1st var wrong type for C -> -1);
 #####QC_PASS n=15 desc=C15 1st var wrong type for C -> -1
-621        
-622        %qc_end;
+626        
+627        %qc_end;
 #####QC_RESULT prog=var_coexist_test macro=var_coexist STATUS=PASS ncase=15 npass=37 nfail=0
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.19 秒
-      CPU 时间          0.17 秒
+      实际时间          0.62 秒
+      CPU 时间          0.64 秒
       

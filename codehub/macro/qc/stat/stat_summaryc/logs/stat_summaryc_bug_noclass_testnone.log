@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.25 秒
-      CPU 时间          0.28 秒
+      实际时间          0.41 秒
+      CPU 时间          0.39 秒
       
 1          /*==============================================================================
 2           * stat_summaryc_bug_noclass_testnone.sas - Bug regression: TEST= not forced to NONE when CLASS= identifies a
@@ -66,7 +66,7 @@ NOTE: “SAS 初始化”所用时间:
 923          %qc_check_eq(actual=&rc., expect=&expect., desc=&desc.);
 924        %mend _qc_rows;
 925        
-2                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 926        %macro _qc_colabs(ds=, var=, mac=);
 927          %global &mac.;
@@ -86,8 +86,8 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.SC_NOCLASS 有 5 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 946        ;
@@ -124,23 +124,23 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 数据集 WORK.STAT_SUMMARYC_CONTENTS 有 2 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
-      实际时间          0.04 秒
-      CPU 时间          0.04 秒
+      实际时间          0.05 秒
+      CPU 时间          0.06 秒
       
 
 NOTE: 没有选择任何行。
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-3                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 
 NOTE: 从数据集 WORK.STAT_SUMMARYC_DSIN. 读取了 5 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_WEIGHT 有 4 个观测和 5 个变量。
 NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
@@ -157,8 +157,8 @@ NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_SUMMARYC_FREQS. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_CLASS 有 2 个观测和 3 个变量。
 NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
       
 
 
@@ -174,7 +174,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_SUMMARYC_FREQS. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_RESULT 有 6 个观测和 25 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
@@ -199,10 +199,10 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_SUMMARYC_RESULT. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_FINAL_TRANS 有 3 个观测和 9 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
       
-4                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 
 
@@ -224,7 +224,7 @@ NOTE: 正在删除 WORK.STAT_SUMMARYC_RESULT (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_SUMMARYC_WEIGHT (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 964        
@@ -269,10 +269,10 @@ NOTE: 从数据集 WORK.SC_ALLMISS. 读取了 0 个观测
       WHERE MISSING(TRT)=0;
 NOTE: 数据集 WORK.STAT_SUMMARYC_CLASS 有 0 个观测和 3 个变量。
 NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
-      实际时间          0.01 秒
-5                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+      实际时间          0.02 秒
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
-      CPU 时间          0.01 秒
+      CPU 时间          0.03 秒
       
 
 WARNING: Only one overall group is analysed, thus TEST= option will be forced to NONE
@@ -294,7 +294,7 @@ NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
 NOTE: 没有选择任何行。
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -310,15 +310,15 @@ NOTE: 数据集 WORK.STAT_SUMMARYC_FREQS 有 6 个观测和 11 个变量。
 NOTE: 从数据集 WORK.STAT_SUMMARYC_WEIGHT. 读取了 2 个观测
       WHERE MISSING(_CLASS_)=0;
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_SUMMARYC_FREQS. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_CLASS 有 2 个观测和 3 个变量。
 NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -327,18 +327,18 @@ NOTE: 从数据集 WORK.STAT_SUMMARYC_WEIGHT. 读取了 0 个观测
       WHERE CMISS(SEX)=1;
 NOTE: 数据集 WORK.STAT_SUMMARYC_NMISS 有 0 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_SUMMARYC_FREQS. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_SUMMARYC_RESULT 有 6 个观测和 25 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
-6                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+6                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 
 
@@ -347,7 +347,7 @@ NOTE: 已更新数据集 WORK.STAT_SUMMARYC_RESULT。重写了 6 个观测，添
       删除了 0 个观测。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -371,7 +371,7 @@ NOTE: 从数据集 WORK.STAT_SUMMARYC_FINAL_TRANS. 读取了 3 个观测
 NOTE: 数据集 WORK.B2 有 3 个观测和 9 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -384,8 +384,8 @@ NOTE: 正在删除 WORK.STAT_SUMMARYC_NMISS (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_SUMMARYC_RESULT (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_SUMMARYC_WEIGHT (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 979        
@@ -397,7 +397,7 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
 982      ! kept);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=2 desc=B2 overall F count kept
@@ -406,12 +406,12 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_PASS n=2 desc=B2 test method column must be absent
 985        
 986        %qc_end;
-7                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+7                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 #####QC_RESULT prog=stat_summaryc_bug_noclass_testnone macro=stat_summaryc STATUS=PASS ncase=2 npass=11 nfail=0
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.61 秒
-      CPU 时间          0.62 秒
+      实际时间          0.92 秒
+      CPU 时间          0.92 秒
       

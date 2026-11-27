@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.14 秒
+      实际时间          0.36 秒
+      CPU 时间          0.35 秒
       
 1          /*===============================================================================
 2           * lib_zipvarlen_test.sas - Positive (functional) acceptance tests
@@ -66,7 +66,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
       CPU 时间          0.00 秒
       
@@ -102,70 +102,25 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f1.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f1.txt,
-      RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
-
-NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f1.txt" 中。
-      最小记录长度是 13。
-      最大记录长度是 13。
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f2.sas" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f2.sas,
-      RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
-
-NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\f2.sas" 中。
-      最小记录长度是 15。
-      最大记录长度是 15。
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f3.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f3.txt,
-      RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
-
-NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f3.txt" 中。
-      最小记录长度是 13。
-      最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f4.log" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f4.log,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\f1.txt
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+      d1\f1.txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
+      上次修改时间=2026年11月27日 12时05分06秒,
+      创建时间=2026年11月27日 12时05分06秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub1\f4.log" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\f1.txt
+      " 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -174,14 +129,42 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub2\f5.csv" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub2\f5.csv,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\f2.sas
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
+      d1\f2.sas,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
+      上次修改时间=2026年11月27日 12时05分06秒,
+      创建时间=2026年11月27日 12时05分06秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d1\sub2\f5.csv" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\f2.sas
+      " 中。
+      最小记录长度是 15。
+      最大记录长度是 15。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub1\f
+      3.txt" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+      d1\sub1\f3.txt,
+      RECFM=V,LRECL=32767,文件大小（字节）=0,
+      上次修改时间=2026年11月27日 12时05分06秒,
+      创建时间=2026年11月27日 12时05分06秒
+
+NOTE: 有 1 条记录写入到 FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub1\f
+      3.txt" 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -190,20 +173,67 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d2\f6.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d2\f6.txt,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub1\f
+      4.log" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+      d1\sub1\f4.log,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时05分15秒,
-      创建时间=2026年11月09日 14时05分15秒
+      上次修改时间=2026年11月27日 12时05分06秒,
+      创建时间=2026年11月27日 12时05分06秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\d2\f6.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub1\f
+      4.log" 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-4                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+      CPU 时间          0.00 秒
+      
 
+
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub2\f
+      5.csv" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+      d1\sub2\f5.csv,
+      RECFM=V,LRECL=32767,文件大小（字节）=0,
+      上次修改时间=2026年11月27日 12时05分06秒,
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
+      创建时间=2026年11月27日 12时05分06秒
+
+NOTE: 有 1 条记录写入到 FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d1\sub2\f
+      5.csv" 中。
+      最小记录长度是 13。
+      最大记录长度是 13。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d2\f6.txt
+      " 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\
+      d2\f6.txt,
+      RECFM=V,LRECL=32767,文件大小（字节）=0,
+      上次修改时间=2026年11月27日 12时05分06秒,
+      创建时间=2026年11月27日 12时05分06秒
+
+NOTE: 有 1 条记录写入到 FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\d2\f6.txt
+      " 中。
+      最小记录长度是 13。
+      最大记录长度是 13。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
@@ -240,13 +270,16 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 NOTE: 已成功分配逻辑库引用名“LZ1”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\lz1
+       物理名: C:\Users\sasuser\OneDrive\project
+      \clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\lz1
 773        
 774        data lz1.ds1;
 775          length name $40 code $20;
@@ -256,7 +289,7 @@ NOTE: 已成功分配逻辑库引用名“LZ1”，如下所示:
 NOTE: 数据集 LZ1.DS1 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 778        data lz1.ds2;
@@ -270,15 +303,13 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-5                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
 782        %lib_zipvarlen(library=lz1);
 
 NOTE: 从数据集 SASHELP.VSTABLE. 读取了 2 个观测
       WHERE libname='LZ1';
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.03 秒
+      CPU 时间          0.03 秒
       
 
 NOTE: CALL EXECUTE 生成了代码行。
@@ -307,9 +338,11 @@ NOTE: CALL EXECUTE 生成了代码行。
 4         + ;
 NOTE: 表 LZ1.DS1 修改了 2 列。
 4         +  quit;
+6                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 5         + data _null_;     do until(_eof_);       set lz1.DS2 end=_eof_;       array _chr_ _character_;       array 
@@ -338,9 +371,7 @@ NOTE: CALL EXECUTE 生成了代码行。
 NOTE: 表 LZ1.DS2 修改了 2 列。
 4         +  quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-6                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -348,8 +379,8 @@ NOTE: 查询要求将汇总统计量与原始的数据重新合并。
 NOTE: 表 WORK.LIB_UNIVARLEN1 创建完成，有 4 行，4 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.02 秒
+      CPU 时间          0.14 秒
       
 
 
@@ -357,7 +388,7 @@ NOTE: 从数据集 WORK.LIB_UNIVARLEN1. 读取了 2 个观测
       WHERE length<max_length;
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: CALL EXECUTE 生成了代码行。
@@ -369,12 +400,14 @@ NOTE: CALL EXECUTE 生成了代码行。
 NOTE: 表 LZ1.DS1 修改了 2 列。
 4         +  quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
 NOTE: 正在删除 WORK.LIB_UNIVARLEN1 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
+7                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
@@ -406,8 +439,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-7                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -416,7 +447,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 已成功分配逻辑库引用名“LZ2”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\lz2
+       物理名: C:\Users\sasuser\OneDrive\project
+      \clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\lz2
 796        data lz2.num;
 797          length c $30;
 798          c='abc'; n1=1; n2=2.5;
@@ -433,8 +465,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 SASHELP.VSTABLE. 读取了 1 个观测
       WHERE libname='LZ2';
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: CALL EXECUTE 生成了代码行。
@@ -442,6 +474,8 @@ NOTE: CALL EXECUTE 生成了代码行。
 _len_ [1]_temporary_;       array _zip_ [1]_temporary_;       do _n_=1 to dim(_chr_);         if 
 length(_chr_[_n_])>_len_[_n_] then
 2         + _len_[_n_]=length(_chr_[_n_]);         if _eof_ and _len_[_n_]<vlength(_chr_[_n_]) then _zip_[_n_]=1;       
+8                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 end;     end;      if n(of _zip_[*]) then do;       call execute("proc sql;alter table lz2.NUM");       do _n_=1 to 
 dim(_chr_);         if
 3         + _zip_[_n_] then call execute('modify '||trim(vname(_chr_[_n_]))||' char('||cats(_len_[_n_])||')' ||' 
@@ -452,7 +486,7 @@ execute(';quit;');     end;     else putlog
 NOTE: 从数据集 LZ2.NUM. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: CALL EXECUTE 生成了代码行。
@@ -463,7 +497,7 @@ NOTE: CALL EXECUTE 生成了代码行。
 NOTE: 表 LZ2.NUM 修改了 3 列。
 3         +  quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.02 秒
       CPU 时间          0.00 秒
       
 
@@ -471,11 +505,9 @@ NOTE: 查询要求将汇总统计量与原始的数据重新合并。
 NOTE: 表 WORK.LIB_UNIVARLEN1 创建完成，有 1 行，4 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.07 秒
       
-8                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
 
 
 NOTE: 从数据集 WORK.LIB_UNIVARLEN1. 读取了 0 个观测
@@ -510,6 +542,8 @@ NOTE: 已取消对逻辑库引用名 LZ2 的分配。
 #####QC_CASE n=3 desc=3 DELFMT=N keeps format
 812        %_qc_build_lzl(libref=lz3);
 
+9                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -523,7 +557,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 已成功分配逻辑库引用名“LZ3”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\lz3
+       物理名: C:\Users\sasuser\OneDrive\project
+      \clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\lz3
 813        data lz3.fmt;
 814          length c $30;
 815          c='abc';
@@ -541,10 +576,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 SASHELP.VSTABLE. 读取了 1 个观测
       WHERE libname='LZ3';
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-9                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: CALL EXECUTE 生成了代码行。
@@ -572,16 +605,18 @@ NOTE: CALL EXECUTE 生成了代码行。
 NOTE: 表 LZ3.FMT 修改了 1 列。
 3         +  quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: 查询要求将汇总统计量与原始的数据重新合并。
+10                                                      SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: 表 WORK.LIB_UNIVARLEN1 创建完成，有 1 行，4 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -610,14 +645,12 @@ NOTE: 已取消对逻辑库引用名 LZ3 的分配。
 824         * CASE 4 : library with only numeric variables is left unchanged
 825         *--------------------------------------------------------------------------*/
 826        %qc_case(desc=4 numeric-only library no-op);
-10                                                      SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
 #####QC_CASE n=4 desc=4 numeric-only library no-op
 827        %_qc_build_lzl(libref=lz4);
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -628,7 +661,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 已成功分配逻辑库引用名“LZ4”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\lib_zipvarlen_test_23048\lz4
+       物理名: C:\Users\sasuser\OneDrive\project
+      \clinical-sasuser\codehub\macro\qc\_sandbox_tmp\lib_zipvarlen_test_16164\lz4
 828        data lz4.onlynum;
 829          a=1; b=2;
 830        run;
@@ -644,9 +678,11 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: Dataset lz4.ONLYNUM contains none character variables.
 NOTE: 从数据集 SASHELP.VSTABLE. 读取了 1 个观测
       WHERE libname='LZ4';
+11                                                      SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: 成功执行了 CALL EXECUTE 例程，但未生成任何 SAS 语句。
@@ -654,8 +690,8 @@ NOTE: 查询要求将汇总统计量与原始的数据重新合并。
 NOTE: 表 WORK.LIB_UNIVARLEN1 创建完成，有 0 行，4 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -663,7 +699,7 @@ NOTE: 从数据集 WORK.LIB_UNIVARLEN1. 读取了 0 个观测
       WHERE length<max_length;
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -678,8 +714,6 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=4 desc=C4 nvars unchanged
 834        %qc_expect_nobs(ds=lz4.onlynum, expect=1, desc=C4 observation kept);
 #####QC_PASS n=4 desc=C4 observation kept
-11                                                      SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
-
 835        libname lz4 clear;
 NOTE: 已取消对逻辑库引用名 LZ4 的分配。
 836        
@@ -688,6 +722,6 @@ NOTE: 已取消对逻辑库引用名 LZ4 的分配。
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.38 秒
-      CPU 时间          0.35 秒
+      实际时间          0.90 秒
+      CPU 时间          0.99 秒
       

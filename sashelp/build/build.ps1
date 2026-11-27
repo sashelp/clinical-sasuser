@@ -1,7 +1,7 @@
 # ==============================================================================
 # SASHELP site builder
 # ------------------------------------------------------------------------------
-# Single source of truth : sashelp/site.json
+# Single source of truth : sashelp/assets/site.json
 # Generated into pages    : page header, left navigation, index tables,
 #                           counts, base.css link, dependency ZIP links
 # Derived from sources    : macro dependency closure parsed from
@@ -82,7 +82,7 @@ function Get-Match-Inner([string]$Text, [string]$Pattern) {
 }
 
 # ------------------------------------------------------------------ site model
-$SitePath = Join-Path $Root 'site.json'
+$SitePath = Join-Path $Root 'assets\site.json'
 $Site = Get-Content -LiteralPath $SitePath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $DevRoot = [System.IO.Path]::GetFullPath((Join-Path $Root $Site.macroSource))

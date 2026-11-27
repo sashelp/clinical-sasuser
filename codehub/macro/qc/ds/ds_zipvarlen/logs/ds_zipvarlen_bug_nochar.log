@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.12 秒
+      实际时间          0.27 秒
+      CPU 时间          0.26 秒
       
 1          /*===============================================================================
 2           * ds_zipvarlen_bug_nochar.sas - Regression test: ERROR noise on no-char dataset
@@ -66,11 +66,11 @@ NOTE: “SAS 初始化”所用时间:
 576        run;
 
 NOTE: 数据集 WORK.ZVB1 有 1 个观测和 2 个变量。
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时05分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 577        
@@ -101,6 +101,6 @@ NOTE: Dataset zvb1 contains none character variables.
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.17 秒
-      CPU 时间          0.15 秒
+      实际时间          0.31 秒
+      CPU 时间          0.29 秒
       

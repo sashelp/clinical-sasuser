@@ -1,12 +1,5 @@
-1                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
-NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
-NOTE: 所有注册表的更改将在会话结束后丢失。
-
-WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
-         您不会看到注册表定制情况。
-NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
-NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -22,9 +15,13 @@ NOTE: Analytical products:
       SAS/IML 15.2
       SAS/QC 15.2
 
+NOTE: Additional host information:
+
+ X64_10PRO WIN 10.0.19041  Workstation
+
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.12 秒
-      CPU 时间          0.10 秒
+      实际时间          0.38 秒
+      CPU 时间          0.28 秒
       
 1          /*===============================================================================
 2           * sdtm_epoch_bug_gatevar.sas - Bug regression: mapping gated on hard-coded VSDTC
@@ -58,8 +55,6 @@ NOTE: “SAS 初始化”所用时间:
 #####QC_BEGIN prog=sdtm_epoch_bug_gatevar macro=sdtm_epoch
 645        
 646        data se_bug;
-2                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 647          length usubjid $10 sestdtc seendtc $20 epoch $30;
 648          usubjid='S01'; sestdtc='2024-01-01'; seendtc='2024-01-15'; epoch='SCRN'; output;
 649          usubjid='S01'; sestdtc='2024-01-15'; seendtc='2024-02-01'; epoch='TRT';  output;
@@ -68,9 +63,11 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.SE_BUG 有 3 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.05 秒
+      CPU 时间          0.03 秒
       
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 
 652        
 653        /* case 1: documented use, DATA= has no VSDTC column */
@@ -82,7 +79,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 数据集 WORK.AE_BUG1 有 1 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 658        %sdtm_epoch(data=work.ae_bug1, se=work.se_bug, dtc=ddtc, trtepoch="TRT", out=work.bug1_out);
@@ -92,8 +89,8 @@ NOTE: 输入数据集已排序；已被复制到输出数据集。
 NOTE: 从数据集 WORK.SE_BUG. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 3 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.03 秒
       
 
 
@@ -101,15 +98,15 @@ NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 3 个观测
 NOTE: 从数据集 WORK.AE_BUG1. 读取了 1 个观测
 NOTE: 数据集 WORK.BUG1_OUT 有 1 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.04 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 正在删除 WORK.SDTM_EPOCH1 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 659        
@@ -117,13 +114,11 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_CASE n=1 desc=1 DTC-only mapping must not require VSDTC
 661        %qc_expect_ds(ds=work.bug1_out, desc=C1 output dataset created);
 #####QC_PASS n=1 desc=C1 output dataset created
-662        %qc_expect_colval(ds=work.bug1_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C1 event inside SCRN maps
-3                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
-662      !  to SCRN);
+662        %qc_expect_colval(ds=work.bug1_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C1 event inside
+662      !  SCRN maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.04 秒
+      CPU 时间          0.04 秒
       
 
 #####QC_PASS n=1 desc=C1 event inside SCRN maps to SCRN
@@ -139,6 +134,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 
 669        %sdtm_epoch(data=work.ae_bug2, se=work.se_bug, dtc=ddtc, trtepoch="TRT", out=work.bug2_out);
 
@@ -156,8 +153,8 @@ NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 3 个观测
 NOTE: 从数据集 WORK.AE_BUG2. 读取了 1 个观测
 NOTE: 数据集 WORK.BUG2_OUT 有 1 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -172,14 +169,12 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_CASE n=2 desc=2 missing VSDTC must not suppress DTC mapping
 672        %qc_expect_ds(ds=work.bug2_out, desc=C2 output dataset created);
 #####QC_PASS n=2 desc=C2 output dataset created
-673        %qc_expect_colval(ds=work.bug2_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C2 event inside SCRN maps
-673      !  to SCRN);
+673        %qc_expect_colval(ds=work.bug2_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C2 event inside
+673      !  SCRN maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-4                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 
 #####QC_PASS n=2 desc=C2 event inside SCRN maps to SCRN
 674        
@@ -192,7 +187,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 数据集 WORK.AE_BUG3 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 680        %sdtm_epoch(data=work.ae_bug3, se=work.se_bug, dtc=ddtc, out=work.bug3_out);
@@ -207,11 +202,13 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       
 
 
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 3 个观测
 NOTE: 从数据集 WORK.AE_BUG3. 读取了 1 个观测
 NOTE: 数据集 WORK.BUG3_OUT 有 1 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
@@ -227,8 +224,8 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_CASE n=3 desc=3 unrelated VSDTC value must not redirect the match
 683        %qc_expect_ds(ds=work.bug3_out, desc=C3 output dataset created);
 #####QC_PASS n=3 desc=C3 output dataset created
-684        %qc_expect_colval(ds=work.bug3_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C3 event maps by DTC not
-684      ! by VSDTC);
+684        %qc_expect_colval(ds=work.bug3_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C3 event maps
+684      ! by DTC not by VSDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -238,11 +235,9 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 685        
 686        %qc_end;
 #####QC_RESULT prog=sdtm_epoch_bug_gatevar macro=sdtm_epoch STATUS=PASS ncase=3 npass=6 nfail=0
-5                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.31 秒
-      CPU 时间          0.29 秒
+      实际时间          0.77 秒
+      CPU 时间          0.59 秒
       

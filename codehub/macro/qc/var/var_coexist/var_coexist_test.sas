@@ -102,6 +102,11 @@ run;
   desc=C8 libname dataset all exist);
 %qc_check_eq(actual=%var_coexist(data=qcwork.vc8,var=b c), expect=0,
   desc=C8 libname dataset missing one);
+/* cleanup: do not leave the permanent input dataset in qc/_results */
+proc datasets lib=qcwork nolist nowarn;
+  delete vc8;
+quit;
+libname qcwork clear;
 
 /*----------------------------------------------------------------------------
  * CASE 9 : DATA= with dataset options e.g. (keep=)  -> first token before '('

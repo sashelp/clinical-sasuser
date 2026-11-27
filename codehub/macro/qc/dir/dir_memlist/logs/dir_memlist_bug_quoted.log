@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.14 秒
+      实际时间          0.39 秒
+      CPU 时间          0.35 秒
       
 1          /*===============================================================================
 2           * dir_memlist_bug_quoted.sas - Bug regression: quoted DIR= is not dequoted
@@ -54,26 +54,6 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
@@ -86,6 +66,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
       CPU 时间          0.00 秒
       
 
@@ -102,14 +84,37 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f1.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f1.txt,
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\f1
+      .txt" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d1\f1.txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f1.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\f1
+      .txt" 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -118,14 +123,21 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f2.sas" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f2.sas,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\f2
+      .sas" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d1\f2.sas,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\f2.sas" 中。
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\f2
+      .sas" 中。
       最小记录长度是 15。
       最大记录长度是 15。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -134,19 +146,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f3.txt" 
-      是:
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b1\f3.txt" 是:
       
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f3.tx
-      t,
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d1\sub1\f3.txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f3.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b1\f3.txt" 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -155,17 +167,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f4.log" 
-      是:
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b1\f4.log" 是:
       
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f4.lo
-      g,
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d1\sub1\f4.log,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub1\f4.log" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b1\f4.log" 中。
       最小记录长度是 13。
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -174,18 +188,22 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub2\f5.csv" 
-      是:
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b2\f5.csv" 是:
       
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub2\f5.cs
-      v,
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d1\sub2\f5.csv,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d1\sub2\f5.csv" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d1\su
+      b2\f5.csv" 中。
       最小记录长度是 13。
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -193,21 +211,24 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 
-NOTE: FILE "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d2\f6.txt" 是:
-      文件名=C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d2\f6.txt,
+NOTE: FILE 
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d2\f6
+      .txt" 是:
+      
+      文件名=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15
+      092\d2\f6.txt,
       RECFM=V,LRECL=32767,文件大小（字节）=0,
-      上次修改时间=2026年11月09日 14时04分46秒,
-      创建时间=2026年11月09日 14时04分46秒
+      上次修改时间=2026年11月27日 12时04分09秒,
+      创建时间=2026年11月27日 12时04分09秒
 
 NOTE: 有 1 条记录写入到 FILE 
-      "C:\Users\sasuser\OneDrive\project\codehub\Macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_22448\d2\f6.txt" 中。
+      "C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\macro\qc\_sandbox_tmp\dir_memlist_bug_quoted_15092\d2\f6
+      .txt" 中。
       最小记录长度是 13。
-4                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
       最大记录长度是 13。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 668        
@@ -227,8 +248,8 @@ NOTE: 从数据集 WORK._DIR_MEMLIST_MAIN. 读取了 1 个观测
       WHERE depth=0;
 NOTE: 数据集 WORK._DIR_MEMLIST_BRANCH 有 4 个观测和 11 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -237,8 +258,8 @@ NOTE: 从数据集 WORK._DIR_MEMLIST_BRANCH. 读取了 4 个观测
 NOTE: 添加了 4 个观测。
 NOTE: 数据集 WORK._DIR_MEMLIST_MAIN 有 5 个观测和 5 个变量。
 NOTE: “PROCEDURE APPEND”所用时间（总处理时间）:
-      实际时间          0.02 秒
-      CPU 时间          0.01 秒
+      实际时间          0.05 秒
+      CPU 时间          0.04 秒
       
 
 
@@ -246,8 +267,10 @@ NOTE: 从数据集 WORK._DIR_MEMLIST_MAIN. 读取了 5 个观测
 NOTE: 数据集 WORK.ML_QUOTED 有 5 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
+
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 NOTE: 正在删除 WORK._DIR_MEMLIST_MAIN (memtype=DATA)。
@@ -263,15 +286,13 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 674        %qc_expect_colval(ds=work.ml_quoted, var=path, where=depth=0, expect=&_QCSB_D1_., desc=Q1 root path unquoted);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=1 desc=Q1 root path unquoted
 675        
 676        %qc_case(desc=2 quoted DIR members classified correctly);
 #####QC_CASE n=2 desc=2 quoted DIR members classified correctly
-5                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
-
 677        %qc_expect_colval(ds=work.ml_quoted, var=type, where=name='f1.txt', expect=File, desc=Q2 f1 is file);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -293,6 +314,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.24 秒
-      CPU 时间          0.23 秒
+      实际时间          0.60 秒
+      CPU 时间          0.59 秒
       

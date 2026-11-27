@@ -1,12 +1,5 @@
-1                                                            SAS 系统            2026年11月10日 星期二 下午04时25分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
-NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
-NOTE: 所有注册表的更改将在会话结束后丢失。
-
-WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
-         您不会看到注册表定制情况。
-NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
-NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -27,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.16 秒
-      CPU 时间          0.20 秒
+      实际时间          0.31 秒
+      CPU 时间          0.28 秒
       
 1          /*==============================================================================
 2           * stat_rateci_bug_dmethod_all.sas - Bug regression: DMETHOD=ALL is never expanded
@@ -66,8 +59,6 @@ NOTE: “SAS 初始化”所用时间:
 961          length subj $12 study $2 trt $1 resp $1;
 962          retain _k 0;
 963          input study $ trt $ resp $ n;
-2                                                       SAS 系统       2026年11月10日 星期二 下午04时25分00秒
-
 964          do i=1 to n;
 965            _k+1;
 966            subj=cats(trt,_k);
@@ -75,11 +66,13 @@ NOTE: “SAS 初始化”所用时间:
 968          end;
 969          drop n i;
 970        datalines;
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 
 NOTE: 数据集 WORK.RATES 有 40 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 975        ;
@@ -98,7 +91,7 @@ NOTE: 从数据集 WORK.RATES. 读取了 40 个观测
       WHERE MISSING(resp)=0;
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -112,40 +105,40 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: 数据集 WORK.STAT_RATECI_VARATTR 有 1 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.05 秒
+      CPU 时间          0.06 秒
       
 
 NOTE: 没有选择任何行。
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_RATECI_FREQ 创建完成，有 4 行，4 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.03 秒
+      CPU 时间          0.03 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_RATECI_CLASSPAIR 创建完成，有 2 行，2 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-3                                                       SAS 系统       2026年11月10日 星期二 下午04时25分00秒
-
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_RATECI_CLASSPAIR. 读取了 2 个观测
 NOTE: 从数据集 WORK.STAT_RATECI_CLASSPAIR. 读取了 2 个观测
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: 数据集 WORK.STAT_RATECI_PAIRWISE 有 8 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -154,7 +147,7 @@ NOTE: 从数据集 WORK.STAT_RATECI_PAIRWISE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_RATECI_PAIRWISE 有 8 个观测和 5 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -170,8 +163,8 @@ NOTE: The default method for EXACT RISKDIFF is now METHOD=SCORE. To use the prev
 NOTE: 数据集 WORK.STAT_RATECI_DIFF1 有 12 个观测和 8 个变量。
 NOTE: 从数据集 WORK.STAT_RATECI_PAIRWISE. 读取了 8 个观测
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.76 秒
-      CPU 时间          0.75 秒
+      实际时间          1.64 秒
+      CPU 时间          1.61 秒
       
 
 NOTE: 变量 _pair_ 存在于输入数据集中，但在 I/O 语句选项中也已指定。
@@ -180,7 +173,7 @@ NOTE: 从数据集 WORK.STAT_RATECI_DIFF1. 读取了 12 个观测
 NOTE: 数据集 WORK.STAT_RATECI_DIFF2 有 12 个观测和 9 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -194,16 +187,14 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 表 WORK.STAT_RATECI_DIFF_MANUAL2 创建完成，有 2 行，7 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.04 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_RATECI_DIFF_MANUAL2. 读取了 0 个观测
       WHERE ((_s1_=0) and (_s2_=0)) or ((_s1_=_n1_) and (_s2_=_n2_));
 NOTE: 数据集 WORK.STAT_RATECI_DIFF_MANUAL3 有 0 个观测和 29 个变量。
-4                                                       SAS 系统       2026年11月10日 星期二 下午04时25分00秒
-
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -211,11 +202,13 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 
 NOTE: 从数据集 WORK.STAT_RATECI_DIFF2. 读取了 12 个观测
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 NOTE: 从数据集 WORK.STAT_RATECI_DIFF_MANUAL3. 读取了 0 个观测
 NOTE: 数据集 WORK.BUG2 有 12 个观测和 9 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -223,7 +216,7 @@ NOTE: 从数据集 WORK.BUG2. 读取了 12 个观测
 NOTE: 数据集 WORK.BUG2 有 12 个观测和 9 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -266,6 +259,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          1.10 秒
-      CPU 时间          1.07 秒
+      实际时间          2.27 秒
+      CPU 时间          2.21 秒
       

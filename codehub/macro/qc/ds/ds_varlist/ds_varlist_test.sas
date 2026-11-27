@@ -144,6 +144,11 @@ data qcwork.vl13;
 run;
 %qc_check_eq(actual=%ds_varlist(data=qcwork.vl13), expect=a b,
   desc=C13 qualified dataset all vars);
+/* cleanup: do not leave the permanent input dataset in qc/_results */
+proc datasets lib=qcwork nolist nowarn;
+  delete vl13;
+quit;
+libname qcwork clear;
 
 /*----------------------------------------------------------------------------
  * CASE 14 : (removed) SAS view is NOT supported by design -- DATA= accepts a

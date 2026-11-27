@@ -96,7 +96,7 @@
   </div>
 </div>
 
-<p>站点为纯静态页面，无后端依赖，可直接从本地打开，也可部署到 GitHub Pages。页面内容由 <code>sashelp\site.json</code> 与 <code>codehub</code> 下的源文件驱动。</p>
+<p>站点为纯静态页面，无后端依赖，可直接从本地打开，也可部署到 GitHub Pages。页面内容由 <code>sashelp\assets\site.json</code> 与 <code>codehub</code> 下的源文件驱动。</p>
 
 <h3 id="feedback">意见与建议</h3>
 <div class="feedback-box">
@@ -106,6 +106,7 @@
     <a id="gh-issues" class="btn" href="#" target="_blank" rel="noopener">查看已有讨论</a>
     <a class="btn" href="mailto:sasuser@qq.com?subject=SAS%2FHELP%20%E7%AB%99%E7%82%B9%E6%84%8F%E8%A7%81">发送邮件</a>
   </p>
+  <p id="gh-hint" class="hint" hidden>GitHub 仓库地址尚未配置：请在 <code>about.html</code> 中把 <code>GITHUB_REPO</code> 改为实际仓库后再使用。</p>
 </div>
 
 <br>
@@ -128,7 +129,7 @@
 <script>
 (function () {
   var GITHUB_REPO = 'sashelp/clinical-sasuser';
-  var repoReady = GITHUB_REPO.indexOf('/') > 0 && GITHUB_REPO.indexOf('YOUR_GITHUB_REPO') === -1;
+  var repoReady = GITHUB_REPO.indexOf('/') > 0 && GITHUB_REPO.indexOf('YOUR_') === -1;
   var newIssue = document.getElementById('gh-new-issue');
   var issues = document.getElementById('gh-issues');
   var hint = document.getElementById('gh-hint');

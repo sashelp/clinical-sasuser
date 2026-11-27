@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.14 秒
+      实际时间          0.30 秒
+      CPU 时间          0.28 秒
       
 1          /*==============================================================================
 2           * var_coexist_err_05.sas - Negative test: RESULTTYPE= invalid value
@@ -62,8 +62,8 @@ ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.16 秒
-      CPU 时间          0.17 秒
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时06分00秒
+      实际时间          0.33 秒
+      CPU 时间          0.32 秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
       

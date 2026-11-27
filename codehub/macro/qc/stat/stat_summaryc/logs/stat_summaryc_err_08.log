@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.30 秒
-      CPU 时间          0.32 秒
+      实际时间          0.26 秒
+      CPU 时间          0.24 秒
       
 1          /*==============================================================================
 2           * stat_summaryc_err_08.sas - Negative test: PCTDENOM= has an invalid value
@@ -66,7 +66,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 #####QC_ABORT_MARKER n=1
 919        %stat_summaryc(data=sc_ok, out=oerr, class=trt, var=sex, pctdenom=XYZ);
 ERROR: Invalid value of PCTDENOM=, expecting one of the following: TOTAL, N.
-2                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 ERROR: 已通过 %ABORT CANCEL 语句取消执行。
 NOTE: 由于收到 CANCEL 请求，SAS 系统已停止处理。
@@ -74,6 +74,6 @@ ERROR: 打印以下页时出错: 1,2.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.34 秒
-      CPU 时间          0.39 秒
+      实际时间          0.30 秒
+      CPU 时间          0.31 秒
       

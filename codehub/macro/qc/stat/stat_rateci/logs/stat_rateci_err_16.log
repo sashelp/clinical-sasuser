@@ -1,12 +1,5 @@
-1                                                            SAS 系统            2026年11月10日 星期二 下午04时25分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
 
-NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
-NOTE: 所有注册表的更改将在会话结束后丢失。
-
-WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
-         您不会看到注册表定制情况。
-NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
-NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -27,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.12 秒
-      CPU 时间          0.10 秒
+      实际时间          0.29 秒
+      CPU 时间          0.29 秒
       
 1          /*==============================================================================
 2           * stat_rateci_err_16.sas - Negative test: SALPHA= out of range
@@ -66,8 +59,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 959        ;
 960        run;
-2                                                       SAS 系统       2026年11月10日 星期二 下午04时25分00秒
-
 961        
 962        %qc_begin(prog=stat_rateci_err_16, macro=stat_rateci);
 #####QC_BEGIN prog=stat_rateci_err_16 macro=stat_rateci
@@ -75,6 +66,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 #####QC_CASE n=1 desc=1 SALPHA out of range must abort
 964        *EXPECTED_ERROR: Invalid value of SALPHA=, expecting value between 0 and 1.;
 965        %qc_abort_marker;
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+
 #####QC_ABORT_MARKER n=1
 966        %stat_rateci(data=rci_in, out=x, by=study, class=trt, var=resp, level=%str('Y'),
 967                     smethod=WALD, salpha=1.5);
@@ -85,6 +78,6 @@ ERROR: 打印以下页时出错: 2.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.15 秒
-      CPU 时间          0.15 秒
+      实际时间          0.34 秒
+      CPU 时间          0.37 秒
       

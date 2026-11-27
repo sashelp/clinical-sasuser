@@ -1,12 +1,5 @@
-1                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
-NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
-NOTE: 所有注册表的更改将在会话结束后丢失。
-
-WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
-         您不会看到注册表定制情况。
-NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
-NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -22,16 +15,20 @@ NOTE: Analytical products:
       SAS/IML 15.2
       SAS/QC 15.2
 
+NOTE: Additional host information:
+
+ X64_10PRO WIN 10.0.19041  Workstation
+
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.15 秒
-      CPU 时间          0.20 秒
+      实际时间          0.44 秒
+      CPU 时间          0.43 秒
       
 1          /*===============================================================================
 2           * sdtm_epoch_err_13.sas - Negative test: TRTEPOCH= not quoted
 3           *===============================================================================
 4           * Macro under test : %sdtm_epoch
-5           * Expected         : abort cancel with "ERROR: Parameter TRTEPOCH= should be a series of quoted strings, separated by
-5        ! comma or space."
+5           * Expected         : abort cancel with "ERROR: Parameter TRTEPOCH= should be a series of quoted strings,
+5        ! separated by comma or space."
 6           *============================================================================*/
 7          /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
 8          %let _qcboot_=%sysfunc(getoption(sysin));
@@ -55,11 +52,9 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.AE_NEG 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
-2                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 
 641        data se_neg;
 642          length usubjid $10 sestdtc seendtc $20 epoch $30;
@@ -71,6 +66,8 @@ NOTE: 数据集 WORK.SE_NEG 有 2 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
       
 
 646        
@@ -89,6 +86,6 @@ ERROR: 打印以下页时出错: 2.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.21 秒
-      CPU 时间          0.26 秒
+      实际时间          0.50 秒
+      CPU 时间          0.51 秒
       

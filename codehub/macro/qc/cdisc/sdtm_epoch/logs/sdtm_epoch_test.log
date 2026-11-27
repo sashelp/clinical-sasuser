@@ -1,12 +1,5 @@
-1                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
-NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
-NOTE: 所有注册表的更改将在会话结束后丢失。
-
-WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
-         您不会看到注册表定制情况。
-NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
-NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -22,9 +15,13 @@ NOTE: Analytical products:
       SAS/IML 15.2
       SAS/QC 15.2
 
+NOTE: Additional host information:
+
+ X64_10PRO WIN 10.0.19041  Workstation
+
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.15 秒
-      CPU 时间          0.20 秒
+      实际时间          0.42 秒
+      CPU 时间          0.40 秒
       
 1          /*===============================================================================
 2           * sdtm_epoch_test.sas - Positive (functional) acceptance tests
@@ -58,8 +55,6 @@ NOTE: “SAS 初始化”所用时间:
 501        %include "&_QCDEV_DS_.\ds_attr.sas";
 553        %include "&_QCDEV_CDISC_.\sdtm_epoch.sas";
 647        
-2                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 648        %qc_begin(prog=sdtm_epoch_test, macro=sdtm_epoch);
 #####QC_BEGIN prog=sdtm_epoch_test macro=sdtm_epoch
 649        
@@ -71,6 +66,8 @@ NOTE: “SAS 初始化”所用时间:
 655         *   ae_doc : documented use case, record date variable AESTDTC only
 656         *   av_ep  : same events plus a non-missing auxiliary VSDTC, used to observe
 657         *            the mapping rules independently of the current VSDTC gate defect
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 658         *--------------------------------------------------------------------------*/
 659        data se_ep;
 660          length usubjid $10 sestdtc seendtc $20 epoch $30;
@@ -101,7 +98,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 数据集 WORK.AE_DOC 有 4 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 677        
@@ -118,8 +115,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 688          usubjid='S02'; seq=9;  ddtc='2024-02-10';       vsdtc=ddtc; output;
 689          usubjid='S03'; seq=10; ddtc='2024-03';          vsdtc=ddtc; output;
 690          usubjid='S03'; seq=11; ddtc='2024-04-05T09:30'; vsdtc=ddtc; output;
-3                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 691          usubjid='S03'; seq=12; ddtc='2024-02-01';       vsdtc=ddtc; output;
 692          usubjid='S03'; seq=13; ddtc='2024-03-15';       vsdtc=ddtc; output;
 693          usubjid='S04'; seq=14; ddtc='2024-01-05';       vsdtc=ddtc; output;
@@ -128,7 +123,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 数据集 WORK.AV_EP 有 14 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 695        
@@ -138,6 +133,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 699        %qc_case(desc=1 documented DTC-only mapping);
 #####QC_CASE n=1 desc=1 documented DTC-only mapping
 700        %sdtm_epoch(data=work.ae_doc, se=work.se_ep, dtc=aestdtc, trtepoch="TRT", out=work.doc_out);
+
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
 NOTE: 已验证输入数据集的排序顺序。
 NOTE: 输入数据集已排序；已被复制到输出数据集。
@@ -168,32 +165,32 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=1 desc=C1 output dataset created
 702        %qc_expect_nobs(ds=work.doc_out, expect=4, desc=C1 row count equals input);
 #####QC_PASS n=1 desc=C1 row count equals input
-703        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C1 S01 event on first
-703      ! SESTDTC);
+703        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C1 S01 event on
+703      ! first SESTDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=1 desc=C1 S01 event on first SESTDTC
-704        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=3, expect=TRT, desc=C1 S01 event on next
-704      ! SESTDTC);
-4                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
+704        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=3, expect=TRT, desc=C1 S01 event on
+704      ! next SESTDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=1 desc=C1 S01 event on next SESTDTC
-705        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=4, expect=FU, desc=C1 S01 event in FU);
+705        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S01' and seq=4, expect=FU, desc=C1 S01 event in
+705      ! FU);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=1 desc=C1 S01 event in FU
-706        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C1 S02 event in SCRN);
+706        %qc_expect_colval(ds=work.doc_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C1 S02 event in
+706      ! SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -205,6 +202,8 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 709         * CASE 2 : output structure and variable attributes
 710         *--------------------------------------------------------------------------*/
 711        %qc_case(desc=2 output structure and variable attributes);
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 #####QC_CASE n=2 desc=2 output structure and variable attributes
 712        %qc_expect_var(ds=work.doc_out, var=epoch, type=C, desc=C2 EPOCH is character);
 #####QC_PASS n=2 desc=C2 EPOCH is character
@@ -238,8 +237,6 @@ NOTE: 从数据集 WORK.SE_EP. 读取了 7 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 7 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-5                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
       CPU 时间          0.00 秒
       
 
@@ -250,7 +247,7 @@ NOTE: 从数据集 WORK.AV_EP. 读取了 14 个观测
 NOTE: 数据集 WORK.RULE_OUT 有 14 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -264,124 +261,124 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=3 desc=C3 output dataset created
 730        %qc_expect_nobs(ds=work.rule_out, expect=14, desc=C3 row count equals input);
 #####QC_PASS n=3 desc=C3 row count equals input
-731        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C3 event on first SESTDTC
-731      !  maps to SCRN);
+731        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C3 event on
+731      ! first SESTDTC maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event on first SESTDTC maps to SCRN
-732        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=2, expect=SCRN, desc=C3 event inside SCRN maps
-732      !  to SCRN);
+732        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=2, expect=SCRN, desc=C3 event inside
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
+732      !  SCRN maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event inside SCRN maps to SCRN
-733        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=3, expect=TRT, desc=C3 event on TRT SESTDTC
-733      ! maps to TRT);
+733        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=3, expect=TRT, desc=C3 event on TRT
+733      ! SESTDTC maps to TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=3 desc=C3 event on TRT SESTDTC maps to TRT
-734        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C3 event on TRT end equals
-734      !  FU start prefers TRT);
+734        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C3 event on TRT
+734      ! end equals FU start prefers TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event on TRT end equals FU start prefers TRT
-735        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=5, expect=FU, desc=C3 event on last SEENDTC
-735      ! maps to FU);
-6                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
+735        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=5, expect=FU, desc=C3 event on last
+735      ! SEENDTC maps to FU);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event on last SEENDTC maps to FU
-736        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=6, expect=, desc=C3 event after last SEENDTC
-736      ! stays unmapped);
+736        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S01' and seq=6, expect=, desc=C3 event after last
+736      !  SEENDTC stays unmapped);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=3 desc=C3 event after last SEENDTC stays unmapped
-737        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C3 S02 event inside SCRN)
-737      ! ;
+737        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C3 S02 event
+737      ! inside SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 S02 event inside SCRN
-738        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=8, expect=TRT, desc=C3 last SEENDTC missing
-738      ! keeps TRT);
+738        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=8, expect=TRT, desc=C3 last SEENDTC
+738      ! missing keeps TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 last SEENDTC missing keeps TRT
-739        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=9, expect=SCRN, desc=C3 S02 event on first
-739      ! SESTDTC);
+739        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S02' and seq=9, expect=SCRN, desc=C3 S02 event on
+739      !  first SESTDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 S02 event on first SESTDTC
-740        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=11, expect=TRT, desc=C3 date-time value maps
-740      ! to TRT);
+740        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=11, expect=TRT, desc=C3 date-time
+740      ! value maps to TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+6                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=3 desc=C3 date-time value maps to TRT
-741        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=12, expect=, desc=C3 event before first
-741      ! SESTDTC stays unmapped);
+741        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=12, expect=, desc=C3 event before
+741      ! first SESTDTC stays unmapped);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event before first SESTDTC stays unmapped
-742        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=13, expect=, desc=C3 event in the date gap
-742      ! stays unmapped);
+742        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=13, expect=, desc=C3 event in the
+742      ! date gap stays unmapped);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-7                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 event in the date gap stays unmapped
-743        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S04' and seq=14, expect=, desc=C3 subject absent from SE
-743      ! stays unmapped);
+743        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S04' and seq=14, expect=, desc=C3 subject absent
+743      ! from SE stays unmapped);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=3 desc=C3 subject absent from SE stays unmapped
-744        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S01' and seq=3, expect=2024-01-15, desc=C3 mapped SESTDTC
-744      !  is the TRT start);
+744        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S01' and seq=3, expect=2024-01-15, desc=C3
+744      ! mapped SESTDTC is the TRT start);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=3 desc=C3 mapped SESTDTC is the TRT start
-745        %qc_expect_colval(ds=work.rule_out, var=seendtc, where=usubjid='S01' and seq=3, expect=2024-02-01, desc=C3 mapped SEENDTC
-745      !  is the TRT end);
+745        %qc_expect_colval(ds=work.rule_out, var=seendtc, where=usubjid='S01' and seq=3, expect=2024-02-01, desc=C3
+745      ! mapped SEENDTC is the TRT end);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -407,8 +404,10 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 数据集 WORK.SE_PART 有 5 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
+7                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 
 761        data in_part;
 762          length usubjid $10 ddtc $20;
@@ -417,8 +416,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 765          usubjid='S03'; seq=1; ddtc='2024-03'; output;
 766          usubjid='S04'; seq=1; ddtc='2024-03'; output;
 767        run;
-
-8                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
 
 NOTE: 数据集 WORK.IN_PART 有 4 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -436,7 +433,7 @@ NOTE: 从数据集 WORK.SE_PART. 读取了 5 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 5 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -444,7 +441,7 @@ NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 5 个观测
 NOTE: 从数据集 WORK.IN_PART. 读取了 4 个观测
 NOTE: 数据集 WORK.PART_OUT 有 4 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
@@ -457,50 +454,50 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 
 770        %qc_expect_ds(ds=work.part_out, desc=C4 output dataset created);
 #####QC_PASS n=4 desc=C4 output dataset created
-771        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=10, expect=, desc=C4 non-last epoch ending in
-771      ! month stays blank);
+771        %qc_expect_colval(ds=work.rule_out, var=epoch, where=usubjid='S03' and seq=10, expect=, desc=C4 non-last epoch
+771      ! ending in month stays blank);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=4 desc=C4 non-last epoch ending in month stays blank
-772        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S03' and seq=10, expect=, desc=C4 non-last partial epoch
-772      ! leaves SESTDTC blank);
+772        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S03' and seq=10, expect=, desc=C4 non-last
+772      ! partial epoch leaves SESTDTC blank);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=4 desc=C4 non-last partial epoch leaves SESTDTC blank
-773        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C4 last epoch ending in
-773      ! month maps to SCRN);
+773        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S01' and seq=1, expect=SCRN, desc=C4 last epoch
+773      ! ending in month maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
-9                                                            SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
+8                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=4 desc=C4 last epoch ending in month maps to SCRN
-774        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S02' and seq=1, expect=TRT, desc=C4 epoch spanning the
-774      ! month maps to TRT);
+774        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S02' and seq=1, expect=TRT, desc=C4 epoch
+774      ! spanning the month maps to TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=4 desc=C4 epoch spanning the month maps to TRT
-775        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S03' and seq=1, expect=SCRN, desc=C4 whole month covered by
-775      !  one epoch maps to SCRN);
+775        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S03' and seq=1, expect=SCRN, desc=C4 whole month
+775      ! covered by one epoch maps to SCRN);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=4 desc=C4 whole month covered by one epoch maps to SCRN
-776        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S04' and seq=1, expect=TRT, desc=C4 month crossing two
-776      ! epochs maps to the later epoch);
+776        %qc_expect_colval(ds=work.part_out, var=epoch, where=usubjid='S04' and seq=1, expect=TRT, desc=C4 month
+776      ! crossing two epochs maps to the later epoch);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -513,16 +510,16 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 780         *--------------------------------------------------------------------------*/
 781        %qc_case(desc=5 subject isolation);
 #####QC_CASE n=5 desc=5 subject isolation
-782        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S02' and seq=7, expect=2024-02-10, desc=C5 S02 uses its
-782      ! own SESTDTC);
+782        %qc_expect_colval(ds=work.rule_out, var=sestdtc, where=usubjid='S02' and seq=7, expect=2024-02-10, desc=C5 S02
+782      ! uses its own SESTDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=5 desc=C5 S02 uses its own SESTDTC
-783        %qc_expect_colval(ds=work.rule_out, var=seendtc, where=usubjid='S02' and seq=8, expect=, desc=C5 S02 uses its own
-783      ! SEENDTC);
+783        %qc_expect_colval(ds=work.rule_out, var=seendtc, where=usubjid='S02' and seq=8, expect=, desc=C5 S02 uses its
+783      ! own SEENDTC);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -538,8 +535,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 789        data av_ip; set work.av_ep; run;
 
 NOTE: 从数据集 WORK.AV_EP. 读取了 14 个观测
-10                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 NOTE: 数据集 WORK.AV_IP 有 14 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -547,6 +542,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       
 
 790        %sdtm_epoch(data=work.av_ip, se=work.se_ep, dtc=ddtc, trtepoch="TRT");
+9                                                       SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 
 NOTE: 已验证输入数据集的排序顺序。
 NOTE: 输入数据集已排序；已被复制到输出数据集。
@@ -564,14 +561,14 @@ NOTE: 从数据集 WORK.AV_IP. 读取了 14 个观测
 NOTE: 数据集 WORK.AV_IP 有 14 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 正在删除 WORK.SDTM_EPOCH1 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 791        %qc_expect_ds(ds=work.av_ip, desc=C6 in-place output exists);
@@ -582,8 +579,8 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=6 desc=C6 EPOCH added in place
 794        %qc_expect_var(ds=work.av_ip, var=seq, type=N, desc=C6 input variables retained);
 #####QC_PASS n=6 desc=C6 input variables retained
-795        %qc_expect_colval(ds=work.av_ip, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C6 in-place boundary mapping
-795      ! prefers TRT);
+795        %qc_expect_colval(ds=work.av_ip, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C6 in-place
+795      ! boundary mapping prefers TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -598,13 +595,11 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_CASE n=7 desc=7 zero observation input
 801        data ae_zero; set work.av_ep(obs=0); run;
 
-11                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 NOTE: 从数据集 WORK.AV_EP. 读取了 0 个观测
 NOTE: 数据集 WORK.AE_ZERO 有 0 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 802        %sdtm_epoch(data=work.ae_zero, se=work.se_ep, dtc=ddtc, trtepoch="TRT", out=work.zero_out);
@@ -615,6 +610,8 @@ NOTE: 从数据集 WORK.SE_EP. 读取了 7 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 7 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
+10                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
       CPU 时间          0.00 秒
       
 
@@ -658,8 +655,6 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 NOTE: 数据集 WORK.SE_KEY 有 3 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-12                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
       CPU 时间          0.00 秒
       
 
@@ -683,6 +678,8 @@ NOTE: 已验证输入数据集的排序顺序。
 NOTE: 输入数据集已排序；已被复制到输出数据集。
 NOTE: 从数据集 WORK.SE_KEY. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 3 个观测和 5 个变量。
+11                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -693,8 +690,8 @@ NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 3 个观测
 NOTE: 从数据集 WORK.AE_KEY. 读取了 3 个观测
 NOTE: 数据集 WORK.KEY_OUT 有 3 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -708,26 +705,24 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=8 desc=C8 row count equals input
 827        %qc_expect_var(ds=work.key_out, var=SUBJID, type=C, desc=C8 SUBJID retained);
 #####QC_PASS n=8 desc=C8 SUBJID retained
-828        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S01' and subjid='001' and seq=1, expect=SCRN, desc=C8 first
-828      ! key subject first record);
+828        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S01' and subjid='001' and seq=1, expect=SCRN,
+828      ! desc=C8 first key subject first record);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=8 desc=C8 first key subject first record
-829        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S01' and subjid='001' and seq=2, expect=TRT, desc=C8 first
-829      ! key subject second record);
-13                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
+829        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S01' and subjid='001' and seq=2, expect=TRT,
+829      ! desc=C8 first key subject second record);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=8 desc=C8 first key subject second record
-830        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S02' and subjid='002' and seq=1, expect=SCRN, desc=C8 second
-830      !  key subject mapped);
+830        %qc_expect_colval(ds=work.key_out, var=epoch, where=usubjid='S02' and subjid='002' and seq=1, expect=SCRN,
+830      ! desc=C8 second key subject mapped);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -751,12 +746,14 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 837        %sdtm_epoch(data=work.av_ep, se=work.se_uns, dtc=ddtc, trtepoch="TRT", out=work.uns_out);
 
+12                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: 输入数据集未遵循排序顺序。
 NOTE: 从数据集 WORK.SE_UNS. 读取了 7 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 7 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -765,8 +762,8 @@ WARNING: Row 6: DDTC is later than the last SEENDTC.
 NOTE: 从数据集 WORK.AV_EP. 读取了 14 个观测
 NOTE: 数据集 WORK.UNS_OUT 有 14 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -778,18 +775,16 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 
 838        %qc_expect_nobs(ds=work.uns_out, expect=14, desc=C9 row count equals input);
 #####QC_PASS n=9 desc=C9 row count equals input
-14                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
-839        %qc_expect_colval(ds=work.uns_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C9 boundary mapping prefers
-839      !  TRT with unsorted SE);
+839        %qc_expect_colval(ds=work.uns_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C9 boundary
+839      ! mapping prefers TRT with unsorted SE);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=9 desc=C9 boundary mapping prefers TRT with unsorted SE
-840        %qc_expect_colval(ds=work.uns_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C9 second subject mapped
-840      ! correctly);
+840        %qc_expect_colval(ds=work.uns_out, var=epoch, where=usubjid='S02' and seq=7, expect=SCRN, desc=C9 second
+840      ! subject mapped correctly);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -819,6 +814,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 已验证输入数据集的排序顺序。
 NOTE: 输入数据集已排序；已被复制到输出数据集。
+13                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: 从数据集 WORK.SE_EP. 读取了 7 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 7 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
@@ -832,29 +829,27 @@ WARNING: Row 6: DDTC is later than the last SEENDTC.
 NOTE: 从数据集 WORK.AV_OLD. 读取了 14 个观测
 NOTE: 数据集 WORK.OLD_OUT 有 14 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 正在删除 WORK.SDTM_EPOCH1 (memtype=DATA)。
-15                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-852        %qc_expect_colval(ds=work.old_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C10 existing EPOCH replaced
-852      !  by boundary TRT value);
+852        %qc_expect_colval(ds=work.old_out, var=epoch, where=usubjid='S01' and seq=4, expect=TRT, desc=C10 existing
+852      ! EPOCH replaced by boundary TRT value);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=10 desc=C10 existing EPOCH replaced by boundary TRT value
-853        %qc_expect_colval(ds=work.old_out, var=epoch, where=usubjid='S01' and seq=6, expect=, desc=C10 unmapped record has blank
-853      ! EPOCH not OLD);
+853        %qc_expect_colval(ds=work.old_out, var=epoch, where=usubjid='S01' and seq=6, expect=, desc=C10 unmapped record
+853      ! has blank EPOCH not OLD);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -887,10 +882,12 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 875          usubjid='S03'; sestdtc='2024-01-15'; seendtc='2024-02-01'; epoch='DOUBLE_BLIND'; output;
 876        run;
 
+14                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: 数据集 WORK.SE_BND 有 7 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 877        data in_bnd;
@@ -898,8 +895,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 879          usubjid='S01'; seq=1; ddtc='2024-01-15'; output;
 880          usubjid='S01'; seq=2; ddtc='2024-02-01'; output;
 881          usubjid='S01'; seq=3; ddtc='2024-01-14'; output;
-16                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 882          usubjid='S01'; seq=4; ddtc='2024-02-02'; output;
 883          usubjid='S02'; seq=5; ddtc='2024-01-15'; output;
 884          usubjid='S03'; seq=6; ddtc='2024-01-15'; output;
@@ -930,7 +925,7 @@ NOTE: 从数据集 WORK.IN_BND. 读取了 6 个观测
 NOTE: 数据集 WORK.BND_OUT 有 6 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -944,53 +939,53 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 #####QC_PASS n=12 desc=C12 output dataset created
 889        %qc_expect_nobs(ds=work.bnd_out, expect=6, desc=C12 row count equals input);
 #####QC_PASS n=12 desc=C12 row count equals input
-890        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C12 boundary SCRN end TRT
-890      ! start prefers TRT);
+890        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C12 boundary SCRN
+890      !  end TRT start prefers TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=12 desc=C12 boundary SCRN end TRT start prefers TRT
-891        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C12 boundary TRT end FU
-891      ! start prefers TRT);
+891        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C12 boundary TRT
+891      ! end FU start prefers TRT);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-17                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
+15                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
 
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
 
 #####QC_PASS n=12 desc=C12 boundary TRT end FU start prefers TRT
-892        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=3, expect=SCRN, desc=C12 date inside SCRN is
-892      ! unaffected);
+892        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=3, expect=SCRN, desc=C12 date inside
+892      ! SCRN is unaffected);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=12 desc=C12 date inside SCRN is unaffected
-893        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=4, expect=FU, desc=C12 date inside FU is
-893      ! unaffected);
+893        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S01' and seq=4, expect=FU, desc=C12 date inside FU
+893      !  is unaffected);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=12 desc=C12 date inside FU is unaffected
-894        %qc_expect_colval(ds=work.bnd_out, var=sestdtc, where=usubjid='S01' and seq=2, expect=2024-01-15, desc=C12 preferred
-894      ! record SESTDTC is TRT start);
+894        %qc_expect_colval(ds=work.bnd_out, var=sestdtc, where=usubjid='S01' and seq=2, expect=2024-01-15, desc=C12
+894      ! preferred record SESTDTC is TRT start);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=12 desc=C12 preferred record SESTDTC is TRT start
-895        %qc_expect_colval(ds=work.bnd_out, var=seendtc, where=usubjid='S01' and seq=2, expect=2024-02-01, desc=C12 preferred
-895      ! record SEENDTC is TRT end);
+895        %qc_expect_colval(ds=work.bnd_out, var=seendtc, where=usubjid='S01' and seq=2, expect=2024-02-01, desc=C12
+895      ! preferred record SEENDTC is TRT end);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=12 desc=C12 preferred record SEENDTC is TRT end
@@ -1000,11 +995,11 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 899         *--------------------------------------------------------------------------*/
 900        %qc_case(desc=13 boundary without treatment epoch);
 #####QC_CASE n=13 desc=13 boundary without treatment epoch
-901        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S02' and seq=5, expect=FU, desc=C13 boundary SCRN end FU
-901      ! start maps to FU);
+901        %qc_expect_colval(ds=work.bnd_out, var=epoch, where=usubjid='S02' and seq=5, expect=FU, desc=C13 boundary SCRN
+901      ! end FU start maps to FU);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=13 desc=C13 boundary SCRN end FU start maps to FU
@@ -1018,13 +1013,13 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-18                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 
 
 NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 7 个观测
 NOTE: 从数据集 WORK.IN_BND. 读取了 6 个观测
 NOTE: 数据集 WORK.BND_NOTRT 有 6 个观测和 6 个变量。
+16                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
       CPU 时间          0.01 秒
@@ -1037,16 +1032,16 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-903        %qc_expect_colval(ds=work.bnd_notrt, var=epoch, where=usubjid='S01' and seq=2, expect=FU, desc=C13 unmatched treatment
-903      ! label falls back to FU);
+903        %qc_expect_colval(ds=work.bnd_notrt, var=epoch, where=usubjid='S01' and seq=2, expect=FU, desc=C13 unmatched
+903      ! treatment label falls back to FU);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=13 desc=C13 unmatched treatment label falls back to FU
-904        %qc_expect_colval(ds=work.bnd_notrt, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C13 unmatched treatment
-904      ! label keeps TRT start boundary);
+904        %qc_expect_colval(ds=work.bnd_notrt, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C13 unmatched
+904      ! treatment label keeps TRT start boundary);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -1078,8 +1073,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
       CPU 时间          0.00 秒
       
-19                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 
 
 NOTE: 正在删除 WORK.SDTM_EPOCH1 (memtype=DATA)。
@@ -1090,16 +1083,18 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 
 911        %qc_expect_ds(ds=work.bnd_cus, desc=C14 output dataset created);
 #####QC_PASS n=14 desc=C14 output dataset created
-912        %qc_expect_colval(ds=work.bnd_cus, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C14 custom label
-912      ! preferred at boundary);
+912        %qc_expect_colval(ds=work.bnd_cus, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C14
+912      ! custom label preferred at boundary);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+17                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
 #####QC_PASS n=14 desc=C14 custom label preferred at boundary
-913        %qc_expect_colval(ds=work.bnd_cus, var=epoch, where=usubjid='S01' and seq=2, expect=FU, desc=C14 non-matching label keeps
-913      !  later epoch);
+913        %qc_expect_colval(ds=work.bnd_cus, var=epoch, where=usubjid='S01' and seq=2, expect=FU, desc=C14 non-matching
+913      ! label keeps later epoch);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -1112,7 +1107,8 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 917         *--------------------------------------------------------------------------*/
 918        %qc_case(desc=15 TRTEPOCH comma list);
 #####QC_CASE n=15 desc=15 TRTEPOCH comma list
-919        %sdtm_epoch(data=work.in_bnd, se=work.se_bnd, dtc=ddtc, trtepoch=%str("TRT","DOUBLE_BLIND"), out=work.bnd_listc);
+919        %sdtm_epoch(data=work.in_bnd, se=work.se_bnd, dtc=ddtc, trtepoch=%str("TRT","DOUBLE_BLIND"),
+919      ! out=work.bnd_listc);
 
 NOTE: 已验证输入数据集的排序顺序。
 NOTE: 输入数据集已排序；已被复制到输出数据集。
@@ -1120,7 +1116,7 @@ NOTE: 从数据集 WORK.SE_BND. 读取了 7 个观测
 NOTE: 数据集 WORK.SDTM_EPOCH1 有 7 个观测和 4 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1138,39 +1134,39 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-20                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 
 920        %qc_expect_ds(ds=work.bnd_listc, desc=C15 output dataset created);
 #####QC_PASS n=15 desc=C15 output dataset created
 921        %qc_expect_nobs(ds=work.bnd_listc, expect=6, desc=C15 row count equals input);
 #####QC_PASS n=15 desc=C15 row count equals input
-922        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C15 first list value
-922      ! preferred at boundary);
+922        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S01' and seq=1, expect=TRT, desc=C15 first list
+922      ! value preferred at boundary);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=15 desc=C15 first list value preferred at boundary
-923        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C15 TRT preferred at TRT
-923      ! end boundary);
+923        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C15 TRT
+923      ! preferred at TRT end boundary);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
+18                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 #####QC_PASS n=15 desc=C15 TRT preferred at TRT end boundary
-924        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C15 second list
-924      ! value preferred at boundary);
+924        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C15
+924      ! second list value preferred at boundary);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
 #####QC_PASS n=15 desc=C15 second list value preferred at boundary
-925        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S02' and seq=5, expect=FU, desc=C15 no list value at
-925      ! boundary keeps later epoch);
+925        %qc_expect_colval(ds=work.bnd_listc, var=epoch, where=usubjid='S02' and seq=5, expect=FU, desc=C15 no list
+925      ! value at boundary keeps later epoch);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -1198,11 +1194,9 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.SDTM_EPOCH1. 读取了 7 个观测
 NOTE: 从数据集 WORK.IN_BND. 读取了 6 个观测
 NOTE: 数据集 WORK.BND_LISTS 有 6 个观测和 6 个变量。
-21                                                           SAS 系统            2026年11月 9日 星期一 下午11时00分00秒
-
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
       
 
 
@@ -1214,20 +1208,22 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 
 932        %qc_expect_ds(ds=work.bnd_lists, desc=C16 output dataset created);
 #####QC_PASS n=16 desc=C16 output dataset created
-933        %qc_expect_colval(ds=work.bnd_lists, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C16 TRT preferred with
-933      ! space list);
-NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
-      
-
-#####QC_PASS n=16 desc=C16 TRT preferred with space list
-934        %qc_expect_colval(ds=work.bnd_lists, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C16 second list
-934      ! value preferred at boundary);
+933        %qc_expect_colval(ds=work.bnd_lists, var=epoch, where=usubjid='S01' and seq=2, expect=TRT, desc=C16 TRT
+933      ! preferred with space list);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+
+#####QC_PASS n=16 desc=C16 TRT preferred with space list
+934        %qc_expect_colval(ds=work.bnd_lists, var=epoch, where=usubjid='S03' and seq=6, expect=DOUBLE_BLIND, desc=C16
+934      ! second list value preferred at boundary);
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+19                                                      SAS 系统       2026年11月27日 星期五 下午12时03分00秒
+
 
 #####QC_PASS n=16 desc=C16 second list value preferred at boundary
 935        
@@ -1236,6 +1232,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.93 秒
-      CPU 时间          0.78 秒
+      实际时间          1.33 秒
+      CPU 时间          1.35 秒
       

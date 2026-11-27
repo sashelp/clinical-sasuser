@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月27日 星期五 上午11时02分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时06分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.20 秒
-      CPU 时间          0.18 秒
+      实际时间          0.33 秒
+      CPU 时间          0.34 秒
       
 1          /*==============================================================================
 2           * stat_summaryc_err_21.sas - Negative test: TOTLEVELLAB= not quoted
@@ -55,7 +55,7 @@ NOTE: “SAS 初始化”所用时间:
 NOTE: 数据集 WORK.SC_OK 有 4 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 915        ;
@@ -71,6 +71,6 @@ ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.24 秒
-      CPU 时间          0.21 秒
+      实际时间          0.37 秒
+      CPU 时间          0.42 秒
       

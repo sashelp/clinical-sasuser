@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,8 +20,8 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.14 秒
-      CPU 时间          0.09 秒
+      实际时间          0.39 秒
+      CPU 时间          0.40 秒
       
 1          /*===============================================================================
 2           * sdtm_lobxfl_test.sas - Positive (functional) acceptance tests
@@ -66,7 +66,7 @@ NOTE: “SAS 初始化”所用时间:
 712         *             S03 partial ISO date and date-time value
 713         *             S04 missing DTC and a tie on the latest DTC
 714         *             S05 all records after RFDTC
-2                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 715         *             S06 subject absent from DM
 716         *--------------------------------------------------------------------------*/
@@ -82,8 +82,8 @@ NOTE: “SAS 初始化”所用时间:
 
 NOTE: 数据集 WORK.DM 有 6 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 726        
@@ -131,10 +131,10 @@ NOTE: 从数据集 WORK.DM. 读取了 6 个观测
 NOTE: 从数据集 WORK.LBMAIN. 读取了 20 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 20 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
-3                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+3                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 
@@ -142,7 +142,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 20 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 20 个观测和 8 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -202,9 +202,9 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 765      ! expect=Y, desc=C1 second test flagged independently);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-4                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+4                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=1 desc=C1 second test flagged independently
@@ -260,7 +260,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 779      ! excluded);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=2 desc=C2 ND excluded
@@ -270,7 +270,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-5                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+5                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 #####QC_PASS n=2 desc=C2 UK excluded
@@ -278,7 +278,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 781      ! excluded latest record does not take the flag);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=2 desc=C2 excluded latest record does not take the flag
@@ -322,7 +322,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 795      !  flagged);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=4 desc=C4 subject absent from DM not flagged
@@ -338,7 +338,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-6                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+6                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 #####QC_PASS n=5 desc=C5 partial date eligible on common prefix
@@ -385,7 +385,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -404,9 +404,9 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 1 个观测
 NOTE: 数据集 WORK.LBDT_OUT 有 2 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
-7                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+7                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 
@@ -462,7 +462,7 @@ NOTE: 从数据集 WORK.LB_NUM. 读取了 4 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 4 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -470,18 +470,18 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 4 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 4 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
-8                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+8                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 1 个观测
       WHERE (LBSTRESN>.Z) and (' '<TRIM(_dtc_)) and (TRIM(_dtc_)<=:TRIM(_rfdtc_));
 NOTE: 数据集 WORK.SDTM_LOBXFL2 有 1 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -522,7 +522,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 835      ! excluded);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=7 desc=C7 special missing Z excluded
@@ -530,7 +530,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 836      ! result);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=7 desc=C7 zero is a valid result
@@ -542,7 +542,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_CASE n=8 desc=8 existing BLFL reset
 842        data lb_exist;
 843          length USUBJID $10 LBTESTCD $8 LBDTC $20 LBORRES $8 LOBXFL $1;
-9                                                       SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+9                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 844          USUBJID='S01'; LBTESTCD='ALT'; LBDTC='2024-01-05'; LBORRES='1'; LOBXFL='Y'; output;
 845          USUBJID='S01'; LBTESTCD='ALT'; LBDTC='2024-01-09'; LBORRES='2'; LOBXFL='Y'; output;
@@ -562,7 +562,7 @@ NOTE: 从数据集 WORK.DM. 读取了 6 个观测
 NOTE: 从数据集 WORK.LB_EXIST. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -610,11 +610,11 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_PASS n=8 desc=C8 old flag cleared
 851        %qc_expect_colval(ds=work.lbe_out, var=LOBXFL, where=lbdtc='2024-01-09', expect=Y, desc=C8 new latest record
 851      ! flagged);
-10                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+10                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=8 desc=C8 new latest record flagged
@@ -641,7 +641,7 @@ NOTE: 从数据集 WORK.LB_IP. 读取了 20 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 20 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -649,7 +649,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 20 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 20 个观测和 8 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -676,9 +676,9 @@ NOTE: 正在删除 WORK.SDTM_LOBXFL1 (memtype=DATA)。
 NOTE: 正在删除 WORK.SDTM_LOBXFL2 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
-11                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+11                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 860        %qc_expect_nobs(ds=work.lb_ip, expect=20, desc=C9 in place row count unchanged);
@@ -689,7 +689,7 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 862      ! expect=Y, desc=C9 in place flag correct);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=9 desc=C9 in place flag correct
@@ -716,7 +716,7 @@ NOTE: 从数据集 WORK.LB_ZERO. 读取了 0 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 0 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -724,7 +724,7 @@ NOTE: 输入数据集为空。
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 0 个观测和 8 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -733,7 +733,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 0 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL2 有 0 个观测和 9 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -746,7 +746,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-12                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+12                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 NOTE: 正在删除 WORK.SDTM_LOBXFL1 (memtype=DATA)。
@@ -814,7 +814,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 0 个观测
       WHERE LBORRES in (' ', 'NA', 'ND', 'UK') or (' '>=TRIM(_dtc_)) or (not (TRIM(_dtc_)<=:TRIM(_rfdtc_)));
 NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 3 个观测
 NOTE: 数据集 WORK.LBNB_OUT 有 3 个观测和 6 个变量。
-13                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+13                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -865,7 +865,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 数据集 WORK.LB_MBY 有 3 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 905        %sdtm_lobxfl(data=work.lb_mby, out=work.lbmby_out, var=LBORRES, dtc=LBDTC,
@@ -877,12 +877,12 @@ NOTE: 从数据集 WORK.LB_MBY. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 3 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 3 个观测
-14                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+14                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 3 个观测和 8 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
@@ -906,7 +906,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 3 个观测
 NOTE: 数据集 WORK.LBMBY_OUT 有 3 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -921,7 +921,7 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 908      ! first BY combination flagged);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 #####QC_PASS n=12 desc=C12 first BY combination flagged
@@ -950,7 +950,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 916        data lb_1p;
 917          length USUBJID $10 LBTESTCD $8 LBDTC $20 LBORRES $8 REFDTC $20;
 918          USUBJID='S01'; LBTESTCD='ALT'; LBDTC='2024-01-05'; LBORRES='1'; REFDTC='2024-01-06'; output;
-15                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+15                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 919          USUBJID='S01'; LBTESTCD='ALT'; LBDTC='2024-01-09'; LBORRES='2'; REFDTC='2024-01-06'; output;
 920        run;
@@ -958,7 +958,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 数据集 WORK.LB_1P 有 2 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 921        %sdtm_lobxfl(data=work.lb_1p, out=work.lb1p_out, var=LBORRES, dtc=LBDTC,
@@ -968,7 +968,7 @@ NOTE: 从数据集 WORK.LB_1P. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -976,7 +976,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -995,7 +995,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 1 个观测
 NOTE: 数据集 WORK.LB1P_OUT 有 2 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1018,7 +1018,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 924      ! reference excludes later record);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-16                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+16                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
       CPU 时间          0.00 秒
       
@@ -1069,7 +1069,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1086,7 +1086,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 1 个观测
       WHERE LBORRES in (' ', 'NA', 'ND', 'UK') or (' '>=TRIM(_dtc_)) or (not (TRIM(_dtc_)<=:TRIM(_rfdtc_)));
 NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 1 个观测
 NOTE: 数据集 WORK.LB2P_OUT 有 2 个观测和 6 个变量。
-17                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+17                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -1105,7 +1105,7 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 941      ! accepts WORK dataset);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=14 desc=C14 two-part RFDTC accepts WORK dataset
@@ -1127,7 +1127,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 逻辑库引用名 QCLIB 引用了与 WORK 相同的物理逻辑库。
 NOTE: 已成功分配逻辑库引用名“QCLIB”，如下所示: 
        引擎:        V9 
-       物理名: C:\Users\sasuser\AppData\Local\Temp\SAS Temporary Files\_TD5892_HJG251215144921_
+       物理名: C:\Users\sasuser\AppData\Local\Temp\SAS Temporary Files\_TD19676_HJG251215144921_
 949        data qclib.dm3;
 950          length USUBJID $10 RFXSTDTC $20;
 951          USUBJID='S01'; RFXSTDTC='2024-01-10'; output;
@@ -1154,7 +1154,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 958        %sdtm_lobxfl(data=work.lb_3p, out=work.lb3p_out, var=LBORRES, dtc=LBDTC,
 959                      by=LBTESTCD, blfl=LOBXFL, subject=USUBJID,
 960                      rfdtc=qclib.dm3.rfxstdtc);
-18                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+18                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 NOTE: 从数据集 QCLIB.DM3. 读取了 1 个观测
@@ -1170,7 +1170,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 2 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 2 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1189,7 +1189,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 1 个观测
 NOTE: 数据集 WORK.LB3P_OUT 有 2 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1222,7 +1222,7 @@ NOTE: 已取消对逻辑库引用名 QCLIB 的分配。
 965        /*----------------------------------------------------------------------------
 966         * CASE 16 : SUBJECT= uses a custom key variable
 967         *--------------------------------------------------------------------------*/
-19                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+19                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 968        %qc_case(desc=16 custom SUBJECT variable);
 #####QC_CASE n=16 desc=16 custom SUBJECT variable
@@ -1256,7 +1256,7 @@ NOTE: 从数据集 WORK.LB_S. 读取了 1 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 1 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1264,7 +1264,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 1 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 1 个观测和 7 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1273,7 +1273,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 1 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL2 有 1 个观测和 8 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1290,10 +1290,10 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 正在删除 WORK.SDTM_LOBXFL1 (memtype=DATA)。
 NOTE: 正在删除 WORK.SDTM_LOBXFL2 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
-20                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+20                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 979        %qc_expect_nobs(ds=work.lbs_out, expect=1, desc=C16 custom key row count);
@@ -1302,7 +1302,7 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
 980      ! matched and flagged);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=16 desc=C16 custom key subject matched and flagged
@@ -1334,7 +1334,7 @@ NOTE: 从数据集 WORK.LB_ATTR. 读取了 1 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 1 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1358,12 +1358,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.SDTM_LOBXFL1. 读取了 0 个观测
       WHERE LBORRES in (' ', 'NA', 'ND', 'UK') or (' '>=TRIM(_dtc_)) or (not (TRIM(_dtc_)<=:TRIM(_rfdtc_)));
 NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 1 个观测
-21                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+21                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 NOTE: 数据集 WORK.LBA_OUT 有 1 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1399,7 +1399,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 1007     ! expect=Y, desc=C18 last tied record flagged);
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 #####QC_PASS n=18 desc=C18 last tied record flagged
@@ -1426,7 +1426,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 
 NOTE: 数据集 WORK.LB_DOM 有 3 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-22                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+22                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -1439,7 +1439,7 @@ NOTE: 从数据集 WORK.LB_DOM. 读取了 3 个观测
 NOTE: 数据集 WORK.SDTM_LOBXFL1 有 3 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1466,7 +1466,7 @@ NOTE: 从数据集 WORK.SDTM_LOBXFL2. 读取了 3 个观测
 NOTE: 数据集 WORK.LB_DOM 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1494,7 +1494,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-23                                                      SAS 系统       2026年11月 9日 星期一 下午02时04分00秒
+23                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 #####QC_PASS n=19 desc=C19 default BY keeps test level grouping
 1024       
@@ -1513,6 +1513,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.80 秒
-      CPU 时间          0.54 秒
+      实际时间          1.18 秒
+      CPU 时间          1.18 秒
       
