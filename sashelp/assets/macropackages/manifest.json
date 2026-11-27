@@ -21,6 +21,14 @@
                                   ],
                         "fingerprint":  "65FB0FE28C407570EEA572670C3F796E8E69B835"
                     },
+    "ds_splitvar":  {
+                        "files":  [
+                                      "ds_splitvar.sas",
+                                      "ds_varlist.sas",
+                                      "var_coexist.sas"
+                                  ],
+                        "fingerprint":  "D2E40A0972057A322544DD669E9E53A98077C87B"
+                    },
     "ds_zipvarlen":  {
                          "files":  [
                                        "ds_attr.sas",
@@ -104,7 +112,7 @@
                                         "var_coexist.sas",
                                         "var_exist.sas"
                                     ],
-                          "fingerprint":  "6A6545C3F5000078716C8FEDEFEDBEF2D59555B8"
+                          "fingerprint":  "655E8B08A9B28E3B563CD3D6DC5ED6C94E70C236"
                       },
     "stat_summaryn":  {
                           "files":  [
@@ -113,7 +121,7 @@
                                         "var_coexist.sas",
                                         "var_exist.sas"
                                     ],
-                          "fingerprint":  "CEB5712F57A6BEDD75F3AD147F76870E26D23785"
+                          "fingerprint":  "8EC02083910A39F2CE5663BF5B200F6C9BA4BD68"
                       },
     "nodup":  {
                   "files":  [
@@ -136,6 +144,7 @@
                                   "dir_memlist.sas",
                                   "ds_attr.sas",
                                   "ds_num2char.sas",
+                                  "ds_splitvar.sas",
                                   "ds_varlist.sas",
                                   "ds_zipvarlen.sas",
                                   "file_attr.sas",
@@ -165,6 +174,6 @@
                                   "windex.sas",
                                   "words.sas"
                               ],
-                    "fingerprint":  "F5928216D0B3AE7B8E3A5323FFE1286DD889D89E"
+                    "fingerprint":  "4F9D53160601A2C1F021207634D8CD11FE90B9FB"
                 }
 }

@@ -68,7 +68,7 @@
 *Dependency : %var_exist, %var_coexist, %ds_attr
 *Version    : SAS 9.4M7
 *History    : 2026-11-07, Luo Hao, Original version
-*History    : 2026-11-19, Luo Hao, Change behavior: TOTCLASSLAB= and TOTLEVELLAB= should take quoted string as input
+*History    : 2026-11-27, Luo Hao, Change behavior: TOTCLASSLAB= and TOTLEVELLAB= should take quoted string as input
 */
 
 %macro stat_summaryc(data=,out=_data_,by=,class=,var=,percent=col,test=NONE,test0freq=N,alpha=0.05,pctdenom=N,pctfmt=8.1,
@@ -139,7 +139,6 @@
   %let test=NONE;
   %put WARNING: Only one overall group is analysed, thus TEST= option will be forced to NONE;
 %end;
-%if &classnlevel.=0 %then %let class=_CLASS_;
 
 /*2. Core processing*/
 /*2.1 Data check*/
@@ -148,6 +147,7 @@
     by &by.;
   run;
 %end;
+%if &classnlevel.=0 %then %let class=_CLASS_;
 
 data stat_summaryc_dsin(keep=&by. _byidx_ &class. &var.);
   set %sysfunc(ifc(&by.^=,stat_summaryc_sorted,&data.));

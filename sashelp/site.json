@@ -3,7 +3,7 @@
     "name": "SAS/HELP",
     "home": "index.html"
   },
-  "macroSource": "../codehub/macro/dev",
+  "macroSource": "../codehub/Macro/dev",
   "sections": {
     "macrohub": {
       "label": "宏程序库",
@@ -31,6 +31,7 @@
           "items": [
             { "slug": "ds_attr" },
             { "slug": "ds_num2char" },
+            { "slug": "ds_splitvar" },
             { "slug": "ds_varlist" },
             { "slug": "ds_zipvarlen" }
           ]

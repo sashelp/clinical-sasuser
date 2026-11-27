@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta>
+<title>ds_splitvar - 宏程序库</title>
+<link rel="stylesheet" type="text/css" href="../assets/base.css" />
+<link rel="stylesheet" type="text/css" href="../assets/macrohub.css" />
+</head>
+
+<body>
+<!--#HEADER#-->
+<div id="header">
+<div class="left">
+<a href="../index.html"><span style="color: #0070C0;">SAS</span>/<span style="color: #70AD47;">HELP</span></a>
+</div>
+<div class="right">
+<a href="index.html">宏目录</a>
+<a href="">文档</a>
+<a href="conventions.html">开发约定</a>
+</div>
+</div>
+<!--/#HEADER#-->
+
+<!--#NAV#-->
+<div id="nav">
+<ul>
+<li class="nav-cat">变量操作</li>
+<li><a href="var_attr.html">var_attr</a></li>
+<li><a href="var_coexist.html">var_coexist</a></li>
+<li><a href="var_exist.html">var_exist</a></li>
+<li><a href="var_nlevel.html">var_nlevel</a></li>
+<li class="nav-cat">数据集操作</li>
+<li><a href="ds_attr.html">ds_attr</a></li>
+<li><a href="ds_num2char.html">ds_num2char</a></li>
+<li><a href="ds_splitvar.html" class="current">ds_splitvar</a></li>
+<li><a href="ds_varlist.html">ds_varlist</a></li>
+<li><a href="ds_zipvarlen.html">ds_zipvarlen</a></li>
+<li class="nav-cat">逻辑库操作</li>
+<li><a href="lib_memlist.html">lib_memlist</a></li>
+<li><a href="lib_zipvarlen.html">lib_zipvarlen</a></li>
+<li class="nav-cat">目录操作</li>
+<li><a href="dir_attr.html">dir_attr</a></li>
+<li><a href="dir_exist.html">dir_exist</a></li>
+<li><a href="dir_memlist.html">dir_memlist</a></li>
+<li class="nav-cat">文件操作</li>
+<li><a href="file_attr.html">file_attr</a></li>
+<li class="nav-cat">CDISC 标准</li>
+<li><a href="sdtm_epoch.html">sdtm_epoch</a></li>
+<li><a href="sdtm_fulldomain.html">sdtm_fulldomain</a></li>
+<li><a href="sdtm_lobxfl.html">sdtm_lobxfl</a></li>
+<li class="nav-cat">统计分析</li>
+<li><a href="stat_countocc.html">stat_countocc</a></li>
+<li><a href="stat_rateci.html">stat_rateci</a></li>
+<li><a href="stat_summaryc.html">stat_summaryc</a></li>
+<li><a href="stat_summaryn.html">stat_summaryn</a></li>
+<li class="nav-cat">开源宏</li>
+<li><a href="for.html">for</a></li>
+<li><a href="nodup.html">nodup</a></li>
+<li><a href="parmv.html">parmv</a></li>
+<li><a href="prefix.html">prefix</a></li>
+<li><a href="range.html">range</a></li>
+<li><a href="seplist.html">seplist</a></li>
+<li><a href="sorted.html">sorted</a></li>
+<li><a href="splitmac.html">splitmac</a></li>
+<li><a href="suffix.html">suffix</a></li>
+<li><a href="suffix_counter.html">suffix_counter</a></li>
+<li><a href="windex.html">windex</a></li>
+<li><a href="words.html">words</a></li>
+</ul>
+</div>
+<!--/#NAV#-->
+
+<div id="section">
+<p class="crumb"><a href="index.html">宏程序库</a> / 数据集操作</p>
+<h2>ds_splitvar</h2>
+<p class="subtitle">将超长字符变量按空格切分为不超过 200 字节的子变量</p>
+<p class="dependency">依赖: <a href="var_coexist.html">var_coexist</a>, <a href="ds_varlist.html">ds_varlist</a></p>
+<hr/>
+
+<div class="detail">
+
+<h3 id="toc">目录</h3>
+<ul class="toc">
+<li><a href="#name">名称</a></li>
+<li><a href="#brief">简介</a></li>
+<li><a href="#syntax">语法</a></li>
+<li><a href="#parameters">参数说明</a></li>
+<li><a href="#examples">用法示例</a></li>
+<li><a href="#notes">注意事项</a></li>
+<li><a href="#risks">已知风险</a></li>
+<li><a href="#source">源代码</a></li>
+<li><a href="#history">修订记录</a></li>
+</ul>
+
+<h3 id="name">名称</h3>
+<p><code>ds_splitvar</code></p>
+
+<h3 id="brief">简介</h3>
+<p>将 <code>VAR=</code> 指定的字符变量按空格切分为若干子变量，每个子变量的值不超过 200 字节。第一段沿用源变量名，后续段在源变量名后追加序号；源变量从输出中删除，未列入 <code>VAR=</code> 的变量保持不变。切分按字节进行，使用 <code>KSUBSTRB</code>，多字节字符不会被截成两半。</p>
+<p>是否切分由数据的实际值长度决定：仅当 <code>VAR=</code> 中存在超过 200 字节的值时才进入切分流程；所有值均不超过 200 字节或数据集为 0 观测时，直接复制输入数据集。</p>
+
+<h3 id="syntax">语法</h3>
+<pre class="code">%ds_splitvar(data=&lt;dataset&gt;, var=&lt;var-list&gt; &lt;, out=&lt;dataset&gt; &lt;, namemaxlen=8&gt; &lt;, leadingspace=drop&gt;&gt;)</pre>
+<p>该宏为过程式宏，生成输出数据集，不返回值。</p>
+
+<h3 id="parameters">参数说明</h3>
+<table class="macro-table">
+<col width="18%" />
+<col width="12%" />
+<col width="12%" />
+<col width="58%" />
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATA=</td>
+<td>必需参数</td>
+<td>无</td>
+<td>输入数据集名。</td>
+</tr>
+<tr>
+<td>VAR=</td>
+<td>必需参数</td>
+<td>无</td>
+<td>待切分的字符变量，空格分隔。必须全部存在且为字符型。</td>
+</tr>
+<tr>
+<td>OUT=</td>
+<td>可选参数</td>
+<td>&DATA.</td>
+<td>输出数据集名。与 <code>DATA=</code> 相同时就地替换。</td>
+</tr>
+<tr>
+<td>NAMEMAXLEN=</td>
+<td>可选参数</td>
+<td>8</td>
+<td>后续子变量名的最大长度，取值 8–32。第一段保留源变量名，不受此限制；后续段保留源名前 <code>NAMEMAXLEN</code> 减去序号位数个字符，再追加序号。</td>
+</tr>
+<tr>
+<td>LEADINGSPACE=</td>
+<td>可选参数</td>
+<td>DROP</td>
+<td>是否保留值的前导空白。<br/>
+DROP：去掉前导空白。<br/>
+KEEP：保留前导空白，第一个子变量以原值的空白开头。</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="examples">用法示例</h3>
+
+<h4>示例 1：无空格的超长值</h4>
+<pre class="code">data class;
+  set sashelp.class;
+  length asd $500;
+  asd=repeat('asd',100);
+run;
+
+%ds_splitvar(data=class,out=tab4,var=asd)
+
+proc sql;
+  select name, length from dictionary.columns
+  where libname='WORK' and memname='TAB4';
+quit;</pre>
+<p class="result-label">运行结果（WORK.TAB4）：</p>
+<table class="macro-table result-table">
+<col width="30%" />
+<col width="30%" />
+<col width="40%" />
+<thead>
+<tr><th>变量名</th><th>变量长度</th><th>值字节数</th></tr>
+</thead>
+<tbody>
+<tr><td>ASD</td><td>200</td><td>200</td></tr>
+<tr><td>ASD1</td><td>200</td><td>103</td></tr>
+</tbody>
+</table>
+<p>原值为 303 字节（<code>asd</code> 重复 101 次），按 200 字节硬切为两段；因为没有空格，切分点不会回退。</p>
+
+<h4>示例 2：含空格的值在空格处切分</h4>
+<pre class="code">data sp;
+  length txt $600;
+  txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+run;
+
+%ds_splitvar(data=sp,out=spo,var=txt)</pre>
+<p class="result-label">运行结果（WORK.SPO）：</p>
+<table class="macro-table result-table">
+<col width="30%" />
+<col width="30%" />
+<col width="40%" />
+<thead>
+<tr><th>变量名</th><th>变量长度</th><th>值字节数</th></tr>
+</thead>
+<tbody>
+<tr><td>TXT</td><td>200</td><td>150</td></tr>
+<tr><td>TXT1</td><td>200</td><td>150</td></tr>
+<tr><td>TXT2</td><td>200</td><td>150</td></tr>
+</tbody>
+</table>
+<p>原值 452 字节，由三段 150 字节的单词组成；每段都在空格处切开，三个子变量各 150 字节。</p>
+
+<h4>示例 3：NAMEMAXLEN= 控制子变量名</h4>
+<pre class="code">data n;
+  length LONGVARIABLE $600;
+  LONGVARIABLE=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+run;
+
+%ds_splitvar(data=n,out=no,var=LONGVARIABLE,namemaxlen=16)</pre>
+<p>输出变量名为 <code>LONGVARIABLE</code>、<code>LONGVARIABLE1</code>、<code>LONGVARIABLE2</code>。默认 <code>NAMEMAXLEN=8</code> 时，后续段名为 <code>LONGVAR1</code>、<code>LONGVAR2</code>。</p>
+
+<h4>示例 4：LEADINGSPACE= 处理前导空白</h4>
+<pre class="code">data lk;
+  length txt $600;
+  txt='   '||repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+run;
+
+%ds_splitvar(data=lk,out=lko,var=txt,leadingspace=keep)</pre>
+<p><code>LEADINGSPACE=KEEP</code> 时第一个子变量为 153 字节（3 个前导空格 + 150 个 A），后续段为 151、151 字节；<code>LEADINGSPACE=DROP</code>（默认）时前导空格被去掉，三段均为 150 字节。</p>
+
+<h3 id="notes">注意事项</h3>
+<ul class="notes">
+<li>切分按字节进行，使用 <code>KSUBSTRB</code>，多字节字符不会被截成两半。</li>
+<li>第一段保留源变量名；后续段按 <code>NAMEMAXLEN=</code> 截断前缀后追加序号。</li>
+<li>只有实际值超过 200 字节时才切分；所有值不超过 200 字节或数据集为 0 观测时原样输出（声明长度可仍大于 200）。</li>
+<li>源变量从输出中删除；子变量追加在数据集末尾。</li>
+<li>源变量的标签复制到每个子变量；格式与输入格式不继承。</li>
+<li><code>VAR=</code> 中同时列出的短变量也会被重建为长度 200。</li>
+<li><code>LEADINGSPACE=DROP</code> 去掉值的前导空白，<code>KEEP</code> 将其保留在第一个子变量中。</li>
+</ul>
+
+<h3 id="risks">已知风险</h3>
+<p>以下列出当前版本的使用约束与冲突风险。</p>
+
+<h4>1. 子变量重名</h4>
+<ul class="notes">
+<li>序号命名只保证同一变量内部唯一。两个源变量在 <code>NAMEMAXLEN=</code> 限制下前缀相同时，后续段会生成同名子变量，<code>PROC TRANSPOSE</code> 会报 "ID 值在相同的 BY 组中出现了两次"，输出数据集不完整。</li>
+<li>子变量名与输入数据集中的其他变量同名时，字符型变量会被静默覆盖或截断，数值型变量会触发 "已定义为字符型和数值型" 错误。</li>
+<li>当前版本不做名称冲突检测。</li>
+</ul>
+
+<h4>2. 内部工作变量与临时数据集</h4>
+<ul class="notes">
+<li>宏固定使用 <code>_eof_</code>、<code>_maxlen_</code>、<code>_rownum_</code>、<code>_varidx_</code>、<code>_varnam_</code>、<code>_subnam_</code>、<code>_sublab_</code>、<code>_substr_</code>、<code>_leftstr_</code>、<code>_seq_</code> 作为工作变量，输入数据集若含同名变量会冲突。</li>
+<li>切分流程使用 <code>WORK.DS_SPLITVAR1</code> / <code>WORK.DS_SPLITVAR2</code>；若 WORK 中已有同名数据集，切分时会被覆盖，结束后被删除。</li>
+</ul>
+
+<h4>3. 数据驱动的输出结构</h4>
+<ul class="notes">
+<li>是否切分取决于实际值长度而非声明长度，同一程序在不同数据上可能得到不同的变量结构。</li>
+<li><code>VAR=</code> 中无需切分的短变量仍会被重建为长度 200，并丢失格式（标签保留）。</li>
+</ul>
+
+<h3 id="source">源代码</h3>
+<p class="download"><a href="../../codehub/macro/dev/ds/ds_splitvar.sas" download>ds_splitvar.sas</a></p>
+<p class="download"><a href="../assets/macropackages/ds_splitvar.zip" download>ds_splitvar and its dependencies.zip</a></p>
+
+<h3 id="history">修订记录</h3>
+<table class="macro-table">
+<col width="16%" />
+<col width="12%" />
+<col width="72%" />
+<thead>
+<tr>
+<th>日期</th>
+<th>修订人</th>
+<th>修订内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-26</td>
+<td>Luo Hao</td>
+<td>原始版本。</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script src="../assets/macrohub_copy.js"></script>
+</body>
+</html>

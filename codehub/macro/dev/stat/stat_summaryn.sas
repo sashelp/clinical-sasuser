@@ -72,7 +72,7 @@
 *Dependency : %var_exist, %var_coexist, %ds_attr
 *Version    : SAS 9.4M7
 *History    : 2026-11-07, Luo Hao, Original version
-*History    : 2026-11-19, Luo Hao, Change behavior: TOTCLASSLAB= should take quoted string as input
+*History    : 2026-11-27, Luo Hao, Change behavior: TOTCLASSLAB= should take quoted string as input
 */
 
 %macro stat_summaryn(data=,out=_data_,by=,class=,var=,statis=n_nmiss mean_std median q1_q3 min_max,
@@ -140,7 +140,6 @@
   %let test=NONE;
   %put WARNING: Only one overall group is analysed, thus TEST= option will be forced to NONE;
 %end;
-%if &classnlevel.=0 %then %let class=_CLASS_;
 
 /*2. Core processing*/
 /*2.1 Data check*/
@@ -149,6 +148,7 @@
     by &by.;
   run;
 %end;
+%if &classnlevel.=0 %then %let class=_CLASS_;
 
 data stat_summaryn_dsin(keep=&by. _byidx_ &class. _varidx_ _varval_ _declen_ %if &gm_needed.=1 %then %str(_varval_log_);) 
      stat_summaryn_attr(keep=&var.);

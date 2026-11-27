@@ -4,8 +4,8 @@
 
 ## 内容
 
-- `codehub/macro/dev`：21 个自研 SAS 宏 + 12 个开源导入宏
-- `codehub/macro/qc`：21 个宏的验收测试，覆盖正测试、负测试与缺陷回归
+- `codehub/macro/dev`：22 个自研 SAS 宏 + 12 个开源导入宏
+- `codehub/macro/qc`：22 个宏的验收测试，覆盖正测试、负测试与缺陷回归
 - `codehub/gallery`：41 个 GTL 图形模板及同名 RTF 输出
 - `codehub/script`：编码转换、文档转换等小工具
 - `sashelp`：纯静态站点（宏程序库 / 知识库 / 图形库 / 关于）

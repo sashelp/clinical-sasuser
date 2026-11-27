@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月19日 星期四 下午02时06分00秒
+1                                                       SAS 系统       2026年11月27日 星期五 上午11时03分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,7 +20,7 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.16 秒
+      实际时间          0.18 秒
       CPU 时间          0.17 秒
       
 1          /*==============================================================================
@@ -51,7 +51,7 @@ NOTE: “SAS 初始化”所用时间:
 NOTE: 数据集 WORK.SN_EMPTY 有 0 个观测和 1 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 977        
@@ -65,13 +65,13 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 982        %stat_summaryn(data=sn_empty, out=oerr, var=x);
 ERROR: Dataset sn_empty has 0 observations.
 ERROR: 已通过 %ABORT CANCEL 语句取消执行。
-2                                                       SAS 系统       2026年11月19日 星期四 下午02时06分00秒
+2                                                       SAS 系统       2026年11月27日 星期五 上午11时03分00秒
 
 NOTE: 由于收到 CANCEL 请求，SAS 系统已停止处理。
 ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.20 秒
-      CPU 时间          0.21 秒
+      实际时间          0.23 秒
+      CPU 时间          0.20 秒
       
