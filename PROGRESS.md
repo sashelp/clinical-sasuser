@@ -1,36 +1,37 @@
 # 项目进展
 
-> 状态快照（更新于 2026-11-19）+ 变更记录。每次有实质进展时追加到「变更记录」，
+> 状态快照（更新于 2026-12-17）+ 变更记录。每次有实质进展时追加到「变更记录」，
 > 并同步修订上面的状态数字。
 
-## 状态快照（2026-11-19）
+## 状态快照（2026-12-17）
 
 ### 仓库结构
 
-- 仓库根目录为 `OneDrive\project\clinical-sasuser`（此前文档按 `OneDrive\project` 描述）；
+- 仓库根目录为 `OneDrive\project\clinical-statistical-programmer\clinical-sasuser`
+  （2026-11-30 迁移，此前为 `OneDrive\project\clinical-sasuser`）；
   目录名统一为小写：`codehub\Macro` → `codehub\macro`，`SASHELP` → `sashelp`。
 - 新增 `codehub\gallery`（图形模板库）、`codehub\script`（通用脚本）与 `LICENSE`（MIT）。
 - 原根目录下的 `business\`、`Project_CodeHubSpec.7z` 已不在本仓库内。
 
 ### 宏库 `codehub\macro\dev`
 
-- 自研宏 **21** 个 + `opensource` 导入宏 **12** 个，另有 `compile_all.sas` 与编译目录
-  `sasmacr.sas7bcat`。`ds_splitvar` 已于 2026-11-19 删除。
-- 主题目录 `var` `ds` `dir` `lib` `file` `stat` `cdisc` 有内容；
+- 自研宏 **22** 个 + `opensource` 导入宏 **12** 个，另有 `compile_all.sas` 与编译目录
+  `sasmacr.sas7bcat`。`ds_splitvar` 已恢复并重新纳入验收（2026-12-17 完成标签模型更新）。
+- 主题目录 `var`(4) `ds`(5) `dir`(3) `lib`(2) `file`(1) `stat`(4) `cdisc`(3) 有内容；
   `be` `log` `report` 为空占位。
 - 新增 `.github\skills\sas-macro-development\SKILL.md`（本库宏开发约定）。
 
 ### 验收测试 `codehub\macro\qc`
 
-- 覆盖 **21** 个宏、**229** 个测试程序（正测试 21 / 负测试 190 / 缺陷回归 18）。
+- 覆盖 **22** 个宏、**242** 个测试程序（正测试 22 / 负测试 201 / 缺陷回归 19）。
 - 框架 `_framework\` 4 个文件（`qc_env.sas`、`qc_framework.sas`、`qc_sandbox.sas`、
   `qc_testdata.sas`）；汇总器 `run_all.ps1`；报告在 `_results\`
-  （当前 31 个文件：14 组报告 + 3 个持久数据集）。
+  （当前 16 个文件：8 组 txt + html 报告）。
 
 | 主题 | dev 宏数 | qc 已测宏数 | 测试程序数 |
 | --- | --- | --- | --- |
 | var | 4 | 4 | 30 |
-| ds | 4 | 4 | 26 |
+| ds | 5 | 5 | 39 |
 | dir | 3 | 3 | 19 |
 | lib | 2 | 2 | 13 |
 | file | 1 | 1 | 4 |
@@ -57,30 +58,32 @@
 
 - `site.json` 为唯一配置源，驱动 macrohub / knowledgebase / gallery 三个板块；
   `macroSource` 已更新为 `../codehub/macro/dev`。
-- macrohub：**33** 个宏页面 + `conventions.html`；knowledgebase：**31** 条知识条目 +
+- macrohub：**34** 个宏页面 + `conventions.html`；knowledgebase：**31** 条知识条目 +
   `conventions.html`；gallery：`index.html` + **41** 个详情页（bar 4、box 7、scatter 8、
   series 16、survival 6）。
 - 新增根级 `about.html`：站点用途、GitHub Issues 意见入口、作者简介；
-  根页「关于」已改为链接，三个板块页头均加入「关于」。
-- `assets\macropackages\`：17 个 ZIP + `manifest.json`。
+  「关于」入口仅保留在首页，各板块页头不再显示该链接。
+- `assets\macropackages\`：18 个 ZIP + `manifest.json`（含 `ds_splitvar.zip`，
+  随宏源码更新由 `build.ps1` 重建）。
 - `design\gen_gallery_html.sas` 从 Gallery 源程序生成站点页面；`build\build.ps1`
   刷新页头、导航、索引与依赖包，支持 `-Check` 漂移校验。
 
 ### 最近一次验收结果
 
-- 全量：`qc_summary_20261109_140634`（2026-11-09 14:06:34），21 个宏、当时 222 个测试，
-  0 FAIL / 0 ERROR、1 DEFECT、15 FIXED；除 `stat_summaryc` 外全部 PASS。
-- 最近一次定向：`qc_summary_20261119_140638_stat_summaryc-stat_summaryn`
-  （2026-11-19 14:06:38），47 个测试，43 PASS、0 FAIL、0 ERROR、1 DEFECT、3 FIXED：
-  - `stat_summaryn` 整体 **PASS**（`bug_gmlabel` 已修复）
-  - `stat_summaryc` 判 **DEFECT**：既有 `stat_summaryc_bug_allmissvar` 未修复；
-    本次 `TOTCLASSID=` 默认值与 `n(nmiss)` 标签变更相关的用例全部通过
+- 最近一次定向：`qc_summary_20261217_031233_ds_splitvar`
+  （2026-12-17 03:12:33），13 个测试程序，12 PASS、0 FAIL、0 ERROR、0 DEFECT、1 FIXED：
+  - `ds_splitvar` 整体 **PASS**：正测试 17 个用例 / 59 条断言全部通过；
+    负测试 11/11 PASS；缺陷回归 `bug_tempdel` 为 FIXED。
+- 最近一次全量：`qc_summary_20261127_120706`（2026-11-27 12:07:06），22 个宏、
+  当时 240 个测试，221 PASS、0 FAIL、0 ERROR、1 DEFECT、18 FIXED；
+  除 `stat_summaryc` 外全部 PASS。当前测试程序已增至 242 个，待全量重跑。
 
 ## 待办
 
 1. **修复 `stat_summaryc` 全缺失列缺陷**：`VAR=` 全缺失时 `PROC FREQ` 不生成 crosstabfreqs，
    需在 2.3 前判空并直接构造总计行（报告 REVISION 列已给出指引）。
-2. **全量重跑 `run_all.ps1`**：当前有 229 个测试程序，全量结论仍停留在 222 个测试时。
+2. **全量重跑 `run_all.ps1`**：当前有 242 个测试程序，全量结论仍停留在 240 个测试时
+   （2026-11-27）；`ds_splitvar` 已于 2026-12-17 完成定向验收。
 3. **`gen_gallery_html.sas` 路径仍为绝对路径**：顶部 `prog_path` / `html_path` / `tmpl_*`
    绑定本机目录，跨机或搬移后需手改；可参照 `qc_env.sas` 改为从 SYSIN 推导。
 4. `gallery` 6 个空类型目录（forest / histogram / other / panel / reg / tumor）
@@ -92,6 +95,24 @@
    `codehub\script\docx2pdf\node.exe`（88.2 MB）已随初始提交上传，如需瘦身需重写历史或迁移 LFS。
 
 ## 变更记录
+
+### 2026-12-17
+
+- `ds_splitvar` 验收测试与缺陷修复闭环（定向运行 `run_all.ps1 -Macro ds_splitvar`）：
+  - 按 2026-12-17 标签模型变更调整正测试：更新 C12 标签断言，新增 C16（长标签截断）、
+    C17（两位数后缀标签）；新增负测试 `ds_splitvar_err_10.sas`（`LABELMAXLEN=39`）与
+    `ds_splitvar_err_11.sas`（`LABELMAXLEN=257`）。
+  - 首轮验收发现阻断性缺陷：`seq>0` 时误将 `_varlab_` 赋给 `_subnam_`，后续子变量重名，
+    `PROC TRANSPOSE` 报 ID 值重复并触发 `OBS=0` 级联；手工修复后复测发现标签逻辑反转，
+    再次修正；最终确认数字后缀前空格为有意设计（`空格+序号`，总长不超过 `LABELMAXLEN`）
+    并同步测试预期。
+  - 最终结果：13 个测试程序，12 PASS + 1 FIXED，0 FAIL / 0 ERROR / 0 DEFECT；
+    正测试 17 用例 59 条断言全部通过，负测试 11/11，宏整体 **PASS**
+    （报告 `qc_summary_20261217_031233_ds_splitvar`）。
+- 更新 `sashelp\macrohub\ds_splitvar.html`：语法补 `LABELMAXLEN=40`，参数表新增
+  `LABELMAXLEN=` 说明，简介/注意事项同步新标签模型，新增标签模型示例，修订记录追加
+  2026-12-17 变更；同步 `PROGRESS.md` 状态快照数量（22 个自研宏、242 个测试程序、
+  34 个宏页面等）。
 
 ### 2026-11-19（下午）
 

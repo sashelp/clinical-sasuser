@@ -99,9 +99,10 @@
 <h3 id="brief">简介</h3>
 <p>将 <code>VAR=</code> 指定的字符变量按空格切分为若干子变量，每个子变量的值不超过 200 字节。第一段沿用源变量名，后续段在源变量名后追加序号；源变量从输出中删除，未列入 <code>VAR=</code> 的变量保持不变。切分按字节进行，使用 <code>KSUBSTRB</code>，多字节字符不会被截成两半。</p>
 <p>是否切分由数据的实际值长度决定：仅当 <code>VAR=</code> 中存在超过 200 字节的值时才进入切分流程；所有值均不超过 200 字节或数据集为 0 观测时，直接复制输入数据集。</p>
+<p>标签模型与命名模型一致：第一个子变量保留源变量标签；后续子变量的标签截取源标签后追加 <code>空格+序号</code>，总长度不超过 <code>LABELMAXLEN=</code>。该设计用于 SDTMIG V3.4 P55 长文本拆分场景，避免各子变量共用同一 QLABEL 触发 Pinnacle 21 的 “Inconsistent value for QNAM within QLABEL” 提示。</p>
 
 <h3 id="syntax">语法</h3>
-<pre class="code">%ds_splitvar(data=&lt;dataset&gt;, var=&lt;var-list&gt; &lt;, out=&lt;dataset&gt; &lt;, namemaxlen=8&gt; &lt;, leadingspace=drop&gt;&gt;)</pre>
+<pre class="code">%ds_splitvar(data=&lt;dataset&gt;, var=&lt;var-list&gt; &lt;, out=&lt;dataset&gt; &lt;, namemaxlen=8&gt; &lt;, labelmaxlen=40&gt; &lt;, leadingspace=drop&gt;)</pre>
 <p>该宏为过程式宏，生成输出数据集，不返回值。</p>
 
 <h3 id="parameters">参数说明</h3>
@@ -142,6 +143,12 @@
 <td>可选参数</td>
 <td>8</td>
 <td>后续子变量名的最大长度，取值 8–32。第一段保留源变量名，不受此限制；后续段保留源名前 <code>NAMEMAXLEN</code> 减去序号位数个字符，再追加序号。</td>
+</tr>
+<tr>
+<td>LABELMAXLEN=</td>
+<td>可选参数</td>
+<td>40</td>
+<td>后续子变量标签的最大长度，取值 40–256。第一段保留源变量标签，不受此限制；后续段截取源标签前 <code>LABELMAXLEN</code> 减去序号位数与 1 个空格后的字符，再追加“空格+序号”，使标签总长度不超过 <code>LABELMAXLEN</code>。</td>
 </tr>
 <tr>
 <td>LEADINGSPACE=</td>
@@ -225,13 +232,37 @@ run;
 %ds_splitvar(data=lk,out=lko,var=txt,leadingspace=keep)</pre>
 <p><code>LEADINGSPACE=KEEP</code> 时第一个子变量为 153 字节（3 个前导空格 + 150 个 A），后续段为 151、151 字节；<code>LEADINGSPACE=DROP</code>（默认）时前导空格被去掉，三段均为 150 字节。</p>
 
+<h4>示例 5：标签模型与 LABELMAXLEN=</h4>
+<pre class="code">data lb;
+  length txt $600;
+  txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+  label txt='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij';
+run;
+
+%ds_splitvar(data=lb,out=lbo,var=txt)</pre>
+<p class="result-label">运行结果（WORK.LBO 变量标签，LABELMAXLEN=40）：</p>
+<table class="macro-table result-table">
+<col width="20%" />
+<col width="80%" />
+<thead>
+<tr><th>变量名</th><th>标签</th></tr>
+</thead>
+<tbody>
+<tr><td>TXT</td><td>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij（完整源标签，46 字符）</td></tr>
+<tr><td>TXT1</td><td>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 1（40 字符）</td></tr>
+<tr><td>TXT2</td><td>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 2（40 字符）</td></tr>
+</tbody>
+</table>
+<p>第一个子变量保留源标签；后续子变量标签为截断后的源标签加一个空格和序号，总长度不超过 <code>LABELMAXLEN=</code>。</p>
+
 <h3 id="notes">注意事项</h3>
 <ul class="notes">
 <li>切分按字节进行，使用 <code>KSUBSTRB</code>，多字节字符不会被截成两半。</li>
 <li>第一段保留源变量名；后续段按 <code>NAMEMAXLEN=</code> 截断前缀后追加序号。</li>
 <li>只有实际值超过 200 字节时才切分；所有值不超过 200 字节或数据集为 0 观测时原样输出（声明长度可仍大于 200）。</li>
 <li>源变量从输出中删除；子变量追加在数据集末尾。</li>
-<li>源变量的标签复制到每个子变量；格式与输入格式不继承。</li>
+<li>标签模型与命名模型一致：第一个子变量保留源变量标签；后续子变量标签截取源标签后追加 <code>空格+序号</code>，总长度不超过 <code>LABELMAXLEN=</code>（默认 40，取值 40–256）。</li>
+<li>源变量的格式与输入格式不继承。</li>
 <li><code>VAR=</code> 中同时列出的短变量也会被重建为长度 200。</li>
 <li><code>LEADINGSPACE=DROP</code> 去掉值的前导空白，<code>KEEP</code> 将其保留在第一个子变量中。</li>
 </ul>
@@ -248,7 +279,7 @@ run;
 
 <h4>2. 内部工作变量与临时数据集</h4>
 <ul class="notes">
-<li>宏固定使用 <code>_eof_</code>、<code>_maxlen_</code>、<code>_rownum_</code>、<code>_varidx_</code>、<code>_varnam_</code>、<code>_subnam_</code>、<code>_sublab_</code>、<code>_substr_</code>、<code>_leftstr_</code>、<code>_seq_</code> 作为工作变量，输入数据集若含同名变量会冲突。</li>
+<li>宏固定使用 <code>_eof_</code>、<code>_maxlen_</code>、<code>_rownum_</code>、<code>_varidx_</code>、<code>_varnam_</code>、<code>_varlab_</code>、<code>_subnam_</code>、<code>_sublab_</code>、<code>_substr_</code>、<code>_leftstr_</code>、<code>_seq_</code> 作为工作变量，输入数据集若含同名变量会冲突。</li>
 <li>切分流程使用 <code>WORK.DS_SPLITVAR1</code> / <code>WORK.DS_SPLITVAR2</code>；若 WORK 中已有同名数据集，切分时会被覆盖，结束后被删除。</li>
 </ul>
 
@@ -279,6 +310,11 @@ run;
 <td>2026-11-26</td>
 <td>Luo Hao</td>
 <td>原始版本。</td>
+</tr>
+<tr>
+<td>2026-12-17</td>
+<td>Luo Hao</td>
+<td>According to SDTMIG V3.4 P55, for storing long text strings using multiple variables, the value for QLABEL should be the original domain variable label. But Pinnacle 21 would report "Inconsistent value for QNAM within QLABEL" if use the same QLABEL. Refer to https://forum.certara.com/t/inconsistent-value-of-qnam-within-qlabel/ for details. Change the sub-variables' label model to the same with name model</td>
 </tr>
 </tbody>
 </table>

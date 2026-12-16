@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+1                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -20,9 +20,18 @@ NOTE: Additional host information:
  X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
-      实际时间          0.25 秒
-      CPU 时间          0.24 秒
+      实际时间          0.21 秒
+      CPU 时间          0.26 秒
       
+
+NOTE: AUTOEXEC 处理开始，文件是 C:\Program Files\SASHome\SASFoundation\9.4\nls\u8\autoexec_usermods.sas。
+
+NOTE: 已成功分配逻辑库引用名“HJGMACRO”，如下所示: 
+       引擎:        V9 
+       物理名: \\172.16.0.2\dbd\develop\hjg_macro
+
+NOTE: AUTOEXEC 处理完成。
+
 1          /*==============================================================================
 2           * ds_splitvar_test.sas - Positive (functional) acceptance tests
 3           *==============================================================================
@@ -33,48 +42,49 @@ NOTE: “SAS 初始化”所用时间:
 8           *                     LEADINGSPACE DROP / KEEP, word-boundary split, no-space
 9           *                     hard split, 200/201 boundary, in-place OUT=DATA=, multiple
 10          *                     VAR= variables, passthrough, multi-observation alignment,
-11          *                     label propagation, UTF-8 multi-byte safety, 0-observation
-12          *                     input, numeric vars kept.
-13          * Run               : qc/run_all.ps1 (or standalone batch, see README)
-14          *============================================================================*/
-15         /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
-16         %let _qcboot_=%sysfunc(getoption(sysin));
-17         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
+11          *                     label model (source label kept on first chunk; later labels
+12          *                     truncated and suffixed as "<space><seq>" within LABELMAXLEN),
+13          *                     UTF-8 multi-byte safety, 0-observation input, numeric vars kept.
+14          * Run               : qc/run_all.ps1 (or standalone batch, see README)
+15          *============================================================================*/
+16         /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
+17         %let _qcboot_=%sysfunc(getoption(sysin));
 18         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
 19         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
-20         %include "&_qcboot_.\_framework\qc_env.sas";
-85         %let _qcboot_=;
-86         /*----------------------------------------------------------------------------*/
-87         
-88         %include "&_QCFW_.";
-381        %include "&_QCDEV_VAR_.\var_coexist.sas";
-447        %include "&_QCDEV_DS_.\ds_varlist.sas";
-499        %include "&_QCDEV_DS_.\ds_splitvar.sas";
-626        
-627        %qc_begin(prog=ds_splitvar_test, macro=ds_splitvar);
+20         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
+21         %include "&_qcboot_.\_framework\qc_env.sas";
+86         %let _qcboot_=;
+87         /*----------------------------------------------------------------------------*/
+88         
+89         %include "&_QCFW_.";
+382        %include "&_QCDEV_VAR_.\var_coexist.sas";
+448        %include "&_QCDEV_DS_.\ds_varlist.sas";
+500        %include "&_QCDEV_DS_.\ds_splitvar.sas";
+636        
+637        %qc_begin(prog=ds_splitvar_test, macro=ds_splitvar);
 #####QC_BEGIN prog=ds_splitvar_test macro=ds_splitvar
-628        
-629        /*----------------------------------------------------------------------------
-630         * CASE 1 : basic split - one variable, three 150-byte words
-631         *          first sub-variable keeps the name, following ones get 1 2 ...
-632         *--------------------------------------------------------------------------*/
-633        %qc_case(desc=1 basic split of 3 words);
-#####QC_CASE n=1 desc=1 basic split of 3 words
-634        data sv1;
-635          length id $8 txt $600;
-636          id='R1';
-637          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-638        run;
+638        
+639        /*----------------------------------------------------------------------------
+640         * CASE 1 : basic split - one variable, three 150-byte words
+2                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
-2                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+641         *          first sub-variable keeps the name, following ones get 1 2 ...
+642         *--------------------------------------------------------------------------*/
+643        %qc_case(desc=1 basic split of 3 words);
+#####QC_CASE n=1 desc=1 basic split of 3 words
+644        data sv1;
+645          length id $8 txt $600;
+646          id='R1';
+647          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+648        run;
 
 NOTE: 数据集 WORK.SV1 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-639        %ds_splitvar(data=sv1,out=sv1o,var=txt);
+649        %ds_splitvar(data=sv1,out=sv1o,var=txt);
 
 NOTE: 从数据集 WORK.SV1. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -87,7 +97,7 @@ NOTE: 从数据集 WORK.SV1. 读取了 1 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -100,7 +110,7 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -124,33 +134,33 @@ NOTE: Splitted variable(s) are: TXT TXT1 TXT2.
 
 NOTE: 正在删除 WORK.DS_SPLITVAR1 (memtype=DATA)。
 NOTE: 正在删除 WORK.DS_SPLITVAR2 (memtype=DATA)。
+3                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-640        %qc_expect_ds(ds=sv1o, desc=C1 output dataset exists);
+650        %qc_expect_ds(ds=sv1o, desc=C1 output dataset exists);
 #####QC_PASS n=1 desc=C1 output dataset exists
-641        %qc_expect_nobs(ds=sv1o, expect=1, desc=C1 one observation kept);
+651        %qc_expect_nobs(ds=sv1o, expect=1, desc=C1 one observation kept);
 #####QC_PASS n=1 desc=C1 one observation kept
-642        %qc_check_eq(actual=%ds_varlist(data=sv1o,type=c), expect=id TXT TXT1 TXT2,
-3                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-643          desc=C1 sub-variable names);
+652        %qc_check_eq(actual=%ds_varlist(data=sv1o,type=c), expect=id TXT TXT1 TXT2,
+653          desc=C1 sub-variable names);
 #####QC_PASS n=1 desc=C1 sub-variable names
-644        %qc_expect_len(ds=sv1o, var=TXT, expect=200, desc=C1 TXT rebuilt as 200);
+654        %qc_expect_len(ds=sv1o, var=TXT, expect=200, desc=C1 TXT rebuilt as 200);
 #####QC_PASS n=1 desc=C1 TXT rebuilt as 200
-645        %qc_expect_len(ds=sv1o, var=TXT1, expect=200, desc=C1 TXT1 length 200);
+655        %qc_expect_len(ds=sv1o, var=TXT1, expect=200, desc=C1 TXT1 length 200);
 #####QC_PASS n=1 desc=C1 TXT1 length 200
-646        %qc_expect_len(ds=sv1o, var=TXT2, expect=200, desc=C1 TXT2 length 200);
+656        %qc_expect_len(ds=sv1o, var=TXT2, expect=200, desc=C1 TXT2 length 200);
 #####QC_PASS n=1 desc=C1 TXT2 length 200
-647        data _null_;
-648          set sv1o;
-649          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
-650          c=catx('/',countc(txt,'A'),countc(txt1,'B'),countc(txt2,'C'));
-651          call symputx('c1l',l);
-652          call symputx('c1c',c);
-653        run;
+657        data _null_;
+658          set sv1o;
+659          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
+660          c=catx('/',countc(txt,'A'),countc(txt1,'B'),countc(txt2,'C'));
+661          call symputx('c1l',l);
+662          call symputx('c1c',c);
+663        run;
 
 NOTE: 从数据集 WORK.SV1O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -158,27 +168,27 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-654        %qc_check_eq(actual=&c1l., expect=150/150/150, desc=C1 chunk byte lengths);
+664        %qc_check_eq(actual=&c1l., expect=150/150/150, desc=C1 chunk byte lengths);
 #####QC_PASS n=1 desc=C1 chunk byte lengths
-655        %qc_check_eq(actual=&c1c., expect=150/150/150, desc=C1 chunk contents A/B/C);
+665        %qc_check_eq(actual=&c1c., expect=150/150/150, desc=C1 chunk contents A/B/C);
 #####QC_PASS n=1 desc=C1 chunk contents A/B/C
-656        /* source dataset must stay untouched when OUT= differs */
-657        %qc_expect_nobs(ds=sv1, expect=1, desc=C1 input dataset not modified);
+666        /* source dataset must stay untouched when OUT= differs */
+667        %qc_expect_nobs(ds=sv1, expect=1, desc=C1 input dataset not modified);
 #####QC_PASS n=1 desc=C1 input dataset not modified
-658        %qc_check_eq(actual=%ds_varlist(data=sv1,type=c), expect=id txt,
-659          desc=C1 input variable list unchanged);
+668        %qc_check_eq(actual=%ds_varlist(data=sv1,type=c), expect=id txt,
+669          desc=C1 input variable list unchanged);
 #####QC_PASS n=1 desc=C1 input variable list unchanged
-660        
-661        /*----------------------------------------------------------------------------
-662         * CASE 2 : default OUT=&DATA. - in-place split
-663         *--------------------------------------------------------------------------*/
-664        %qc_case(desc=2 in-place split with default OUT);
+670        
+671        /*----------------------------------------------------------------------------
+672         * CASE 2 : default OUT=&DATA. - in-place split
+673         *--------------------------------------------------------------------------*/
+674        %qc_case(desc=2 in-place split with default OUT);
 #####QC_CASE n=2 desc=2 in-place split with default OUT
-665        data sv2;
-666          length id $8 txt $600;
-667          id='R1';
-668          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-669        run;
+675        data sv2;
+676          length id $8 txt $600;
+677          id='R1';
+678          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+679        run;
 
 NOTE: 数据集 WORK.SV2 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -186,12 +196,14 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-670        %ds_splitvar(data=sv2,var=txt);
+680        %ds_splitvar(data=sv2,var=txt);
 
 NOTE: 从数据集 WORK.SV2. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
+4                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
       
 
 
@@ -201,8 +213,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-
-4                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
@@ -243,23 +253,25 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-671        %qc_check_eq(actual=%ds_varlist(data=sv2,type=c), expect=id TXT TXT1 TXT2,
-672          desc=C2 in-place names);
+681        %qc_check_eq(actual=%ds_varlist(data=sv2,type=c), expect=id TXT TXT1 TXT2,
+682          desc=C2 in-place names);
 #####QC_PASS n=2 desc=C2 in-place names
-673        %qc_expect_nobs(ds=sv2, expect=1, desc=C2 one observation kept);
+683        %qc_expect_nobs(ds=sv2, expect=1, desc=C2 one observation kept);
 #####QC_PASS n=2 desc=C2 one observation kept
-674        
-675        /*----------------------------------------------------------------------------
-676         * CASE 3 : multiple VAR= variables with distinct names
-677         *--------------------------------------------------------------------------*/
-678        %qc_case(desc=3 two variables split independently);
+684        
+685        /*----------------------------------------------------------------------------
+686         * CASE 3 : multiple VAR= variables with distinct names
+687         *--------------------------------------------------------------------------*/
+688        %qc_case(desc=3 two variables split independently);
 #####QC_CASE n=3 desc=3 two variables split independently
-679        data sv3;
-680          length id $8 ta $600 tb $600;
-681          id='R1';
-682          ta=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-683          tb=repeat('X',149)||' '||repeat('Y',149)||' '||repeat('Z',149);
-684        run;
+689        data sv3;
+690          length id $8 ta $600 tb $600;
+691          id='R1';
+692          ta=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+693          tb=repeat('X',149)||' '||repeat('Y',149)||' '||repeat('Z',149);
+694        run;
+5                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
 
 NOTE: 数据集 WORK.SV3 有 1 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -267,11 +279,9 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-685        %ds_splitvar(data=sv3,out=sv3o,var=ta tb);
+695        %ds_splitvar(data=sv3,out=sv3o,var=ta tb);
 
 NOTE: 从数据集 WORK.SV3. 读取了 1 个观测
-5                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -303,7 +313,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 6 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 8 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -311,7 +321,7 @@ NOTE: 从数据集 WORK.SV3. 读取了 1 个观测
 NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
 NOTE: 数据集 WORK.SV3O 有 1 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
@@ -324,24 +334,24 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-686        %qc_check_eq(actual=%ds_varlist(data=sv3o,type=c), expect=id TA TA1 TA2 TB TB1 TB2,
-687          desc=C3 both variables split);
+696        %qc_check_eq(actual=%ds_varlist(data=sv3o,type=c), expect=id TA TA1 TA2 TB TB1 TB2,
+697          desc=C3 both variables split);
 #####QC_PASS n=3 desc=C3 both variables split
-688        %qc_expect_len(ds=sv3o, var=TA2, expect=200, desc=C3 TA2 length 200);
-#####QC_PASS n=3 desc=C3 TA2 length 200
-689        %qc_expect_len(ds=sv3o, var=TB2, expect=200, desc=C3 TB2 length 200);
-#####QC_PASS n=3 desc=C3 TB2 length 200
-690        data _null_;
-691          set sv3o;
-692          l=catx('/',lengthn(ta),lengthn(ta1),lengthn(ta2),
-693                     lengthn(tb),lengthn(tb1),lengthn(tb2));
-694          c=catx('/',countc(ta,'A'),countc(ta1,'B'),countc(ta2,'C'),
-695                     countc(tb,'X'),countc(tb1,'Y'),countc(tb2,'Z'));
-696          call symputx('c3l',l);
-6                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+698        %qc_expect_len(ds=sv3o, var=TA2, expect=200, desc=C3 TA2 length 200);
+6                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
-697          call symputx('c3c',c);
-698        run;
+#####QC_PASS n=3 desc=C3 TA2 length 200
+699        %qc_expect_len(ds=sv3o, var=TB2, expect=200, desc=C3 TB2 length 200);
+#####QC_PASS n=3 desc=C3 TB2 length 200
+700        data _null_;
+701          set sv3o;
+702          l=catx('/',lengthn(ta),lengthn(ta1),lengthn(ta2),
+703                     lengthn(tb),lengthn(tb1),lengthn(tb2));
+704          c=catx('/',countc(ta,'A'),countc(ta1,'B'),countc(ta2,'C'),
+705                     countc(tb,'X'),countc(tb1,'Y'),countc(tb2,'Z'));
+706          call symputx('c3l',l);
+707          call symputx('c3c',c);
+708        run;
 
 NOTE: 从数据集 WORK.SV3O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -349,21 +359,21 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-699        %qc_check_eq(actual=&c3l., expect=150/150/150/150/150/150, desc=C3 chunk lengths);
+709        %qc_check_eq(actual=&c3l., expect=150/150/150/150/150/150, desc=C3 chunk lengths);
 #####QC_PASS n=3 desc=C3 chunk lengths
-700        %qc_check_eq(actual=&c3c., expect=150/150/150/150/150/150, desc=C3 chunk contents);
+710        %qc_check_eq(actual=&c3c., expect=150/150/150/150/150/150, desc=C3 chunk contents);
 #####QC_PASS n=3 desc=C3 chunk contents
-701        
-702        /*----------------------------------------------------------------------------
-703         * CASE 4 : all values <= 200 bytes -> dataset passed through, no sub-variables
-704         *--------------------------------------------------------------------------*/
-705        %qc_case(desc=4 values within 200 bytes are not split);
+711        
+712        /*----------------------------------------------------------------------------
+713         * CASE 4 : all values <= 200 bytes -> dataset passed through, no sub-variables
+714         *--------------------------------------------------------------------------*/
+715        %qc_case(desc=4 values within 200 bytes are not split);
 #####QC_CASE n=4 desc=4 values within 200 bytes are not split
-706        data sv4;
-707          length id $8 txt $600;
-708          id='R1';
-709          txt='short value';
-710        run;
+716        data sv4;
+717          length id $8 txt $600;
+718          id='R1';
+719          txt='short value';
+720        run;
 
 NOTE: 数据集 WORK.SV4 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -371,7 +381,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-711        %ds_splitvar(data=sv4,out=sv4o,var=txt);
+721        %ds_splitvar(data=sv4,out=sv4o,var=txt);
 
 NOTE: 从数据集 WORK.SV4. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -387,45 +397,45 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-712        %qc_check_eq(actual=%ds_varlist(data=sv4o,type=c), expect=id txt,
-713          desc=C4 no sub-variables created);
+722        %qc_check_eq(actual=%ds_varlist(data=sv4o,type=c), expect=id txt,
+723          desc=C4 no sub-variables created);
 #####QC_PASS n=4 desc=C4 no sub-variables created
-714        %qc_expect_colval(ds=sv4o, var=txt, expect=short value, desc=C4 value unchanged);
+724        %qc_expect_colval(ds=sv4o, var=txt, expect=short value, desc=C4 value unchanged);
 #####QC_PASS n=4 desc=C4 value unchanged
-715        %qc_expect_nobs(ds=sv4o, expect=1, desc=C4 one observation kept);
+725        %qc_expect_nobs(ds=sv4o, expect=1, desc=C4 one observation kept);
 #####QC_PASS n=4 desc=C4 one observation kept
-716        
-717        /*----------------------------------------------------------------------------
-718         * CASE 5 : boundary - 200 bytes are not split, 201 bytes are split
-719         *--------------------------------------------------------------------------*/
-720        %qc_case(desc=5 boundary values 200 and 201 bytes);
+726        
+727        /*----------------------------------------------------------------------------
+7                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+728         * CASE 5 : boundary - 200 bytes are not split, 201 bytes are split
+729         *--------------------------------------------------------------------------*/
+730        %qc_case(desc=5 boundary values 200 and 201 bytes);
 #####QC_CASE n=5 desc=5 boundary values 200 and 201 bytes
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-721        data sv5;
-7                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-722          length id $8 a $300 b $300;
-723          id='R1';
-724          a=repeat('M',199);
-725          b=repeat('N',200);
-726        run;
+731        data sv5;
+732          length id $8 a $300 b $300;
+733          id='R1';
+734          a=repeat('M',199);
+735          b=repeat('N',200);
+736        run;
 
 NOTE: 数据集 WORK.SV5 有 1 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-727        %ds_splitvar(data=sv5,out=sv5o,var=a b);
+737        %ds_splitvar(data=sv5,out=sv5o,var=a b);
 
 NOTE: 从数据集 WORK.SV5. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -441,7 +451,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
@@ -464,6 +474,8 @@ NOTE: 数据集 WORK.SV5O 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
+8                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
       
 
 NOTE: Splitted variable(s) are: A B B1.
@@ -474,17 +486,15 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-8                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
-
-728        %qc_check_eq(actual=%ds_varlist(data=sv5o,type=c), expect=id A B B1,
-729          desc=C5 only 201-byte variable split);
+738        %qc_check_eq(actual=%ds_varlist(data=sv5o,type=c), expect=id A B B1,
+739          desc=C5 only 201-byte variable split);
 #####QC_PASS n=5 desc=C5 only 201-byte variable split
-730        data _null_;
-731          set sv5o;
-732          l=catx('/',lengthn(a),lengthn(b),lengthn(b1));
-733          call symputx('c5l',l);
-734        run;
+740        data _null_;
+741          set sv5o;
+742          l=catx('/',lengthn(a),lengthn(b),lengthn(b1));
+743          call symputx('c5l',l);
+744        run;
 
 NOTE: 从数据集 WORK.SV5O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -492,20 +502,20 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-735        %qc_check_eq(actual=&c5l., expect=200/200/1, desc=C5 chunk byte lengths);
+745        %qc_check_eq(actual=&c5l., expect=200/200/1, desc=C5 chunk byte lengths);
 #####QC_PASS n=5 desc=C5 chunk byte lengths
-736        
-737        /*----------------------------------------------------------------------------
-738         * CASE 6 : long value without spaces is hard-split every 200 bytes
-739         *--------------------------------------------------------------------------*/
-740        %qc_case(desc=6 no-space value splits at 200 bytes);
+746        
+747        /*----------------------------------------------------------------------------
+748         * CASE 6 : long value without spaces is hard-split every 200 bytes
+749         *--------------------------------------------------------------------------*/
+750        %qc_case(desc=6 no-space value splits at 200 bytes);
 #####QC_CASE n=6 desc=6 no-space value splits at 200 bytes
-741        data sv6;
-742          length id $8 txt $600;
-743          id='R1';
-744          num=42;
-745          txt=repeat('Q',499);
-746        run;
+751        data sv6;
+752          length id $8 txt $600;
+753          id='R1';
+754          num=42;
+755          txt=repeat('Q',499);
+756        run;
 
 NOTE: 数据集 WORK.SV6 有 1 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -513,7 +523,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-747        %ds_splitvar(data=sv6,out=sv6o,var=txt);
+757        %ds_splitvar(data=sv6,out=sv6o,var=txt);
 
 NOTE: 从数据集 WORK.SV6. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -532,6 +542,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
+9                                                       SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
@@ -541,8 +553,6 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-
-9                                                       SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
 
 NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
@@ -570,17 +580,17 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-748        %qc_check_eq(actual=%ds_varlist(data=sv6o), expect=id num TXT TXT1 TXT2,
-749          desc=C6 numeric var kept and sub-vars appended);
+758        %qc_check_eq(actual=%ds_varlist(data=sv6o), expect=id num TXT TXT1 TXT2,
+759          desc=C6 numeric var kept and sub-vars appended);
 #####QC_PASS n=6 desc=C6 numeric var kept and sub-vars appended
-750        %qc_expect_var(ds=sv6o, var=num, type=N, desc=C6 num stays numeric);
+760        %qc_expect_var(ds=sv6o, var=num, type=N, desc=C6 num stays numeric);
 #####QC_PASS n=6 desc=C6 num stays numeric
-751        data _null_;
-752          set sv6o;
-753          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
-754          call symputx('c6l',l);
-755          call symputx('c6n',num);
-756        run;
+761        data _null_;
+762          set sv6o;
+763          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
+764          call symputx('c6l',l);
+765          call symputx('c6n',num);
+766        run;
 
 NOTE: 从数据集 WORK.SV6O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -588,32 +598,32 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-757        %qc_check_eq(actual=&c6l., expect=200/200/100, desc=C6 hard split sizes);
+767        %qc_check_eq(actual=&c6l., expect=200/200/100, desc=C6 hard split sizes);
 #####QC_PASS n=6 desc=C6 hard split sizes
-758        %qc_check_eq(actual=&c6n., expect=42, desc=C6 numeric value kept);
+768        %qc_check_eq(actual=&c6n., expect=42, desc=C6 numeric value kept);
 #####QC_PASS n=6 desc=C6 numeric value kept
-759        
-760        /*----------------------------------------------------------------------------
-761         * CASE 7 : word-boundary split - back off to the last space in the chunk
-762         *          value = 100 A + space + 300 B + space + 50 C
-763         *--------------------------------------------------------------------------*/
-764        %qc_case(desc=7 chunk cut backs off to the last space);
+769        
+770        /*----------------------------------------------------------------------------
+771         * CASE 7 : word-boundary split - back off to the last space in the chunk
+772         *          value = 100 A + space + 300 B + space + 50 C
+773         *--------------------------------------------------------------------------*/
+774        %qc_case(desc=7 chunk cut backs off to the last space);
 #####QC_CASE n=7 desc=7 chunk cut backs off to the last space
-765        data sv7;
-766          length id $8 txt $600;
-767          id='R1';
-768          txt=repeat('A',99)||' '||repeat('B',299)||' '||repeat('C',49);
-769        run;
+775        data sv7;
+10                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+776          length id $8 txt $600;
+777          id='R1';
+778          txt=repeat('A',99)||' '||repeat('B',299)||' '||repeat('C',49);
+779        run;
 
 NOTE: 数据集 WORK.SV7 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
-10                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
-
-770        %ds_splitvar(data=sv7,out=sv7o,var=txt);
+780        %ds_splitvar(data=sv7,out=sv7o,var=txt);
 
 NOTE: 从数据集 WORK.SV7. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -626,7 +636,7 @@ NOTE: 从数据集 WORK.SV7. 读取了 1 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -647,7 +657,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 5 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -668,42 +678,42 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-771        %qc_check_eq(actual=%ds_varlist(data=sv7o,type=c), expect=id TXT TXT1 TXT2,
-772          desc=C7 three chunks produced);
-#####QC_PASS n=7 desc=C7 three chunks produced
-773        data _null_;
-774          set sv7o;
-775          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
-776          call symputx('c7l',l);
-777          if compress(catx('',txt,txt1,txt2))=compress(repeat('A',99)||repeat('B',299)||repeat('C',49))
-778            then call symputx('c7ok',1);
-779          else call symputx('c7ok',0);
-11                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
+11                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
-780        run;
+781        %qc_check_eq(actual=%ds_varlist(data=sv7o,type=c), expect=id TXT TXT1 TXT2,
+782          desc=C7 three chunks produced);
+#####QC_PASS n=7 desc=C7 three chunks produced
+783        data _null_;
+784          set sv7o;
+785          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
+786          call symputx('c7l',l);
+787          if compress(catx('',txt,txt1,txt2))=compress(repeat('A',99)||repeat('B',299)||repeat('C',49))
+788            then call symputx('c7ok',1);
+789          else call symputx('c7ok',0);
+790        run;
 
 NOTE: 从数据集 WORK.SV7O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-781        %qc_check_eq(actual=&c7l., expect=100/200/151, desc=C7 word boundary chunk sizes);
+791        %qc_check_eq(actual=&c7l., expect=100/200/151, desc=C7 word boundary chunk sizes);
 #####QC_PASS n=7 desc=C7 word boundary chunk sizes
-782        %qc_check_eq(actual=&c7ok., expect=1, desc=C7 no character lost);
+792        %qc_check_eq(actual=&c7ok., expect=1, desc=C7 no character lost);
 #####QC_PASS n=7 desc=C7 no character lost
-783        
-784        /*----------------------------------------------------------------------------
-785         * CASE 8 : NAMEMAXLEN=8 (default) - first chunk keeps the source name,
-786         *          suffix names are truncated to 7 characters plus the sequence number
-787         *--------------------------------------------------------------------------*/
-788        %qc_case(desc=8 default NAMEMAXLEN truncates suffix names);
+793        
+794        /*----------------------------------------------------------------------------
+795         * CASE 8 : NAMEMAXLEN=8 (default) - first chunk keeps the source name,
+796         *          suffix names are truncated to 7 characters plus the sequence number
+797         *--------------------------------------------------------------------------*/
+798        %qc_case(desc=8 default NAMEMAXLEN truncates suffix names);
 #####QC_CASE n=8 desc=8 default NAMEMAXLEN truncates suffix names
-789        data sv8;
-790          length id $8 LONGVARIABLE $600;
-791          id='R1';
-792          LONGVARIABLE=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-793        run;
+799        data sv8;
+800          length id $8 LONGVARIABLE $600;
+801          id='R1';
+802          LONGVARIABLE=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+803        run;
 
 NOTE: 数据集 WORK.SV8 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -711,7 +721,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-794        %ds_splitvar(data=sv8,out=sv8o,var=LONGVARIABLE);
+804        %ds_splitvar(data=sv8,out=sv8o,var=LONGVARIABLE);
 
 NOTE: 从数据集 WORK.SV8. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -724,7 +734,7 @@ NOTE: 从数据集 WORK.SV8. 读取了 1 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -736,8 +746,10 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+12                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -745,9 +757,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 5 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
-12                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
+      CPU 时间          0.00 秒
       
 
 
@@ -768,35 +778,35 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-795        %qc_check_eq(actual=%ds_varlist(data=sv8o,type=c),
-796          expect=id LONGVARIABLE LONGVAR1 LONGVAR2,
-797          desc=C8 suffix names fit 8 bytes);
+805        %qc_check_eq(actual=%ds_varlist(data=sv8o,type=c),
+806          expect=id LONGVARIABLE LONGVAR1 LONGVAR2,
+807          desc=C8 suffix names fit 8 bytes);
 #####QC_PASS n=8 desc=C8 suffix names fit 8 bytes
-798        data _null_;
-799          set sv8o;
-800          l=catx('/',lengthn(LONGVARIABLE),lengthn(LONGVAR1),lengthn(LONGVAR2));
-801          call symputx('c8l',l);
-802        run;
+808        data _null_;
+809          set sv8o;
+810          l=catx('/',lengthn(LONGVARIABLE),lengthn(LONGVAR1),lengthn(LONGVAR2));
+811          call symputx('c8l',l);
+812        run;
 
 NOTE: 从数据集 WORK.SV8O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-803        %qc_check_eq(actual=&c8l., expect=150/150/150, desc=C8 all chunks kept);
+813        %qc_check_eq(actual=&c8l., expect=150/150/150, desc=C8 all chunks kept);
 #####QC_PASS n=8 desc=C8 all chunks kept
-804        
-805        /*----------------------------------------------------------------------------
-806         * CASE 9 : NAMEMAXLEN=16 - suffix names keep more of the source name
-807         *--------------------------------------------------------------------------*/
-808        %qc_case(desc=9 NAMEMAXLEN=16 keeps more of the source name);
+814        
+815        /*----------------------------------------------------------------------------
+816         * CASE 9 : NAMEMAXLEN=16 - suffix names keep more of the source name
+817         *--------------------------------------------------------------------------*/
+818        %qc_case(desc=9 NAMEMAXLEN=16 keeps more of the source name);
 #####QC_CASE n=9 desc=9 NAMEMAXLEN=16 keeps more of the source name
-809        data sv9;
-810          length id $8 LONGVARIABLE $600;
-811          id='R1';
-812          LONGVARIABLE=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-813        run;
+819        data sv9;
+820          length id $8 LONGVARIABLE $600;
+821          id='R1';
+822          LONGVARIABLE=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+823        run;
 
 NOTE: 数据集 WORK.SV9 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -804,7 +814,9 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-814        %ds_splitvar(data=sv9,out=sv9o,var=LONGVARIABLE,namemaxlen=16);
+13                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+824        %ds_splitvar(data=sv9,out=sv9o,var=LONGVARIABLE,namemaxlen=16);
 
 NOTE: 从数据集 WORK.SV9. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -814,12 +826,10 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 
 NOTE: 从数据集 WORK.SV9. 读取了 1 个观测
-13                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -827,7 +837,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
@@ -840,7 +850,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 5 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -861,35 +871,35 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-815        %qc_check_eq(actual=%ds_varlist(data=sv9o,type=c),
-816          expect=id LONGVARIABLE LONGVARIABLE1 LONGVARIABLE2,
-817          desc=C9 suffix names fit 16 bytes);
+825        %qc_check_eq(actual=%ds_varlist(data=sv9o,type=c),
+826          expect=id LONGVARIABLE LONGVARIABLE1 LONGVARIABLE2,
+827          desc=C9 suffix names fit 16 bytes);
 #####QC_PASS n=9 desc=C9 suffix names fit 16 bytes
-818        
-819        /*----------------------------------------------------------------------------
-820         * CASE 10 : 11 chunks -> two-digit suffixes TXT1..TXT10
-821         *--------------------------------------------------------------------------*/
-822        %qc_case(desc=10 eleven chunks use two-digit suffixes);
+828        
+829        /*----------------------------------------------------------------------------
+830         * CASE 10 : 11 chunks -> two-digit suffixes TXT1..TXT10
+831         *--------------------------------------------------------------------------*/
+832        %qc_case(desc=10 eleven chunks use two-digit suffixes);
 #####QC_CASE n=10 desc=10 eleven chunks use two-digit suffixes
-823        data sv10;
-824          length id $8 txt $3000;
-825          id='R1';
-826          txt='';
-827          do i=1 to 11;
-828            txt=catx(' ',txt,repeat(byte(64+i),189));
-829          end;
-830          drop i;
-831        run;
+833        data sv10;
+14                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+834          length id $8 txt $3000;
+835          id='R1';
+836          txt='';
+837          do i=1 to 11;
+838            txt=catx(' ',txt,repeat(byte(64+i),189));
+839          end;
+840          drop i;
+841        run;
 
 NOTE: 数据集 WORK.SV10 有 1 个观测和 2 个变量。
-14                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-832        %ds_splitvar(data=sv10,out=sv10o,var=txt);
+842        %ds_splitvar(data=sv10,out=sv10o,var=txt);
 
 NOTE: 从数据集 WORK.SV10. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -915,7 +925,7 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -923,7 +933,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 11 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 13 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -940,21 +950,21 @@ NOTE: Splitted variable(s) are: TXT TXT1 TXT2 TXT3 TXT4 TXT5 TXT6 TXT7 TXT8 TXT9
 NOTE: 正在删除 WORK.DS_SPLITVAR1 (memtype=DATA)。
 NOTE: 正在删除 WORK.DS_SPLITVAR2 (memtype=DATA)。
 NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
+15                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-833        %qc_check_eq(actual=%ds_varlist(data=sv10o,type=c),
-834          expect=id TXT TXT1 TXT2 TXT3 TXT4 TXT5 TXT6 TXT7 TXT8 TXT9 TXT10,
-835          desc=C10 eleven sub-variables);
+843        %qc_check_eq(actual=%ds_varlist(data=sv10o,type=c),
+844          expect=id TXT TXT1 TXT2 TXT3 TXT4 TXT5 TXT6 TXT7 TXT8 TXT9 TXT10,
+845          desc=C10 eleven sub-variables);
 #####QC_PASS n=10 desc=C10 eleven sub-variables
-836        data _null_;
-837          set sv10o;
-15                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-838          l=catx('/',lengthn(txt),lengthn(txt10));
-839          call symputx('c10l',l);
-840        run;
+846        data _null_;
+847          set sv10o;
+848          l=catx('/',lengthn(txt),lengthn(txt10));
+849          call symputx('c10l',l);
+850        run;
 
 NOTE: 从数据集 WORK.SV10O. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -962,27 +972,27 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-841        %qc_check_eq(actual=&c10l., expect=190/190, desc=C10 chunk sizes 190);
+851        %qc_check_eq(actual=&c10l., expect=190/190, desc=C10 chunk sizes 190);
 #####QC_PASS n=10 desc=C10 chunk sizes 190
-842        
-843        /*----------------------------------------------------------------------------
-844         * CASE 11 : several observations - values and rows stay aligned
-845         *--------------------------------------------------------------------------*/
-846        %qc_case(desc=11 rows with different chunk counts stay aligned);
+852        
+853        /*----------------------------------------------------------------------------
+854         * CASE 11 : several observations - values and rows stay aligned
+855         *--------------------------------------------------------------------------*/
+856        %qc_case(desc=11 rows with different chunk counts stay aligned);
 #####QC_CASE n=11 desc=11 rows with different chunk counts stay aligned
-847        data sv11;
-848          length id $8 txt $600;
-849          id='R1'; txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149); output;
-850          id='R2'; txt=repeat('D',149)||' '||repeat('E',149); output;
-851        run;
+857        data sv11;
+858          length id $8 txt $600;
+859          id='R1'; txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149); output;
+860          id='R2'; txt=repeat('D',149)||' '||repeat('E',149); output;
+861        run;
 
 NOTE: 数据集 WORK.SV11 有 2 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-852        %ds_splitvar(data=sv11,out=sv11o,var=txt);
+862        %ds_splitvar(data=sv11,out=sv11o,var=txt);
 
 NOTE: 从数据集 WORK.SV11. 读取了 2 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -995,7 +1005,7 @@ NOTE: 从数据集 WORK.SV11. 读取了 2 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 5 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1008,7 +1018,9 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+16                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+      CPU 时间          0.01 秒
       
 
 
@@ -1018,8 +1030,6 @@ NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-16                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
 
 
 NOTE: 从数据集 WORK.SV11. 读取了 2 个观测
@@ -1027,7 +1037,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 2 个观测
 NOTE: 数据集 WORK.SV11O 有 2 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: Splitted variable(s) are: TXT TXT1 TXT2.
@@ -1039,44 +1049,47 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-853        %qc_expect_nobs(ds=sv11o, expect=2, desc=C11 two observations kept);
+863        %qc_expect_nobs(ds=sv11o, expect=2, desc=C11 two observations kept);
 #####QC_PASS n=11 desc=C11 two observations kept
-854        proc sql noprint;
-855          select count(*) into :c11a from sv11o where id='R1' and lengthn(txt2)=150;
-856          select count(*) into :c11b from sv11o where id='R2' and txt2='';
-857          select count(*) into :c11c from sv11o where id='R2' and lengthn(txt1)=150;
-858        quit;
+864        proc sql noprint;
+865          select count(*) into :c11a from sv11o where id='R1' and lengthn(txt2)=150;
+866          select count(*) into :c11b from sv11o where id='R2' and txt2='';
+867          select count(*) into :c11c from sv11o where id='R2' and lengthn(txt1)=150;
+868        quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-859        %qc_check_eq(actual=&c11a., expect=1, desc=C11 row1 third chunk present);
+869        %qc_check_eq(actual=&c11a., expect=1, desc=C11 row1 third chunk present);
 #####QC_PASS n=11 desc=C11 row1 third chunk present
-860        %qc_check_eq(actual=&c11b., expect=1, desc=C11 row2 third chunk blank);
+870        %qc_check_eq(actual=&c11b., expect=1, desc=C11 row2 third chunk blank);
 #####QC_PASS n=11 desc=C11 row2 third chunk blank
-861        %qc_check_eq(actual=&c11c., expect=1, desc=C11 row2 second chunk present);
+871        %qc_check_eq(actual=&c11c., expect=1, desc=C11 row2 second chunk present);
 #####QC_PASS n=11 desc=C11 row2 second chunk present
-862        
-863        /*----------------------------------------------------------------------------
-864         * CASE 12 : source label is copied to every sub-variable
-865         *--------------------------------------------------------------------------*/
-866        %qc_case(desc=12 label propagated to sub-variables);
-#####QC_CASE n=12 desc=12 label propagated to sub-variables
-867        data sv12;
-868          length id $8 txt $600;
-869          id='R1';
-870          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-871          label txt='Source Label';
-872        run;
+872        
+873        /*----------------------------------------------------------------------------
+874         * CASE 12 : label model - source label kept on the first sub-variable,
+875         *          later labels append a space and the sequence number
+876         *--------------------------------------------------------------------------*/
+877        %qc_case(desc=12 label propagated with space-prefixed suffix);
+#####QC_CASE n=12 desc=12 label propagated with space-prefixed suffix
+878        data sv12;
+879          length id $8 txt $600;
+880          id='R1';
+881          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+882          label txt='Source Label';
+883        run;
 
 NOTE: 数据集 WORK.SV12 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+17                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
-873        %ds_splitvar(data=sv12,out=sv12o,var=txt);
+
+884        %ds_splitvar(data=sv12,out=sv12o,var=txt);
 
 NOTE: 从数据集 WORK.SV12. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1086,8 +1099,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 
 NOTE: 从数据集 WORK.SV12. 读取了 1 个观测
-17                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -1104,7 +1115,7 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1121,7 +1132,7 @@ NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
 NOTE: 数据集 WORK.SV12O 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: Splitted variable(s) are: TXT TXT1 TXT2.
@@ -1133,34 +1144,38 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-874        proc sql noprint;
-875          select label into :c12a trimmed from dictionary.columns
-876            where libname='WORK' and memname='SV12O' and name='TXT';
-877          select label into :c12b trimmed from dictionary.columns
-878            where libname='WORK' and memname='SV12O' and name='TXT2';
-879        quit;
+885        proc sql noprint;
+886          select label into :c12a trimmed from dictionary.columns
+887            where libname='WORK' and memname='SV12O' and name='TXT';
+888          select label into :c12b trimmed from dictionary.columns
+889            where libname='WORK' and memname='SV12O' and name='TXT1';
+890          select label into :c12c trimmed from dictionary.columns
+891            where libname='WORK' and memname='SV12O' and name='TXT2';
+892        quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+18                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+      CPU 时间          0.00 秒
       
 
-880        %qc_check_eq(actual=&c12a., expect=Source Label, desc=C12 label on first chunk);
+893        %qc_check_eq(actual=&c12a., expect=Source Label, desc=C12 label on first chunk);
 #####QC_PASS n=12 desc=C12 label on first chunk
-881        %qc_check_eq(actual=&c12b., expect=Source Label, desc=C12 label on third chunk);
+894        %qc_check_eq(actual=&c12b., expect=Source Label 1, desc=C12 label on second chunk);
+#####QC_PASS n=12 desc=C12 label on second chunk
+895        %qc_check_eq(actual=&c12c., expect=Source Label 2, desc=C12 label on third chunk);
 #####QC_PASS n=12 desc=C12 label on third chunk
-882        
-883        /*----------------------------------------------------------------------------
-884         * CASE 13 : UTF-8 multi-byte value - never cut inside a character
-885         *--------------------------------------------------------------------------*/
-886        %qc_case(desc=13 UTF-8 multi-byte value split safely);
+896        
+897        /*----------------------------------------------------------------------------
+898         * CASE 13 : UTF-8 multi-byte value - never cut inside a character
+899         *--------------------------------------------------------------------------*/
+900        %qc_case(desc=13 UTF-8 multi-byte value split safely);
 #####QC_CASE n=13 desc=13 UTF-8 multi-byte value split safely
-18                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-887        data sv13;
-888          length id $8 txt $600;
-889          id='R1';
-890          txt=repeat('中',99);
-891        run;
+901        data sv13;
+902          length id $8 txt $600;
+903          id='R1';
+904          txt=repeat('中',99);
+905        run;
 
 NOTE: 数据集 WORK.SV13 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1168,7 +1183,7 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-892        %ds_splitvar(data=sv13,out=sv13o,var=txt);
+906        %ds_splitvar(data=sv13,out=sv13o,var=txt);
 
 NOTE: 从数据集 WORK.SV13. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1181,7 +1196,7 @@ NOTE: 从数据集 WORK.SV13. 读取了 1 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 2 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1207,6 +1222,8 @@ NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
 
 
 NOTE: 从数据集 WORK.SV13. 读取了 1 个观测
+19                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
 NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
 NOTE: 数据集 WORK.SV13O 有 1 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1222,23 +1239,21 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-19                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
 
-
-893        %qc_check_eq(actual=%ds_varlist(data=sv13o,type=c), expect=id TXT TXT1,
-894          desc=C13 two chunks for 300-byte value);
+907        %qc_check_eq(actual=%ds_varlist(data=sv13o,type=c), expect=id TXT TXT1,
+908          desc=C13 two chunks for 300-byte value);
 #####QC_PASS n=13 desc=C13 two chunks for 300-byte value
-895        data _null_;
-896          set sv13o;
-897          set sv13(keep=txt rename=(txt=__orig));
-898          b1=lengthn(txt); b2=lengthn(txt1);
-899          ok=0;
-900          if b1<=200 and b2<=200 then ok=1;
-901          if compress(catx('',txt,txt1))=compress(__orig) then ok=ok;
-902          else ok=0;
-903          call symputx('c13b',catx('/',b1,b2));
-904          call symputx('c13ok',ok);
-905        run;
+909        data _null_;
+910          set sv13o;
+911          set sv13(keep=txt rename=(txt=__orig));
+912          b1=lengthn(txt); b2=lengthn(txt1);
+913          ok=0;
+914          if b1<=200 and b2<=200 then ok=1;
+915          if compress(catx('',txt,txt1))=compress(__orig) then ok=ok;
+916          else ok=0;
+917          call symputx('c13b',catx('/',b1,b2));
+918          call symputx('c13ok',ok);
+919        run;
 
 NOTE: 从数据集 WORK.SV13O. 读取了 1 个观测
 NOTE: 从数据集 WORK.SV13. 读取了 1 个观测
@@ -1247,20 +1262,20 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-906        %qc_check_eq(actual=&c13ok., expect=1, desc=C13 chunks within 200 bytes and lossless);
+920        %qc_check_eq(actual=&c13ok., expect=1, desc=C13 chunks within 200 bytes and lossless);
 #####QC_PASS n=13 desc=C13 chunks within 200 bytes and lossless
-907        %qc_check_eq(actual=&c13b., expect=198/102, desc=C13 byte sizes 198 and 102);
+921        %qc_check_eq(actual=&c13b., expect=198/102, desc=C13 byte sizes 198 and 102);
 #####QC_PASS n=13 desc=C13 byte sizes 198 and 102
-908        
-909        /*----------------------------------------------------------------------------
-910         * CASE 14 : 0-observation input - no split is triggered by empty data
-911         *--------------------------------------------------------------------------*/
-912        %qc_case(desc=14 zero observation input is passed through);
+922        
+923        /*----------------------------------------------------------------------------
+924         * CASE 14 : 0-observation input - no split is triggered by empty data
+925         *--------------------------------------------------------------------------*/
+926        %qc_case(desc=14 zero observation input is passed through);
 #####QC_CASE n=14 desc=14 zero observation input is passed through
-913        data sv14;
-914          length id $8 txt $500;
-915          if 0;
-916        run;
+927        data sv14;
+928          length id $8 txt $500;
+929          if 0;
+930        run;
 
 NOTE: 变量 id 未初始化。
 NOTE: 变量 txt 未初始化。
@@ -1270,11 +1285,13 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-917        %ds_splitvar(data=sv14,out=sv14o,var=txt);
+931        %ds_splitvar(data=sv14,out=sv14o,var=txt);
 
 NOTE: 从数据集 WORK.SV14. 读取了 0 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
+20                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
       CPU 时间          0.00 秒
       
 
@@ -1286,27 +1303,25 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-918        %qc_expect_ds(ds=sv14o, desc=C14 output dataset exists);
+932        %qc_expect_ds(ds=sv14o, desc=C14 output dataset exists);
 #####QC_PASS n=14 desc=C14 output dataset exists
-919        %qc_expect_nobs(ds=sv14o, expect=0, desc=C14 still zero observations);
+933        %qc_expect_nobs(ds=sv14o, expect=0, desc=C14 still zero observations);
 #####QC_PASS n=14 desc=C14 still zero observations
-20                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-920        %qc_check_eq(actual=%ds_varlist(data=sv14o,type=c), expect=id txt,
-921          desc=C14 structure unchanged for empty input);
+934        %qc_check_eq(actual=%ds_varlist(data=sv14o,type=c), expect=id txt,
+935          desc=C14 structure unchanged for empty input);
 #####QC_PASS n=14 desc=C14 structure unchanged for empty input
-922        
-923        /*----------------------------------------------------------------------------
-924         * CASE 15 : LEADINGSPACE=DROP removes the value's leading spaces,
-925         *           LEADINGSPACE=KEEP keeps them in the first sub-variable
-926         *--------------------------------------------------------------------------*/
-927        %qc_case(desc=15 LEADINGSPACE DROP and KEEP);
+936        
+937        /*----------------------------------------------------------------------------
+938         * CASE 15 : LEADINGSPACE=DROP removes the value's leading spaces,
+939         *           LEADINGSPACE=KEEP keeps them in the first sub-variable
+940         *--------------------------------------------------------------------------*/
+941        %qc_case(desc=15 LEADINGSPACE DROP and KEEP);
 #####QC_CASE n=15 desc=15 LEADINGSPACE DROP and KEEP
-928        data sv15;
-929          length id $8 txt $600;
-930          id='R1';
-931          txt='   '||repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
-932        run;
+942        data sv15;
+943          length id $8 txt $600;
+944          id='R1';
+945          txt='   '||repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+946        run;
 
 NOTE: 数据集 WORK.SV15 有 1 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1314,12 +1329,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-933        %ds_splitvar(data=sv15,out=sv15d,var=txt);
+947        %ds_splitvar(data=sv15,out=sv15d,var=txt);
 
 NOTE: 从数据集 WORK.SV15. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1335,13 +1350,15 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+
+21                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
 
 
 NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
@@ -1358,8 +1375,6 @@ NOTE: 数据集 WORK.SV15D 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
-21                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
       
 
 NOTE: Splitted variable(s) are: TXT TXT1 TXT2.
@@ -1371,7 +1386,7 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-934        %ds_splitvar(data=sv15,out=sv15k,var=txt,leadingspace=keep);
+948        %ds_splitvar(data=sv15,out=sv15k,var=txt,leadingspace=keep);
 
 NOTE: 从数据集 WORK.SV15. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1397,7 +1412,7 @@ NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1405,12 +1420,14 @@ NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
 NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 5 个变量。
 NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.SV15. 读取了 1 个观测
 NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
+22                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
 NOTE: 数据集 WORK.SV15K 有 1 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -1426,32 +1443,30 @@ NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-22                                                      SAS 系统       2026年11月27日 星期五 下午12时04分00秒
-
-935        %qc_check_eq(actual=%ds_varlist(data=sv15k,type=c), expect=id TXT TXT1 TXT2,
-936          desc=C15 KEEP produces three chunks);
+949        %qc_check_eq(actual=%ds_varlist(data=sv15k,type=c), expect=id TXT TXT1 TXT2,
+950          desc=C15 KEEP produces three chunks);
 #####QC_PASS n=15 desc=C15 KEEP produces three chunks
-937        data _null_;
-938          set sv15d;
-939          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
-940          s=countc(substr(txt,1,3),' ');
-941          call symputx('c15dl',l);
-942          call symputx('c15ds',s);
-943        run;
+951        data _null_;
+952          set sv15d;
+953          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
+954          s=countc(substr(txt,1,3),' ');
+955          call symputx('c15dl',l);
+956          call symputx('c15ds',s);
+957        run;
 
 NOTE: 从数据集 WORK.SV15D. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-944        data _null_;
-945          set sv15k;
-946          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
-947          s=countc(substr(txt,1,3),' ');
-948          call symputx('c15kl',l);
-949          call symputx('c15ks',s);
-950        run;
+958        data _null_;
+959          set sv15k;
+960          l=catx('/',lengthn(txt),lengthn(txt1),lengthn(txt2));
+961          s=countc(substr(txt,1,3),' ');
+962          call symputx('c15kl',l);
+963          call symputx('c15ks',s);
+964        run;
 
 NOTE: 从数据集 WORK.SV15K. 读取了 1 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1459,20 +1474,239 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-951        %qc_check_eq(actual=&c15dl., expect=150/150/150, desc=C15 DROP chunk sizes);
+965        %qc_check_eq(actual=&c15dl., expect=150/150/150, desc=C15 DROP chunk sizes);
 #####QC_PASS n=15 desc=C15 DROP chunk sizes
-952        %qc_check_eq(actual=&c15ds., expect=0, desc=C15 DROP removes leading spaces);
+966        %qc_check_eq(actual=&c15ds., expect=0, desc=C15 DROP removes leading spaces);
 #####QC_PASS n=15 desc=C15 DROP removes leading spaces
-953        %qc_check_eq(actual=&c15kl., expect=153/151/151, desc=C15 KEEP chunk sizes);
+967        %qc_check_eq(actual=&c15kl., expect=153/151/151, desc=C15 KEEP chunk sizes);
 #####QC_PASS n=15 desc=C15 KEEP chunk sizes
-954        %qc_check_eq(actual=&c15ks., expect=3, desc=C15 KEEP keeps leading spaces);
+968        %qc_check_eq(actual=&c15ks., expect=3, desc=C15 KEEP keeps leading spaces);
 #####QC_PASS n=15 desc=C15 KEEP keeps leading spaces
-955        
-956        %qc_end;
-#####QC_RESULT prog=ds_splitvar_test macro=ds_splitvar STATUS=PASS ncase=15 npass=51 nfail=0
+969        
+970        /*----------------------------------------------------------------------------
+971         * CASE 16 : long label (> LABELMAXLEN) - later sub-variable labels are
+972         *          truncated so that truncated text + space + sequence <= LABELMAXLEN
+973         *--------------------------------------------------------------------------*/
+974        %qc_case(desc=16 long label truncated to LABELMAXLEN with space suffix);
+#####QC_CASE n=16 desc=16 long label truncated to LABELMAXLEN with space suffix
+975        data sv16;
+976          length id $8 txt $600;
+977          id='R1';
+978          txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+979          label txt='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij';
+23                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+980        run;
+
+NOTE: 数据集 WORK.SV16 有 1 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+981        %ds_splitvar(data=sv16,out=sv16o,var=txt);
+
+NOTE: 从数据集 WORK.SV16. 读取了 1 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.SV16. 读取了 1 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR1 有 3 个观测和 6 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 3 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 5 个变量。
+NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.SV16. 读取了 1 个观测
+NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
+NOTE: 数据集 WORK.SV16O 有 1 个观测和 4 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: Splitted variable(s) are: TXT TXT1 TXT2.
+
+NOTE: 正在删除 WORK.DS_SPLITVAR1 (memtype=DATA)。
+NOTE: 正在删除 WORK.DS_SPLITVAR2 (memtype=DATA)。
+NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+982        proc sql noprint;
+983          select label into :c16a trimmed from dictionary.columns
+984            where libname='WORK' and memname='SV16O' and name='TXT';
+24                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+985          select label into :c16b trimmed from dictionary.columns
+986            where libname='WORK' and memname='SV16O' and name='TXT1';
+987          select label into :c16c trimmed from dictionary.columns
+988            where libname='WORK' and memname='SV16O' and name='TXT2';
+989        quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+990        %qc_check_eq(actual=&c16a.,
+991          expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij,
+992          desc=C16 first chunk keeps full source label);
+#####QC_PASS n=16 desc=C16 first chunk keeps full source label
+993        %qc_check_eq(actual=&c16b.,
+994          expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 1,
+995          desc=C16 second chunk label truncated then suffixed);
+#####QC_PASS n=16 desc=C16 second chunk label truncated then suffixed
+996        %qc_check_eq(actual=&c16c.,
+997          expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 2,
+998          desc=C16 third chunk label truncated then suffixed);
+#####QC_PASS n=16 desc=C16 third chunk label truncated then suffixed
+999        data _null_;
+1000         if length("&c16b.")=40 then call symputx('c16len',1);
+1001         else call symputx('c16len',0);
+1002       run;
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1003       %qc_check_eq(actual=&c16len., expect=1, desc=C16 suffixed label length is 40);
+#####QC_PASS n=16 desc=C16 suffixed label length is 40
+1004       
+1005       /*----------------------------------------------------------------------------
+1006        * CASE 17 : two-digit sequence - label truncation leaves room for 2 digits
+1007        *--------------------------------------------------------------------------*/
+1008       %qc_case(desc=17 two-digit suffix keeps label within LABELMAXLEN);
+#####QC_CASE n=17 desc=17 two-digit suffix keeps label within LABELMAXLEN
+1009       data sv17;
+1010         length id $8 txt $3000;
+1011         id='R1';
+1012         txt='';
+1013         do i=1 to 11;
+1014           txt=catx(' ',txt,repeat(byte(64+i),189));
+1015         end;
+1016         drop i;
+1017         label txt='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij';
+1018       run;
+
+NOTE: 数据集 WORK.SV17 有 1 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1019       %ds_splitvar(data=sv17,out=sv17o,var=txt);
+
+NOTE: 从数据集 WORK.SV17. 读取了 1 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+25                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+NOTE: 从数据集 WORK.SV17. 读取了 1 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR1 有 11 个观测和 6 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 11 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR1 有 11 个观测和 6 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.DS_SPLITVAR1. 读取了 11 个观测
+NOTE: 数据集 WORK.DS_SPLITVAR2 有 1 个观测和 13 个变量。
+NOTE: “PROCEDURE TRANSPOSE”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.SV17. 读取了 1 个观测
+NOTE: 从数据集 WORK.DS_SPLITVAR2. 读取了 1 个观测
+NOTE: 数据集 WORK.SV17O 有 1 个观测和 12 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: Splitted variable(s) are: TXT TXT1 TXT2 TXT3 TXT4 TXT5 TXT6 TXT7 TXT8 TXT9 TXT10.
+
+NOTE: 正在删除 WORK.DS_SPLITVAR1 (memtype=DATA)。
+NOTE: 正在删除 WORK.DS_SPLITVAR2 (memtype=DATA)。
+NOTE: “PROCEDURE DELETE”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1020       %qc_expect_var(ds=sv17o, var=TXT10, desc=C17 TXT10 created);
+#####QC_PASS n=17 desc=C17 TXT10 created
+1021       proc sql noprint;
+1022         select label into :c17a trimmed from dictionary.columns
+1023           where libname='WORK' and memname='SV17O' and name='TXT10';
+1024         select label into :c17b trimmed from dictionary.columns
+1025           where libname='WORK' and memname='SV17O' and name='TXT1';
+1026       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1027       %qc_check_eq(actual=&c17a.,
+1028         expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789a 10,
+1029         desc=C17 two-digit suffix label);
+#####QC_PASS n=17 desc=C17 two-digit suffix label
+1030       %qc_check_eq(actual=&c17b.,
+1031         expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 1,
+1032         desc=C17 one-digit suffix label);
+26                                                      SAS 系统       2026年12月17日 星期四 上午03时12分00秒
+
+#####QC_PASS n=17 desc=C17 one-digit suffix label
+1033       
+1034       %qc_end;
+#####QC_RESULT prog=ds_splitvar_test macro=ds_splitvar STATUS=PASS ncase=17 npass=59 nfail=0
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.93 秒
+      实际时间          0.88 秒
       CPU 时间          0.90 秒
       

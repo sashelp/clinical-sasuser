@@ -1,0 +1,25 @@
+﻿SAS Macro Acceptance Test Summary
+Generated : 2026-12-17 03:02:47
+MACRO filter: ds_splitvar
+Total tests: 13   PASS: 11   FAIL: 1   ERROR: 0   DEFECT: 0   FIXED: 1
+
+Macro Summary
+THEME        MACRO            POSITIVE   NEGATIVE               BUG_TRACK        VERDICT
+-----        -----            --------   --------               --------         -------
+ds           ds_splitvar      FAIL       11/11 PASS             0 DEFECT, 1 FIXED FAIL
+
+STATUS   KIND            FILE                                                 DESCRIPTION                                 NCASE    NFAIL    DETAIL                                         REVISION
+------   ------------    ----                                                 -----------                                 -----    -----    -------                                        --------
+FIXED    bug-regression  ds\ds_splitvar\ds_splitvar_bug_tempdel.sas           Bug regression: user WORK datasets deleted  0        0        defect no longer reproduces (test now PASSES)  -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_01.sas                Negative test: DATA= empty                  1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_02.sas                Negative test: DATA= dataset does not exist 1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_03.sas                Negative test: OUT= empty                   1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_04.sas                Negative test: LEADINGSPACE= invalid value  1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_05.sas                Negative test: NAMEMAXLEN= below 8          1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_06.sas                Negative test: NAMEMAXLEN= above 32         1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_07.sas                Negative test: VAR= variable does not exist 1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_08.sas                Negative test: VAR= variable is numeric     1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_09.sas                Negative test: VAR= empty                   1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_10.sas                Negative test: LABELMAXLEN= below 40        1        0                                                       -
+PASS     negative        ds\ds_splitvar\ds_splitvar_err_11.sas                Negative test: LABELMAXLEN= above 256       1        0                                                       -
+FAIL     positive        ds\ds_splitvar\ds_splitvar_test.sas                  Positive (functional) acceptance tests      17       51       failed assertions                              检查日志，修复宏输出或修正测试断言

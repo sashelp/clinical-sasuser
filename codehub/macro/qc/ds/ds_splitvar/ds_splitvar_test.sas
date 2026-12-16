@@ -8,8 +8,9 @@
  *                     LEADINGSPACE DROP / KEEP, word-boundary split, no-space
  *                     hard split, 200/201 boundary, in-place OUT=DATA=, multiple
  *                     VAR= variables, passthrough, multi-observation alignment,
- *                     label propagation, UTF-8 multi-byte safety, 0-observation
- *                     input, numeric vars kept.
+ *                     label model (source label kept on first chunk; later labels
+ *                     truncated and suffixed as "<space><seq>" within LABELMAXLEN),
+ *                     UTF-8 multi-byte safety, 0-observation input, numeric vars kept.
  * Run               : qc/run_all.ps1 (or standalone batch, see README)
  *============================================================================*/
 /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
@@ -263,9 +264,10 @@ quit;
 %qc_check_eq(actual=&c11c., expect=1, desc=C11 row2 second chunk present);
 
 /*----------------------------------------------------------------------------
- * CASE 12 : source label is copied to every sub-variable
+ * CASE 12 : label model - source label kept on the first sub-variable,
+ *          later labels append a space and the sequence number
  *--------------------------------------------------------------------------*/
-%qc_case(desc=12 label propagated to sub-variables);
+%qc_case(desc=12 label propagated with space-prefixed suffix);
 data sv12;
   length id $8 txt $600;
   id='R1';
@@ -277,10 +279,13 @@ proc sql noprint;
   select label into :c12a trimmed from dictionary.columns
     where libname='WORK' and memname='SV12O' and name='TXT';
   select label into :c12b trimmed from dictionary.columns
+    where libname='WORK' and memname='SV12O' and name='TXT1';
+  select label into :c12c trimmed from dictionary.columns
     where libname='WORK' and memname='SV12O' and name='TXT2';
 quit;
 %qc_check_eq(actual=&c12a., expect=Source Label, desc=C12 label on first chunk);
-%qc_check_eq(actual=&c12b., expect=Source Label, desc=C12 label on third chunk);
+%qc_check_eq(actual=&c12b., expect=Source Label 1, desc=C12 label on second chunk);
+%qc_check_eq(actual=&c12c., expect=Source Label 2, desc=C12 label on third chunk);
 
 /*----------------------------------------------------------------------------
  * CASE 13 : UTF-8 multi-byte value - never cut inside a character
@@ -354,5 +359,69 @@ run;
 %qc_check_eq(actual=&c15ds., expect=0, desc=C15 DROP removes leading spaces);
 %qc_check_eq(actual=&c15kl., expect=153/151/151, desc=C15 KEEP chunk sizes);
 %qc_check_eq(actual=&c15ks., expect=3, desc=C15 KEEP keeps leading spaces);
+
+/*----------------------------------------------------------------------------
+ * CASE 16 : long label (> LABELMAXLEN) - later sub-variable labels are
+ *          truncated so that truncated text + space + sequence <= LABELMAXLEN
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=16 long label truncated to LABELMAXLEN with space suffix);
+data sv16;
+  length id $8 txt $600;
+  id='R1';
+  txt=repeat('A',149)||' '||repeat('B',149)||' '||repeat('C',149);
+  label txt='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij';
+run;
+%ds_splitvar(data=sv16,out=sv16o,var=txt);
+proc sql noprint;
+  select label into :c16a trimmed from dictionary.columns
+    where libname='WORK' and memname='SV16O' and name='TXT';
+  select label into :c16b trimmed from dictionary.columns
+    where libname='WORK' and memname='SV16O' and name='TXT1';
+  select label into :c16c trimmed from dictionary.columns
+    where libname='WORK' and memname='SV16O' and name='TXT2';
+quit;
+%qc_check_eq(actual=&c16a.,
+  expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij,
+  desc=C16 first chunk keeps full source label);
+%qc_check_eq(actual=&c16b.,
+  expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 1,
+  desc=C16 second chunk label truncated then suffixed);
+%qc_check_eq(actual=&c16c.,
+  expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 2,
+  desc=C16 third chunk label truncated then suffixed);
+data _null_;
+  if length("&c16b.")=40 then call symputx('c16len',1);
+  else call symputx('c16len',0);
+run;
+%qc_check_eq(actual=&c16len., expect=1, desc=C16 suffixed label length is 40);
+
+/*----------------------------------------------------------------------------
+ * CASE 17 : two-digit sequence - label truncation leaves room for 2 digits
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=17 two-digit suffix keeps label within LABELMAXLEN);
+data sv17;
+  length id $8 txt $3000;
+  id='R1';
+  txt='';
+  do i=1 to 11;
+    txt=catx(' ',txt,repeat(byte(64+i),189));
+  end;
+  drop i;
+  label txt='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghij';
+run;
+%ds_splitvar(data=sv17,out=sv17o,var=txt);
+%qc_expect_var(ds=sv17o, var=TXT10, desc=C17 TXT10 created);
+proc sql noprint;
+  select label into :c17a trimmed from dictionary.columns
+    where libname='WORK' and memname='SV17O' and name='TXT10';
+  select label into :c17b trimmed from dictionary.columns
+    where libname='WORK' and memname='SV17O' and name='TXT1';
+quit;
+%qc_check_eq(actual=&c17a.,
+  expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789a 10,
+  desc=C17 two-digit suffix label);
+%qc_check_eq(actual=&c17b.,
+  expect=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ab 1,
+  desc=C17 one-digit suffix label);
 
 %qc_end;

@@ -27,7 +27,7 @@
                                       "ds_varlist.sas",
                                       "var_coexist.sas"
                                   ],
-                        "fingerprint":  "D2E40A0972057A322544DD669E9E53A98077C87B"
+                        "fingerprint":  "19E6393BF4DFD212FCB4908725581D1547F37212"
                     },
     "ds_zipvarlen":  {
                          "files":  [
@@ -174,6 +174,6 @@
                                   "windex.sas",
                                   "words.sas"
                               ],
-                    "fingerprint":  "4F9D53160601A2C1F021207634D8CD11FE90B9FB"
+                    "fingerprint":  "8B986797974739DAC13B58E80B4A8D0C9E001B4D"
                 }
 }
