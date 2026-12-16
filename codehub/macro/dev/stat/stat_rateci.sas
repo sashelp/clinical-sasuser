@@ -52,10 +52,11 @@
 *History    : 2026-08-21, Luo Hao, Original version
 *History    : 2026-11-09, Luo Hao, Add exception capture: Input dataset has 0 observations
 *History    : 2026-11-10, Luo Hao, Fix issue: MN type confidence limits not calculated when both rates are 0
+*History    : 2026-12-17, Luo Hao, Fix issue: Add local macro variable declaration: i
 */
 
 %macro stat_rateci(data=,out=_data_,by=,class=,var=,level=,smethod=exact,salpha=0.05,dmethod=wald,dalpha=0.05,debug=0)/minoperator;
-%local errtext owncustomformat bycomma bycomma_a levelnumber classlist;
+%local errtext owncustomformat bycomma bycomma_a levelnumber classlist i;
 /*1. Exception capture and handling*/
 %if %quote(&data.)= %then %let errtext=ERROR: Parameter DATA= not specified.;
 %else %if %sysfunc(exist(%qscan(&data.,1,())))=0 %then %let errtext=ERROR: Dataset %superq(data) not exist.;

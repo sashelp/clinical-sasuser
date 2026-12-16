@@ -1,4 +1,4 @@
-1                                                       SAS 系统       2026年11月27日 星期五 下午12时05分00秒
+1                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
 
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
@@ -21,7 +21,7 @@ NOTE: Additional host information:
 
 NOTE: “SAS 初始化”所用时间:
       实际时间          0.26 秒
-      CPU 时间          0.21 秒
+      CPU 时间          0.24 秒
       
 1          /*==============================================================================
 2           * stat_countocc_err_02.sas - Negative test: DATA= dataset does not exist
@@ -41,15 +41,15 @@ NOTE: “SAS 初始化”所用时间:
 372        %include "&_QCDEV_VAR_.\var_exist.sas";
 423        %include "&_QCDEV_VAR_.\var_coexist.sas";
 489        %include "&_QCDEV_STAT_.\stat_countocc.sas";
-700        
-701        %qc_begin(prog=stat_countocc_err_02, macro=stat_countocc);
+701        
+702        %qc_begin(prog=stat_countocc_err_02, macro=stat_countocc);
 #####QC_BEGIN prog=stat_countocc_err_02 macro=stat_countocc
-702        %qc_case(desc=1 missing DATA dataset must abort);
+703        %qc_case(desc=1 missing DATA dataset must abort);
 #####QC_CASE n=1 desc=1 missing DATA dataset must abort
-703        *EXPECTED_ERROR: Dataset nosuch not exist.;
-704        %qc_abort_marker;
+704        *EXPECTED_ERROR: Dataset nosuch not exist.;
+705        %qc_abort_marker;
 #####QC_ABORT_MARKER n=1
-705        %stat_countocc(data=nosuch, out=x, class=trt, code=cod);
+706        %stat_countocc(data=nosuch, out=x, class=trt, code=cod);
 ERROR: Dataset nosuch not exist.
 ERROR: 已通过 %ABORT CANCEL 语句取消执行。
 NOTE: 由于收到 CANCEL 请求，SAS 系统已停止处理。
@@ -57,6 +57,6 @@ ERROR: 打印以下页时出错: 1.
 
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          0.29 秒
-      CPU 时间          0.26 秒
+      实际时间          0.28 秒
+      CPU 时间          0.24 秒
       

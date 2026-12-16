@@ -94,7 +94,7 @@
                                         "var_coexist.sas",
                                         "var_exist.sas"
                                     ],
-                          "fingerprint":  "2904904C160B34A9B69B5CA56FD1CA311AE3C3A0"
+                          "fingerprint":  "BF9A8E6DFC119D71CB379D99BAE18F76DC73D4EA"
                       },
     "stat_rateci":  {
                         "files":  [
@@ -103,7 +103,7 @@
                                       "var_coexist.sas",
                                       "var_exist.sas"
                                   ],
-                        "fingerprint":  "4740C737DFCCA7C0295FA8E6A9644DD1E3A32228"
+                        "fingerprint":  "733F203A589542CC3AF59C293D55279CDB74A92B"
                     },
     "stat_summaryc":  {
                           "files":  [
@@ -174,6 +174,6 @@
                                   "windex.sas",
                                   "words.sas"
                               ],
-                    "fingerprint":  "8B986797974739DAC13B58E80B4A8D0C9E001B4D"
+                    "fingerprint":  "AC1AB52923917F6C683412C33BFE8A83D11E6D8E"
                 }
 }

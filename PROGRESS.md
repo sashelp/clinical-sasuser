@@ -26,7 +26,7 @@
 - 覆盖 **22** 个宏、**242** 个测试程序（正测试 22 / 负测试 201 / 缺陷回归 19）。
 - 框架 `_framework\` 4 个文件（`qc_env.sas`、`qc_framework.sas`、`qc_sandbox.sas`、
   `qc_testdata.sas`）；汇总器 `run_all.ps1`；报告在 `_results\`
-  （当前 16 个文件：8 组 txt + html 报告）。
+  （当前 18 个文件：9 组 txt + html 报告）。
 
 | 主题 | dev 宏数 | qc 已测宏数 | 测试程序数 |
 | --- | --- | --- | --- |
@@ -70,7 +70,12 @@
 
 ### 最近一次验收结果
 
-- 最近一次定向：`qc_summary_20261217_031233_ds_splitvar`
+- 最近一次定向：`qc_summary_20261217_035422_stat_countocc-stat_rateci`
+  （2026-12-17 03:54:22），43 个测试程序，39 PASS、0 FAIL、0 ERROR、0 DEFECT、4 FIXED：
+  - `stat_countocc` 整体 **PASS**：正测试 16 个用例 / 75 条断言全部通过，负测试 17/17 PASS
+  - `stat_rateci` 整体 **PASS**：正测试 17 个用例 / 80 条断言全部通过，负测试 20/20 PASS，
+    缺陷回归 4 FIXED
+- 定向：`qc_summary_20261217_031233_ds_splitvar`
   （2026-12-17 03:12:33），13 个测试程序，12 PASS、0 FAIL、0 ERROR、0 DEFECT、1 FIXED：
   - `ds_splitvar` 整体 **PASS**：正测试 17 个用例 / 59 条断言全部通过；
     负测试 11/11 PASS；缺陷回归 `bug_tempdel` 为 FIXED。
@@ -98,6 +103,13 @@
 
 ### 2026-12-17
 
+- `stat_countocc` / `stat_rateci` 局部宏变量 `i` 声明修复验收（定向运行
+  `run_all.ps1 -Macro stat_countocc,stat_rateci`）：
+  - 两个宏在 `%local` 中补充 `i`，避免循环宏变量写入全局符号表；同步在
+    `sashelp\macrohub\stat_countocc.html`、`stat_rateci.html` 修订记录追加 2026-12-17。
+  - 结果：43 个测试程序，39 PASS + 4 FIXED，0 FAIL / 0 ERROR / 0 DEFECT；两个宏整体
+    **PASS**（`qc_summary_20261217_035422_stat_countocc-stat_rateci`），并重建
+    `stat_countocc.zip`、`stat_rateci.zip`、`macrohub.zip` 与 `manifest.json`。
 - `ds_splitvar` 验收测试与缺陷修复闭环（定向运行 `run_all.ps1 -Macro ds_splitvar`）：
   - 按 2026-12-17 标签模型变更调整正测试：更新 C12 标签断言，新增 C16（长标签截断）、
     C17（两位数后缀标签）；新增负测试 `ds_splitvar_err_10.sas`（`LABELMAXLEN=39`）与

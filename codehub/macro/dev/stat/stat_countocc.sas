@@ -39,11 +39,12 @@
 *History    : 2026-01-16, Luo Hao, Original version
 *History    : 2026-10-29, Luo Hao, Add PCTFMT= option to control the format of percentage output
 *History    : 2026-11-09, Luo Hao, Add DEBUG= option to save intermediate datasets for debug
+*History    : 2026-12-17, Luo Hao, Fix issue: Add local macro variable declaration: i
 */
 
 %macro stat_countocc(data=,out=_data_,denom=&data,code=,class=,subject=USUBJID,uncode=UNCODED,totcodelab=_TOTAL_,
   test=NONE,sortclassnum=0,pctfmt=8.1,debug=0)/minoperator;
-%local errtext ncode code_sortvar classnlevel _denos_;
+%local errtext ncode code_sortvar classnlevel _denos_ i;
 /*1. Exception capture and handling*/
 %if %quote(&data.)= %then %let errtext=ERROR: Parameter DATA= not specified.;
 %else %if %sysfunc(exist(%qscan(&data.,1,())))=0 %then %let errtext=ERROR: Dataset %quote(&data.) not exist.;
