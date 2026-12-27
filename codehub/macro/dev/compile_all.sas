@@ -1,4 +1,4 @@
-/*Get path of current file*/
+﻿/*Get path of current file*/
 data _null_;
   mode=symget('sysprocessmode');
   if find(mode,'DMS') then file=sysget('sas_execfilepath');

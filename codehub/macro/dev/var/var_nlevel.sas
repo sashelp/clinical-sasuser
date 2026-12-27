@@ -1,4 +1,4 @@
-/*
+﻿/*
 *Brief      : Get number of levels of specified variable
 *Param(Req) : (DATA=)  Dataset name (dataset only, view is not supported)
 *Param(Req) : (VAR=)   Variable name

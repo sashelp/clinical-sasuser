@@ -2,7 +2,7 @@
 
 本文档记录 `sashelp/macrohub` 宏程序库首页与详情页的结构、制作过程、写作规范与新增宏程序的操作步骤，供后续维护与扩展使用。
 
-- 站点根目录：`.\SASHELP`
+- 站点根目录：`.\sashelp`
 - 宏程序库目录：`.\sashelp\macrohub`
 - 宏源文件目录：`.\codehub\macro\dev`
 
@@ -64,7 +64,7 @@ powershell -File build\build.ps1 -Check    # 只校验，不改文件；有漂�
 <a href="../../codehub/macro/dev/var/var_attr.sas" download>var_attr.sas</a>
 ```
 
-由于 `macrohub` 位于 `SASHELP` 下，`../..` 指向 `project`，再进入 `codehub`。
+由于 `macrohub` 位于 `sashelp` 下，`../..` 指向仓库根目录，再进入 `codehub`。
 
 ---
 

@@ -41,15 +41,15 @@
 
 ### 图形模板库 `codehub\gallery`
 
-- **41** 个模板程序，每个都生成同名 RTF（`.sas` + `.rtf` 成对，共 41 对）：
-  bar 4、box 7、scatter 8、series 16、survival 6。
+- **47** 个模板程序，每个都生成同名 RTF（`.sas` + `.rtf` 成对，共 47 对）：
+  bar 10、box 7、scatter 8、series 16、survival 6。
 - `forest` `histogram` `other` `panel` `reg` `tumor` 为空占位目录。
 - 新增 `.github\skills\sas-graph-template\SKILL.md`（图形模板三段式约定）。
 
 ### 通用脚本 `codehub\script`
 
-- 3 个带说明的工具目录：`convert_to_gb2312`、`convert_to_utf8_bom`、`docx2pdf`
-  （含随附的 node / qpdf）。
+- 4 个带说明的工具目录：`convert_to_gb2312`、`convert_to_utf8_bom`、`docx2pdf`
+  （含随附的 node / qpdf）、`sas-utf8bom`。
 - 9 个单文件脚本：`check_excel_formulas.vbs`、`copy_filenames.vbs`、`doc2txt.vbs`、
   `filename2lowcase.bat`、`find_sas_multibyte.vbs`、`kill_old_sas.ps1`、`lowername.vbs`、
   `rtf2docx.vbs`、`xml2html.py`。
@@ -59,7 +59,7 @@
 - `site.json` 为唯一配置源，驱动 macrohub / knowledgebase / gallery 三个板块；
   `macroSource` 已更新为 `../codehub/macro/dev`。
 - macrohub：**34** 个宏页面 + `conventions.html`；knowledgebase：**31** 条知识条目 +
-  `conventions.html`；gallery：`index.html` + **41** 个详情页（bar 4、box 7、scatter 8、
+  `conventions.html`；gallery：`index.html` + **47** 个详情页（bar 10、box 7、scatter 8、
   series 16、survival 6）。
 - 新增根级 `about.html`：站点用途、GitHub Issues 意见入口、作者简介；
   「关于」入口仅保留在首页，各板块页头不再显示该链接。
@@ -117,6 +117,14 @@
   - 定向运行 `run_all.ps1 -Macro stat_countocc`：20 个测试程序全部 PASS（0 FAIL / 0 ERROR /
     0 DEFECT / 0 FIXED），报告 `qc_summary_20261227_161700_stat_countocc`；同步测试总数
     242 → 244（负测试 201 → 203）、stat 主题 90 → 92。
+- 站点修订与本地既有改动整理（`build.ps1` 重建 + `-Check` 通过，34 macros / 31 knowledge entries）：
+  - `sashelp\macrohub\stat_countocc.html` 同步 `STRATA=` / `STRATA_NS_STAT=` 新选项：简介与语法、
+    参数表新增两项、新增示例 4（分层交叉汇总）、注意事项与已知风险、修订记录 2026-12-27；
+    `build.ps1` 重建 14 个文件（12 个依赖包 + `macrohub.zip` + `manifest.json`）。
+  - 纳入本地图形库/脚本/站点既有修订：新增 bar5–bar10 模板及同名 RTF、站点详情页与索引更新
+    （模板/详情页 41 → 47，bar 4 → 10）；新增 `codehub\script\sas-utf8bom` 工具（工具目录
+    3 → 4）；为 6 个宏源文件及 gallery 页面补 UTF-8 BOM；修正 `site.json` 与设计文档中的路径
+    大小写；删除 `sashelp\gallery\scatter\Thumbs.db`。
 
 ### 2026-12-17
 

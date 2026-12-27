@@ -1,7 +1,7 @@
-﻿%let prog_path=C:\Users\sasuser\OneDrive\project\clinical-sasuser\codehub\gallery;
-%let html_path=C:\Users\sasuser\OneDrive\project\clinical-sasuser\sashelp\gallery;
-%let tmpl_detail=C:\Users\sasuser\OneDrive\project\clinical-sasuser\sashelp\assets\tmpl_gallery_detail.html;
-%let tmpl_index=C:\Users\sasuser\OneDrive\project\clinical-sasuser\sashelp\assets\tmpl_gallery_index.html;
+﻿%let prog_path=C:\Users\sasuser\OneDrive\project\clinical-statistical-programmer\clinical-sasuser\codehub\gallery;
+%let html_path=C:\Users\sasuser\OneDrive\project\clinical-statistical-programmer\clinical-sasuser\sashelp\gallery;
+%let tmpl_detail=C:\Users\sasuser\OneDrive\project\clinical-statistical-programmer\clinical-sasuser\sashelp\assets\tmpl_gallery_detail.html;
+%let tmpl_index=C:\Users\sasuser\OneDrive\project\clinical-statistical-programmer\clinical-sasuser\sashelp\assets\tmpl_gallery_index.html;
 
 
 /*1. 获取 HTML 模板内容*/

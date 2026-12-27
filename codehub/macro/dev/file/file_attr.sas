@@ -1,4 +1,4 @@
-/*
+﻿/*
 *Brief      : Get file attribute value
 *Param(Req) : (FILE=)   Full path of a file, including file name
 *Param(Req) : (ATTR=)   File attribute name, following values are vaild:

@@ -1,4 +1,4 @@
-/*
+﻿/*
 *Brief      : Get directory attribute value
 *Param(Req) : (DIR=)    Full directory
 *Param(Req) : (ATTR=)   Directory attribute name, following values are vaild:

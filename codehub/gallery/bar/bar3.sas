@@ -15,6 +15,7 @@
 *Dependency : NULL
 *Version    : SAS 9.4M7
 *History    : 2026-11-19, 罗浩, 初稿
+*History    : 2026-12-17, 罗浩, 补充 scatterplot 语句以支持误差棒颜色分组配置
 */
 
 /*1. 获取绘图数据*/
@@ -58,6 +59,8 @@ proc template;
     barchartparm x=x y=y/orient=vertical group=class index=class barwidth=0.4 grouporder=ascending groupdisplay=cluster
       display=(fill) errorlower=ylow errorupper=yupp errorbarattrs=(color=gray25) name="bar"; *组别数少时,可设置较小的barwidth值;
 
+    /*如果希望误差棒颜色与柱形一致, 可使用 scatterplot 重绘, 此时不宜绘制朝向条形内部的误差棒*/
+/*    scatterplot x=x y=y group=class index=class groupdisplay=cluster yerrorlower=ylow yerrorupper=yupp markerattrs=(size=0);*/
   endlayout;
   endgraph;
   end;

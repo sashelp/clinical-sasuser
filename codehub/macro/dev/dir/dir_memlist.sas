@@ -1,4 +1,4 @@
-/*
+﻿/*
 *Brief      : Get variable list of specified dataset
 *Param(Req) : (DIR=)          Full directory
 *Param(Opt) : (MAXDEPTH=1)    Maximum directory level

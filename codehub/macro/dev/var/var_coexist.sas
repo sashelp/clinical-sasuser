@@ -1,4 +1,4 @@
-/*
+﻿/*
 *Brief      : Judge multiple variables coexist or not
 *Param(Req) : (DATA=)               Dataset name
 *Param(Req) : (VAR=)                Multiple variable names

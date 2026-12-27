@@ -2,7 +2,7 @@
 
 本文档记录 `sashelp/knowledgebase` 知识库首页与详情页的结构、写作规范、知识来源与新增知识的操作步骤，供后续维护与扩展使用。
 
-- 站点根目录：`.\SASHELP`
+- 站点根目录：`.\sashelp`
 - 知识库目录：`.\sashelp\knowledgebase`
 
 ---

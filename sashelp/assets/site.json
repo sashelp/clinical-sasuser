@@ -3,7 +3,7 @@
     "name": "SAS/HELP",
     "home": "index.html"
   },
-  "macroSource": "../codehub/Macro/dev",
+  "macroSource": "../codehub/macro/dev",
   "sections": {
     "macrohub": {
       "label": "宏程序库",
