@@ -1,5 +1,12 @@
-1                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+1                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
+NOTE: 无法打开 SASUSER.REGSTRY。系统将改为打开 WORK.REGSTRY。
+NOTE: 所有注册表的更改将在会话结束后丢失。
+
+WARNING: 无法将 SASUSER 注册表复制到 WORK 注册表中。因此在该会话过程中，
+         您不会看到注册表定制情况。
+NOTE: 无法打开 SASUSER.PROFILE。系统将改为打开 WORK.PROFILE。
+NOTE: 所有配置文件的更改将在会话结束后丢失。
 NOTE: Copyright (c) 2016 by SAS Institute Inc., Cary, NC, USA. 
 NOTE: SAS (r) Proprietary Software 9.4 (TS1M7 MBCS3170) 
       Licensed to SOOCHOW UNIVERSITY MEDICAL COLLEGE, Site 70338007.
@@ -14,10 +21,6 @@ NOTE: Analytical products:
       SAS/OR 15.2
       SAS/IML 15.2
       SAS/QC 15.2
-
-NOTE: Additional host information:
-
- X64_10PRO WIN 10.0.19041  Workstation
 
 NOTE: “SAS 初始化”所用时间:
       实际时间          0.26 秒
@@ -37,66 +40,71 @@ NOTE: “SAS 初始化”所用时间:
 12          *                     single class level warning path, numeric CLASS=,
 13          *                     custom CLASS= / SUBJECT=, output labels, sort order,
 14          *                     library-qualified OUT=, intermediate cleanup,
-15          *                     CODE= truncation warnings (UNCODE= / TOTCODELAB=).
-16          *                     The 0-observation abort paths are negative tests
-17          *                     (stat_countocc_err_16 / err_17).
-18          *============================================================================*/
-19         /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
-20         %let _qcboot_=%sysfunc(getoption(sysin));
-21         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
-22         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
-23         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
-24         %include "&_qcboot_.\_framework\qc_env.sas";
-89         %let _qcboot_=;
-90         /*----------------------------------------------------------------------------*/
-91         %include "&_QCFW_.";
-384        %include "&_QCDEV_VAR_.\var_exist.sas";
-435        %include "&_QCDEV_VAR_.\var_coexist.sas";
-501        %include "&_QCDEV_DS_.\ds_attr.sas";
-553        %include "&_QCDEV_STAT_.\stat_countocc.sas";
-765        
-766        %qc_begin(prog=stat_countocc_test, macro=stat_countocc);
-#####QC_BEGIN prog=stat_countocc_test macro=stat_countocc
-767        
-768        /* helper: read a variable label through PROC CONTENTS (selecting the LABEL
-769         * column of dictionary.columns by name returns no rows in this SAS release) */
-770        %macro _qc_label(ds=, var=, mac=);
-771          %global &mac.;
-772          proc contents data=&ds. out=_qc_meta noprint;
-773          run;
-774          data _null_;
-775            set _qc_meta;
-2                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+15          *                     CODE= truncation warnings (UNCODE= / TOTCODELAB=),
+16          *                     STRATA= / STRATA_NS_STAT= (EACH / FIRST / LAST
+17          *                     default), custom format strata levels, strata crossed
+18          *                     with multi-variable code hierarchy and TOTCODELAB=,
+19          *                     hypothesis test per strata row.
+20          *                     The 0-observation abort paths are negative tests
+21          *                     (stat_countocc_err_16 / err_17); invalid STRATA= /
+22          *                     STRATA_NS_STAT= are stat_countocc_err_18 / err_19.
+23          *============================================================================*/
+24         /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
+25         %let _qcboot_=%sysfunc(getoption(sysin));
+26         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
+27         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
+28         %let _qcboot_=%substr(&_qcboot_.,1,%eval(%length(&_qcboot_.)-%length(%scan(&_qcboot_.,-1,%str(\)))-1));
+29         %include "&_qcboot_.\_framework\qc_env.sas";
+94         %let _qcboot_=;
+95         /*----------------------------------------------------------------------------*/
+96         %include "&_QCFW_.";
+2                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-776            if upcase(name)=upcase("&var.") then call symputx("&mac.", label);
-777          run;
-778        %mend _qc_label;
-779        
-780        /*----------------------------------------------------------------------------
-781         * Shared input data
-782         *   treatment A : S1..S5 (5 subjects, S1-S3 with events, S4-S5 without)
-783         *   treatment B : S6..S8 (3 subjects, all with events)
-784         *   S9 has missing treatment -> must be excluded from every denominator
-785         *   S2 has the same event twice  -> counts as 1 subject but 2 events
-786         *   S8 has a missing AEDECOD     -> imputed with UNCODE=
-787         *--------------------------------------------------------------------------*/
-788        data adae;
-789          length usubjid $10 trt $3 aebodsys $20 aedecod $20;
-790          input usubjid $ trt $ aebodsys $ aedecod $;
-791          datalines;
+389        %include "&_QCDEV_VAR_.\var_exist.sas";
+440        %include "&_QCDEV_VAR_.\var_coexist.sas";
+506        %include "&_QCDEV_DS_.\ds_attr.sas";
+558        %include "&_QCDEV_STAT_.\stat_countocc.sas";
+862        
+863        %qc_begin(prog=stat_countocc_test, macro=stat_countocc);
+#####QC_BEGIN prog=stat_countocc_test macro=stat_countocc
+864        
+865        /* helper: read a variable label through PROC CONTENTS (selecting the LABEL
+866         * column of dictionary.columns by name returns no rows in this SAS release) */
+867        %macro _qc_label(ds=, var=, mac=);
+868          %global &mac.;
+869          proc contents data=&ds. out=_qc_meta noprint;
+870          run;
+871          data _null_;
+872            set _qc_meta;
+873            if upcase(name)=upcase("&var.") then call symputx("&mac.", label);
+874          run;
+875        %mend _qc_label;
+876        
+877        /*----------------------------------------------------------------------------
+878         * Shared input data
+879         *   treatment A : S1..S5 (5 subjects, S1-S3 with events, S4-S5 without)
+880         *   treatment B : S6..S8 (3 subjects, all with events)
+881         *   S9 has missing treatment -> must be excluded from every denominator
+882         *   S2 has the same event twice  -> counts as 1 subject but 2 events
+883         *   S8 has a missing AEDECOD     -> imputed with UNCODE=
+884         *--------------------------------------------------------------------------*/
+885        data adae;
+886          length usubjid $10 trt $3 aebodsys $20 aedecod $20;
+887          input usubjid $ trt $ aebodsys $ aedecod $;
+888          datalines;
 
 NOTE: 数据集 WORK.ADAE 有 8 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.03 秒
       
 
-800        ;
-801        run;
-802        data adsl;
-803          length usubjid $10 trt $3;
-804          input usubjid $ trt $;
-805          datalines;
+897        ;
+898        run;
+899        data adsl;
+900          length usubjid $10 trt $3;
+901          input usubjid $ trt $;
+902          datalines;
 
 NOTE: 数据集 WORK.ADSL 有 9 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -104,21 +112,23 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.01 秒
       
 
-815        ;
-816        run;
-817        
-818        /*----------------------------------------------------------------------------
-819         * CASE 1 : two code variables, TEST=NONE - counts, percents, denominators,
-820         *          labels, cumulative rows, missing-code row, sort order, cleanup
-821         *--------------------------------------------------------------------------*/
-822        %qc_case(desc=1 two code variables counts percents labels and order);
+912        ;
+913        run;
+914        
+915        /*----------------------------------------------------------------------------
+916         * CASE 1 : two code variables, TEST=NONE - counts, percents, denominators,
+917         *          labels, cumulative rows, missing-code row, sort order, cleanup
+3                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+918         *--------------------------------------------------------------------------*/
+919        %qc_case(desc=1 two code variables counts percents labels and order);
 #####QC_CASE n=1 desc=1 two code variables counts percents labels and order
-823        %stat_countocc(data=adae, denom=adsl, out=r1, class=trt, code=aebodsys aedecod, test=none);
+920        %stat_countocc(data=adae, denom=adsl, out=r1, class=trt, code=aebodsys aedecod, test=none);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 24 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -126,26 +136,24 @@ NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘�
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 20 行，7 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.05 秒
-      CPU 时间          0.04 秒
+      实际时间          0.04 秒
+      CPU 时间          0.03 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 20 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 10 个观测和 18 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-3                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 10 个观测
 NOTE: 数据集 WORK.R1 有 10 个观测和 18 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -154,67 +162,84 @@ NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.04 秒
-      CPU 时间          0.03 秒
+      CPU 时间          0.04 秒
       
 
-824        
-825        %qc_expect_ds(ds=r1, desc=C1 output dataset exists);
+921        
+922        %qc_expect_ds(ds=r1, desc=C1 output dataset exists);
 #####QC_PASS n=1 desc=C1 output dataset exists
-826        %qc_expect_nobs(ds=r1, expect=10, desc=C1 one row per code combination);
+923        %qc_expect_nobs(ds=r1, expect=10, desc=C1 one row per code combination);
 #####QC_PASS n=1 desc=C1 one row per code combination
-827        %qc_expect_var(ds=r1, var=aebodsys, type=C, desc=C1 aebodsys kept as char);
+924        %qc_expect_var(ds=r1, var=aebodsys, type=C, desc=C1 aebodsys kept as char);
 #####QC_PASS n=1 desc=C1 aebodsys kept as char
-828        %qc_expect_var(ds=r1, var=aedecod, type=C, desc=C1 aedecod kept as char);
+925        %qc_expect_var(ds=r1, var=aedecod, type=C, desc=C1 aedecod kept as char);
 #####QC_PASS n=1 desc=C1 aedecod kept as char
-829        %qc_expect_var(ds=r1, var=ns0, type=N, desc=C1 ns0 numeric);
+926        %qc_expect_var(ds=r1, var=ns0, type=N, desc=C1 ns0 numeric);
 #####QC_PASS n=1 desc=C1 ns0 numeric
-830        %qc_expect_var(ds=r1, var=nsp0, type=C, desc=C1 nsp0 char combined count and percent);
+927        %qc_expect_var(ds=r1, var=nsp0, type=C, desc=C1 nsp0 char combined count and percent);
 #####QC_PASS n=1 desc=C1 nsp0 char combined count and percent
-831        %qc_expect_var(ds=r1, var=nsp1, type=C, desc=C1 nsp1 char combined count and percent);
-#####QC_PASS n=1 desc=C1 nsp1 char combined count and percent
-832        %qc_expect_var(ds=r1, var=nsp2, type=C, desc=C1 nsp2 char combined count and percent);
-#####QC_PASS n=1 desc=C1 nsp2 char combined count and percent
-833        %qc_expect_len(ds=r1, var=nsp1, expect=20, desc=C1 nsp1 length 20);
-#####QC_PASS n=1 desc=C1 nsp1 length 20
-834        
-835        proc sql noprint;
-836          select count(*) into :c1tot from r1
-837            where aebodsys='_TOTAL_' and aedecod='_TOTAL_'
-838              and ns0=6 and ne0=8 and ns1=3 and ne1=4 and ns2=3 and ne2=4
-839              and strip(put(np0,8.1))='75.0' and strip(put(np1,8.1))='60.0' and strip(put(np2,8.1))='100.0'
-840              and nsp0='6(75.0)' and nsp1='3(60.0)' and nsp2='3(100.0)';
-841          select count(*) into :c1soc1 from r1
-842            where aebodsys='SOC1' and aedecod='_TOTAL_'
-843              and ns0=3 and ne0=3 and ns1=1 and ne1=1 and ns2=2 and ne2=2
-844              and nsp1='1(20.0)' and nsp2='2(66.7)';
-845          select count(*) into :c1soc2 from r1
-846            where aebodsys='SOC2' and aedecod='_TOTAL_'
-847              and ns0=3 and ne0=4 and ns1=2 and ne1=3 and ns2=1 and ne2=1
-848              and nsp1='2(40.0)' and nsp2='1(33.3)';
-849          select count(*) into :c1soc3 from r1
-850            where aebodsys='SOC3' and aedecod='_TOTAL_'
-851              and ns0=1 and ns1=0 and ns2=1 and nsp1='0(0.0)' and nsp2='1(33.3)';
-852          select count(*) into :c1unc from r1
-853            where aebodsys='SOC3' and aedecod='UNCODED'
-854              and ns0=1 and ns1=0 and ns2=1 and ne2=1;
-855          select count(*) into :c1dup from r1
-856            where aebodsys='SOC2' and aedecod='PT2' and ns1=1 and ne1=2;
-857          select count(*) into :c1tmp from dictionary.tables
-858            where libname='WORK' and memname like 'STAT_COUNTOCC%';
-859        quit;
-4                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+4                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
+928        %qc_expect_var(ds=r1, var=nsp1, type=C, desc=C1 nsp1 char combined count and percent);
+#####QC_PASS n=1 desc=C1 nsp1 char combined count and percent
+929        %qc_expect_var(ds=r1, var=nsp2, type=C, desc=C1 nsp2 char combined count and percent);
+#####QC_PASS n=1 desc=C1 nsp2 char combined count and percent
+930        %qc_expect_len(ds=r1, var=nsp1, expect=20, desc=C1 nsp1 length 20);
+#####QC_PASS n=1 desc=C1 nsp1 length 20
+931        
+932        proc sql noprint;
+933          select count(*) into :c1tot from r1
+934            where aebodsys='_TOTAL_' and aedecod='_TOTAL_'
+935              and ns0=6 and ne0=8 and ns1=3 and ne1=4 and ns2=3 and ne2=4
+936              and strip(put(np0,8.1))='75.0' and strip(put(np1,8.1))='60.0' and strip(put(np2,8.1))='100.0'
+937              and nsp0='6(75.0)' and nsp1='3(60.0)' and nsp2='3(100.0)';
+938          select count(*) into :c1soc1 from r1
+939            where aebodsys='SOC1' and aedecod='_TOTAL_'
+940              and ns0=3 and ne0=3 and ns1=1 and ne1=1 and ns2=2 and ne2=2
+941              and nsp1='1(20.0)' and nsp2='2(66.7)';
+942          select count(*) into :c1soc2 from r1
+943            where aebodsys='SOC2' and aedecod='_TOTAL_'
+944              and ns0=3 and ne0=4 and ns1=2 and ne1=3 and ns2=1 and ne2=1
+945              and nsp1='2(40.0)' and nsp2='1(33.3)';
+946          select count(*) into :c1soc3 from r1
+947            where aebodsys='SOC3' and aedecod='_TOTAL_'
+948              and ns0=1 and ns1=0 and ns2=1 and nsp1='0(0.0)' and nsp2='1(33.3)';
+949          select count(*) into :c1unc from r1
+950            where aebodsys='SOC3' and aedecod='UNCODED'
+951              and ns0=1 and ns1=0 and ns2=1 and ne2=1;
+952          select count(*) into :c1dup from r1
+953            where aebodsys='SOC2' and aedecod='PT2' and ns1=1 and ne1=2;
+954          select count(*) into :c1tmp from dictionary.tables
+955            where libname='WORK' and memname like 'STAT_COUNTOCC%';
+956        quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
-860        %_qc_label(ds=r1, var=NS0, mac=c1lb0);
+957        %_qc_label(ds=r1, var=NS0, mac=c1lb0);
 
 NOTE: 数据集 WORK._QC_META 有 18 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK._QC_META. 读取了 18 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+958        %_qc_label(ds=r1, var=NSP1, mac=c1lb1);
+
+NOTE: 数据集 WORK._QC_META 有 18 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+5                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
       
 
 
@@ -224,72 +249,57 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.01 秒
       
 
-861        %_qc_label(ds=r1, var=NSP1, mac=c1lb1);
-
-NOTE: 数据集 WORK._QC_META 有 18 个观测和 41 个变量。
-NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: 从数据集 WORK._QC_META. 读取了 18 个观测
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-862        
-863        
-864        %qc_check_eq(actual=&c1tot., expect=1, desc=C1 grand total row counts and percents);
+959        
+960        
+961        %qc_check_eq(actual=&c1tot., expect=1, desc=C1 grand total row counts and percents);
 #####QC_PASS n=1 desc=C1 grand total row counts and percents
-865        %qc_check_eq(actual=&c1soc1., expect=1, desc=C1 SOC1 total row);
+962        %qc_check_eq(actual=&c1soc1., expect=1, desc=C1 SOC1 total row);
 #####QC_PASS n=1 desc=C1 SOC1 total row
-866        %qc_check_eq(actual=&c1soc2., expect=1, desc=C1 SOC2 total row);
+963        %qc_check_eq(actual=&c1soc2., expect=1, desc=C1 SOC2 total row);
 #####QC_PASS n=1 desc=C1 SOC2 total row
-867        %qc_check_eq(actual=&c1soc3., expect=1, desc=C1 SOC3 total row with zero class A);
+964        %qc_check_eq(actual=&c1soc3., expect=1, desc=C1 SOC3 total row with zero class A);
 #####QC_PASS n=1 desc=C1 SOC3 total row with zero class A
-868        %qc_check_eq(actual=&c1unc., expect=1, desc=C1 missing code imputed as UNCODED);
+965        %qc_check_eq(actual=&c1unc., expect=1, desc=C1 missing code imputed as UNCODED);
 #####QC_PASS n=1 desc=C1 missing code imputed as UNCODED
-869        %qc_check_eq(actual=&c1dup., expect=1, desc=C1 duplicate event counted once as subject);
+966        %qc_check_eq(actual=&c1dup., expect=1, desc=C1 duplicate event counted once as subject);
 #####QC_PASS n=1 desc=C1 duplicate event counted once as subject
-870        %qc_check_eq(actual=&c1lb0., expect=Number of Subjects, desc=C1 label ns0);
+967        %qc_check_eq(actual=&c1lb0., expect=Number of Subjects, desc=C1 label ns0);
 #####QC_PASS n=1 desc=C1 label ns0
-871        %qc_check_eq(actual=&c1lb1., expect=Number and Percent of Subjects of A, desc=C1 label nsp1);
+968        %qc_check_eq(actual=&c1lb1., expect=Number and Percent of Subjects of A, desc=C1 label nsp1);
 #####QC_PASS n=1 desc=C1 label nsp1
-872        %qc_check_eq(actual=&c1tmp., expect=0, desc=C1 intermediate datasets removed);
+969        %qc_check_eq(actual=&c1tmp., expect=0, desc=C1 intermediate datasets removed);
 #####QC_PASS n=1 desc=C1 intermediate datasets removed
-873        
-874        data _null_;
-875          length _s $200;
-876          do until(_e);
-877            set r1 end=_e;
-878            _s=catx(' ', _s, cats(aebodsys, '/', aedecod));
-879          end;
-880          call symputx('c1seq', _s);
-881        run;
+970        
+971        data _null_;
+972          length _s $200;
+973          do until(_e);
+974            set r1 end=_e;
+975            _s=catx(' ', _s, cats(aebodsys, '/', aedecod));
+976          end;
+977          call symputx('c1seq', _s);
+978        run;
 
 NOTE: 从数据集 WORK.R1. 读取了 10 个观测
-5                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-882        %let c1exp=_TOTAL_/_TOTAL_ SOC1/_TOTAL_ SOC1/PT1 SOC1/PT2 SOC2/_TOTAL_ SOC2/PT2 SOC2/PT3 SOC2/PT9 SOC3/_TOTAL_
-882      ! SOC3/UNCODED;
-883        %qc_check_eq(actual=&c1seq., expect=&c1exp., desc=C1 total first uncoded last then by subjects);
+979        %let c1exp=_TOTAL_/_TOTAL_ SOC1/_TOTAL_ SOC1/PT1 SOC1/PT2 SOC2/_TOTAL_ SOC2/PT2 SOC2/PT3 SOC2/PT9 SOC3/_TOTAL_
+979      ! SOC3/UNCODED;
+980        %qc_check_eq(actual=&c1seq., expect=&c1exp., desc=C1 total first uncoded last then by subjects);
 #####QC_PASS n=1 desc=C1 total first uncoded last then by subjects
-884        
-885        /*----------------------------------------------------------------------------
-886         * CASE 2 : single code variable, default TEST= and default SUBJECT=USUBJID
-887         *--------------------------------------------------------------------------*/
-888        %qc_case(desc=2 single code variable with default TEST and SUBJECT);
+981        
+982        /*----------------------------------------------------------------------------
+983         * CASE 2 : single code variable, default TEST= and default SUBJECT=USUBJID
+984         *--------------------------------------------------------------------------*/
+985        %qc_case(desc=2 single code variable with default TEST and SUBJECT);
 #####QC_CASE n=2 desc=2 single code variable with default TEST and SUBJECT
-889        %stat_countocc(data=adae, denom=adsl, out=r2, class=trt, code=aebodsys);
+986        %stat_countocc(data=adae, denom=adsl, out=r2, class=trt, code=aebodsys);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
+6                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -300,15 +310,15 @@ NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘�
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.03 秒
+      CPU 时间          0.04 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
@@ -316,8 +326,8 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R2 有 4 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -329,59 +339,59 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-890        
-891        %qc_expect_nobs(ds=r2, expect=4, desc=C2 four rows for total and three levels);
+987        
+988        %qc_expect_nobs(ds=r2, expect=4, desc=C2 four rows for total and three levels);
 #####QC_PASS n=2 desc=C2 four rows for total and three levels
-892        %qc_expect_var(ds=r2, var=ns2, type=N, desc=C2 ns2 numeric);
+989        %qc_expect_var(ds=r2, var=ns2, type=N, desc=C2 ns2 numeric);
 #####QC_PASS n=2 desc=C2 ns2 numeric
-893        data _null_;
-894          length _s $100;
-895          do until(_e);
-896            set r2 end=_e;
-6                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-897            _s=catx(' ', _s, aebodsys);
-898          end;
-899          call symputx('c2seq', _s);
-900        run;
+990        data _null_;
+991          length _s $100;
+992          do until(_e);
+993            set r2 end=_e;
+994            _s=catx(' ', _s, aebodsys);
+995          end;
+996          call symputx('c2seq', _s);
+997        run;
 
 NOTE: 从数据集 WORK.R2. 读取了 4 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+7                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-901        %let c2exp=_TOTAL_ SOC1 SOC2 SOC3;
-902        %qc_check_eq(actual=&c2seq., expect=&c2exp., desc=C2 row order total first);
+
+998        %let c2exp=_TOTAL_ SOC1 SOC2 SOC3;
+999        %qc_check_eq(actual=&c2seq., expect=&c2exp., desc=C2 row order total first);
 #####QC_PASS n=2 desc=C2 row order total first
-903        
-904        proc sql noprint;
-905          select count(*) into :c2 from r2
-906            where aebodsys='_TOTAL_'
-907              and ns0=6 and ne0=8 and ns1=3 and ne1=4 and ns2=3 and ne2=4
-908              and nsp1='3(60.0)' and nsp2='3(100.0)';
-909          select count(*) into :c2b from r2
-910            where aebodsys='SOC1' and ns1=1 and ns2=2 and nsp2='2(66.7)';
-911        quit;
+1000       
+1001       proc sql noprint;
+1002         select count(*) into :c2 from r2
+1003           where aebodsys='_TOTAL_'
+1004             and ns0=6 and ne0=8 and ns1=3 and ne1=4 and ns2=3 and ne2=4
+1005             and nsp1='3(60.0)' and nsp2='3(100.0)';
+1006         select count(*) into :c2b from r2
+1007           where aebodsys='SOC1' and ns1=1 and ns2=2 and nsp2='2(66.7)';
+1008       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-912        %qc_check_eq(actual=&c2., expect=1, desc=C2 total row counts);
+1009       %qc_check_eq(actual=&c2., expect=1, desc=C2 total row counts);
 #####QC_PASS n=2 desc=C2 total row counts
-913        %qc_check_eq(actual=&c2b., expect=1, desc=C2 SOC1 row counts);
+1010       %qc_check_eq(actual=&c2b., expect=1, desc=C2 SOC1 row counts);
 #####QC_PASS n=2 desc=C2 SOC1 row counts
-914        
-915        /*----------------------------------------------------------------------------
-916         * CASE 3 : three code variables - cumulative hierarchy
-917         *--------------------------------------------------------------------------*/
-918        %qc_case(desc=3 three code variables cumulative hierarchy);
+1011       
+1012       /*----------------------------------------------------------------------------
+1013        * CASE 3 : three code variables - cumulative hierarchy
+1014        *--------------------------------------------------------------------------*/
+1015       %qc_case(desc=3 three code variables cumulative hierarchy);
 #####QC_CASE n=3 desc=3 three code variables cumulative hierarchy
-919        data ae3code;
-920          length usubjid $10 trt $3 soc $10 pt $10 sev $10;
-921          input usubjid $ trt $ soc $ pt $ sev $;
-922          datalines;
+1016       data ae3code;
+1017         length usubjid $10 trt $3 soc $10 pt $10 sev $10;
+1018         input usubjid $ trt $ soc $ pt $ sev $;
+1019         datalines;
 
 NOTE: 数据集 WORK.AE3CODE 有 3 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -389,54 +399,54 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-926        ;
-927        run;
-928        data dm3code;
-929          length usubjid $10 trt $3;
-930          input usubjid $ trt $;
-931          datalines;
+1023       ;
+1024       run;
+1025       data dm3code;
+1026         length usubjid $10 trt $3;
+1027         input usubjid $ trt $;
+1028         datalines;
 
 NOTE: 数据集 WORK.DM3CODE 有 4 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-936        ;
-937        run;
-938        %stat_countocc(data=ae3code, denom=dm3code, out=r3, class=trt, code=soc pt sev);
-
-7                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+1033       ;
+1034       run;
+1035       %stat_countocc(data=ae3code, denom=dm3code, out=r3, class=trt, code=soc pt sev);
 
 NOTE: 从数据集 WORK.AE3CODE. 读取了 3 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 12 个观测和 5 个变量。
+8                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，9 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 21 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
 NOTE: 数据集 WORK.R3 有 9 个观测和 21 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -448,16 +458,16 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-939        %qc_expect_nobs(ds=r3, expect=9, desc=C3 nine rows for three level hierarchy);
+1036       %qc_expect_nobs(ds=r3, expect=9, desc=C3 nine rows for three level hierarchy);
 #####QC_PASS n=3 desc=C3 nine rows for three level hierarchy
-940        data _null_;
-941          length _s $250;
-942          do until(_e);
-943            set r3 end=_e;
-944            _s=catx(' ', _s, cats(soc, '/', pt, '/', sev));
-945          end;
-946          call symputx('c3seq', _s);
-947        run;
+1037       data _null_;
+1038         length _s $250;
+1039         do until(_e);
+1040           set r3 end=_e;
+1041           _s=catx(' ', _s, cats(soc, '/', pt, '/', sev));
+1042         end;
+1043         call symputx('c3seq', _s);
+1044       run;
 
 NOTE: 从数据集 WORK.R3. 读取了 9 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -465,38 +475,38 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-948        %let c3exp=_TOTAL_/_TOTAL_/_TOTAL_ SOC1/_TOTAL_/_TOTAL_ SOC1/PT1/_TOTAL_ SOC1/PT1/MILD SOC1/PT2/_TOTAL_
-948      ! SOC1/PT2/SEVERE SOC2/_TOTAL_/_TOTAL_ SOC2/PT3/_TOTAL_ SOC2/PT3/MILD;
-949        %qc_check_eq(actual=&c3seq., expect=&c3exp., desc=C3 hierarchy from total to detail);
-#####QC_PASS n=3 desc=C3 hierarchy from total to detail
-950        proc sql noprint;
-951          select count(*) into :c3 from r3
-952            where soc='_TOTAL_' and pt='_TOTAL_' and sev='_TOTAL_'
-953              and ns0=3 and ns1=2 and ns2=1 and nsp0='3(75.0)' and nsp1='2(100.0)' and nsp2='1(50.0)';
-954          select count(*) into :c3b from r3
-8                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+1045       %let c3exp=_TOTAL_/_TOTAL_/_TOTAL_ SOC1/_TOTAL_/_TOTAL_ SOC1/PT1/_TOTAL_ SOC1/PT1/MILD SOC1/PT2/_TOTAL_ SOC1/PT2/SEVERE
+1045     ! SOC2/_TOTAL_/_TOTAL_ SOC2/PT3/_TOTAL_ SOC2/PT3/MILD;
+1046       %qc_check_eq(actual=&c3seq., expect=&c3exp., desc=C3 hierarchy from total to detail);
+9                                                            SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-955            where soc='SOC1' and pt='PT1' and sev='MILD' and ns1=1 and ne1=1;
-956        quit;
+#####QC_PASS n=3 desc=C3 hierarchy from total to detail
+1047       proc sql noprint;
+1048         select count(*) into :c3 from r3
+1049           where soc='_TOTAL_' and pt='_TOTAL_' and sev='_TOTAL_'
+1050             and ns0=3 and ns1=2 and ns2=1 and nsp0='3(75.0)' and nsp1='2(100.0)' and nsp2='1(50.0)';
+1051         select count(*) into :c3b from r3
+1052           where soc='SOC1' and pt='PT1' and sev='MILD' and ns1=1 and ne1=1;
+1053       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-957        %qc_check_eq(actual=&c3., expect=1, desc=C3 grand total row);
+1054       %qc_check_eq(actual=&c3., expect=1, desc=C3 grand total row);
 #####QC_PASS n=3 desc=C3 grand total row
-958        %qc_check_eq(actual=&c3b., expect=1, desc=C3 lowest level row);
+1055       %qc_check_eq(actual=&c3b., expect=1, desc=C3 lowest level row);
 #####QC_PASS n=3 desc=C3 lowest level row
-959        
-960        /*----------------------------------------------------------------------------
-961         * CASE 4 : three class levels
-962         *--------------------------------------------------------------------------*/
-963        %qc_case(desc=4 three class levels);
+1056       
+1057       /*----------------------------------------------------------------------------
+1058        * CASE 4 : three class levels
+1059        *--------------------------------------------------------------------------*/
+1060       %qc_case(desc=4 three class levels);
 #####QC_CASE n=4 desc=4 three class levels
-964        data ae3arm;
-965          length usubjid $10 trt $3 cod $10;
-966          input usubjid $ trt $ cod $;
-967          datalines;
+1061       data ae3arm;
+1062         length usubjid $10 trt $3 cod $10;
+1063         input usubjid $ trt $ cod $;
+1064         datalines;
 
 NOTE: 数据集 WORK.AE3ARM 有 6 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -504,12 +514,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-974        ;
-975        run;
-976        data dm3arm;
-977          length usubjid $10 trt $3;
-978          input usubjid $ trt $;
-979          datalines;
+1071       ;
+1072       run;
+1073       data dm3arm;
+1074         length usubjid $10 trt $3;
+1075         input usubjid $ trt $;
+1076         datalines;
 
 NOTE: 数据集 WORK.DM3ARM 有 9 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -517,9 +527,9 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.01 秒
       
 
-989        ;
-990        run;
-991        %stat_countocc(data=ae3arm, denom=dm3arm, out=r4, class=trt, code=cod);
+1086       ;
+1087       run;
+1088       %stat_countocc(data=ae3arm, denom=dm3arm, out=r4, class=trt, code=cod);
 
 NOTE: 从数据集 WORK.AE3ARM. 读取了 6 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 12 个观测和 3 个变量。
@@ -528,22 +538,22 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
+10                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 9 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.02 秒
-      CPU 时间          0.03 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 9 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 3 个观测和 19 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-9                                                       SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -551,7 +561,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 3 个观测
 NOTE: 数据集 WORK.R4 有 3 个观测和 19 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -563,31 +573,33 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-992        %qc_expect_nobs(ds=r4, expect=3, desc=C4 total plus two code levels);
+1089       %qc_expect_nobs(ds=r4, expect=3, desc=C4 total plus two code levels);
 #####QC_PASS n=4 desc=C4 total plus two code levels
-993        %qc_expect_var(ds=r4, var=ns3, type=N, desc=C4 third class statistic exists);
+1090       %qc_expect_var(ds=r4, var=ns3, type=N, desc=C4 third class statistic exists);
 #####QC_PASS n=4 desc=C4 third class statistic exists
-994        %qc_expect_var(ds=r4, var=nsp3, type=C, desc=C4 third class combined statistic exists);
+1091       %qc_expect_var(ds=r4, var=nsp3, type=C, desc=C4 third class combined statistic exists);
 #####QC_PASS n=4 desc=C4 third class combined statistic exists
-995        proc sql noprint;
-996          select count(*) into :c4 from r4
-997            where cod='_TOTAL_'
-998              and ns0=6 and ns1=2 and ns2=3 and ns3=1
-999              and strip(put(np0,8.1))='66.7' and strip(put(np1,8.1))='50.0'
-1000             and strip(put(np2,8.1))='100.0' and strip(put(np3,8.1))='50.0'
-1001             and nsp3='1(50.0)';
-1002       quit;
+1092       proc sql noprint;
+1093         select count(*) into :c4 from r4
+1094           where cod='_TOTAL_'
+1095             and ns0=6 and ns1=2 and ns2=3 and ns3=1
+1096             and strip(put(np0,8.1))='66.7' and strip(put(np1,8.1))='50.0'
+1097             and strip(put(np2,8.1))='100.0' and strip(put(np3,8.1))='50.0'
+1098             and nsp3='1(50.0)';
+1099       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1003       %_qc_label(ds=r4, var=NS3, mac=c4lb)
+1100       %_qc_label(ds=r4, var=NS3, mac=c4lb)
 
 NOTE: 数据集 WORK._QC_META 有 19 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
+11                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
       
 
 
@@ -597,22 +609,20 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1004       %qc_check_eq(actual=&c4lb., expect=Number of Subjects of C, desc=C4 label of third class);
+1101       %qc_check_eq(actual=&c4lb., expect=Number of Subjects of C, desc=C4 label of third class);
 #####QC_PASS n=4 desc=C4 label of third class
-1005       %qc_check_eq(actual=&c4., expect=1, desc=C4 three class counts and percents);
+1102       %qc_check_eq(actual=&c4., expect=1, desc=C4 three class counts and percents);
 #####QC_PASS n=4 desc=C4 three class counts and percents
-1006       
-1007       /*----------------------------------------------------------------------------
-1008        * CASE 5 : numeric class variable
-1009        *--------------------------------------------------------------------------*/
-1010       %qc_case(desc=5 numeric class variable);
+1103       
+1104       /*----------------------------------------------------------------------------
+1105        * CASE 5 : numeric class variable
+1106        *--------------------------------------------------------------------------*/
+1107       %qc_case(desc=5 numeric class variable);
 #####QC_CASE n=5 desc=5 numeric class variable
-1011       data aenum;
-1012         length usubjid $10 pt $10;
-1013         input usubjid $ sexn pt $;
-10                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-1014         datalines;
+1108       data aenum;
+1109         length usubjid $10 pt $10;
+1110         input usubjid $ sexn pt $;
+1111         datalines;
 
 NOTE: 数据集 WORK.AENUM 有 3 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -620,12 +630,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.01 秒
       
 
-1018       ;
-1019       run;
-1020       data dmenum;
-1021         length usubjid $10;
-1022         input usubjid $ sexn;
-1023         datalines;
+1115       ;
+1116       run;
+1117       data dmenum;
+1118         length usubjid $10;
+1119         input usubjid $ sexn;
+1120         datalines;
 
 NOTE: 数据集 WORK.DMENUM 有 4 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -633,9 +643,9 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1028       ;
-1029       run;
-1030       %stat_countocc(data=aenum, denom=dmenum, out=r5, class=sexn, code=pt);
+1125       ;
+1126       run;
+1127       %stat_countocc(data=aenum, denom=dmenum, out=r5, class=sexn, code=pt);
 
 NOTE: 从数据集 WORK.AENUM. 读取了 3 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 6 个观测和 3 个变量。
@@ -648,7 +658,9 @@ NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘�
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 6 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
+12                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -677,51 +689,51 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1031       %qc_expect_nobs(ds=r5, expect=3, desc=C5 numeric class accepted);
-11                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
+1128       %qc_expect_nobs(ds=r5, expect=3, desc=C5 numeric class accepted);
 #####QC_PASS n=5 desc=C5 numeric class accepted
-1032       proc sql noprint;
-1033         select count(*) into :c5 from r5
-1034           where pt='_TOTAL_' and ns0=3 and ns1=2 and ns2=1
-1035             and strip(put(np0,8.1))='75.0' and strip(put(np1,8.1))='100.0' and strip(put(np2,8.1))='50.0';
-1036         select count(*) into :c5b from r5
-1037           where pt='HEAD' and ns0=2 and ns1=1 and ns2=1;
-1038       quit;
+1129       proc sql noprint;
+1130         select count(*) into :c5 from r5
+1131           where pt='_TOTAL_' and ns0=3 and ns1=2 and ns2=1
+1132             and strip(put(np0,8.1))='75.0' and strip(put(np1,8.1))='100.0' and strip(put(np2,8.1))='50.0';
+1133         select count(*) into :c5b from r5
+1134           where pt='HEAD' and ns0=2 and ns1=1 and ns2=1;
+1135       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1039       %_qc_label(ds=r5, var=NS1, mac=c5lb);
+1136       %_qc_label(ds=r5, var=NS1, mac=c5lb);
 
 NOTE: 数据集 WORK._QC_META 有 15 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 从数据集 WORK._QC_META. 读取了 15 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-1040       %qc_check_eq(actual=&c5lb., expect=Number of Subjects of 1, desc=C5 numeric class label);
+13                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1137       %qc_check_eq(actual=&c5lb., expect=Number of Subjects of 1, desc=C5 numeric class label);
 #####QC_PASS n=5 desc=C5 numeric class label
-1041       %qc_check_eq(actual=&c5., expect=1, desc=C5 numeric class counts);
+1138       %qc_check_eq(actual=&c5., expect=1, desc=C5 numeric class counts);
 #####QC_PASS n=5 desc=C5 numeric class counts
-1042       %qc_check_eq(actual=&c5b., expect=1, desc=C5 numeric class level row);
+1139       %qc_check_eq(actual=&c5b., expect=1, desc=C5 numeric class level row);
 #####QC_PASS n=5 desc=C5 numeric class level row
-1043       
-1044       /*----------------------------------------------------------------------------
-1045        * CASE 6 : custom UNCODE= and TOTCODELAB=
-1046        *--------------------------------------------------------------------------*/
-1047       %qc_case(desc=6 custom UNCODE and TOTCODELAB);
+1140       
+1141       /*----------------------------------------------------------------------------
+1142        * CASE 6 : custom UNCODE= and TOTCODELAB=
+1143        *--------------------------------------------------------------------------*/
+1144       %qc_case(desc=6 custom UNCODE and TOTCODELAB);
 #####QC_CASE n=6 desc=6 custom UNCODE and TOTCODELAB
-1048       %stat_countocc(data=adae, denom=adsl, out=r6, class=trt, code=aebodsys aedecod,
-1049                      uncode=NOTCODED, totcodelab=TOTAL);
+1145       %stat_countocc(data=adae, denom=adsl, out=r6, class=trt, code=aebodsys aedecod,
+1146                      uncode=NOTCODED, totcodelab=TOTAL);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 24 个观测和 4 个变量。
@@ -734,7 +746,7 @@ NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘�
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 20 行，7 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -742,17 +754,15 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 20 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 10 个观测和 18 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
-
-12                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 10 个观测
 NOTE: 数据集 WORK.R6 有 10 个观测和 18 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -765,30 +775,32 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1050       %qc_expect_nobs(ds=r6, expect=10, desc=C6 row count unchanged);
+1147       %qc_expect_nobs(ds=r6, expect=10, desc=C6 row count unchanged);
 #####QC_PASS n=6 desc=C6 row count unchanged
-1051       proc sql noprint;
-1052         select count(*) into :c6 from r6 where aebodsys='TOTAL' and aedecod='TOTAL';
-1053         select count(*) into :c6b from r6 where aebodsys='SOC3' and aedecod='NOTCODED';
-1054       quit;
+1148       proc sql noprint;
+14                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1149         select count(*) into :c6 from r6 where aebodsys='TOTAL' and aedecod='TOTAL';
+1150         select count(*) into :c6b from r6 where aebodsys='SOC3' and aedecod='NOTCODED';
+1151       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
-1055       %qc_check_eq(actual=&c6., expect=1, desc=C6 custom total label);
+1152       %qc_check_eq(actual=&c6., expect=1, desc=C6 custom total label);
 #####QC_PASS n=6 desc=C6 custom total label
-1056       %qc_check_eq(actual=&c6b., expect=1, desc=C6 custom uncoded label);
+1153       %qc_check_eq(actual=&c6b., expect=1, desc=C6 custom uncoded label);
 #####QC_PASS n=6 desc=C6 custom uncoded label
-1057       
-1058       data _null_;
-1059         length _s $200;
-1060         do until(_e);
-1061           set r6 end=_e;
-1062           _s=catx(' ', _s, cats(aebodsys, '/', aedecod));
-1063         end;
-1064         call symputx('c6seq', _s);
-1065       run;
+1154       
+1155       data _null_;
+1156         length _s $200;
+1157         do until(_e);
+1158           set r6 end=_e;
+1159           _s=catx(' ', _s, cats(aebodsys, '/', aedecod));
+1160         end;
+1161         call symputx('c6seq', _s);
+1162       run;
 
 NOTE: 从数据集 WORK.R6. 读取了 10 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -796,17 +808,16 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1066       %let c6exp=TOTAL/TOTAL SOC1/TOTAL SOC1/PT1 SOC1/PT2 SOC2/TOTAL SOC2/PT2 SOC2/PT3 SOC2/PT9 SOC3/TOTAL
-1066     ! SOC3/NOTCODED;
-1067       %qc_check_eq(actual=&c6seq., expect=&c6exp., desc=C6 custom labels keep total first uncoded last);
+1163       %let c6exp=TOTAL/TOTAL SOC1/TOTAL SOC1/PT1 SOC1/PT2 SOC2/TOTAL SOC2/PT2 SOC2/PT3 SOC2/PT9 SOC3/TOTAL SOC3/NOTCODED;
+1164       %qc_check_eq(actual=&c6seq., expect=&c6exp., desc=C6 custom labels keep total first uncoded last);
 #####QC_PASS n=6 desc=C6 custom labels keep total first uncoded last
-1068       
-1069       /*----------------------------------------------------------------------------
-1070        * CASE 7 : PCTFMT= controls percent presentation
-1071        *--------------------------------------------------------------------------*/
-1072       %qc_case(desc=7 PCTFMT option);
+1165       
+1166       /*----------------------------------------------------------------------------
+1167        * CASE 7 : PCTFMT= controls percent presentation
+1168        *--------------------------------------------------------------------------*/
+1169       %qc_case(desc=7 PCTFMT option);
 #####QC_CASE n=7 desc=7 PCTFMT option
-1073       %stat_countocc(data=adae, denom=adsl, out=r7, class=trt, code=aebodsys, pctfmt=8.2);
+1170       %stat_countocc(data=adae, denom=adsl, out=r7, class=trt, code=aebodsys, pctfmt=8.2);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
@@ -814,21 +825,21 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
-13                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.07 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
+15                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
@@ -838,7 +849,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R7 有 4 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -850,30 +861,30 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1074       proc sql noprint;
-1075         select count(*) into :c7 from r7
-1076           where aebodsys='_TOTAL_'
-1077             and nsp0='6(75.00)' and nsp1='3(60.00)' and nsp2='3(100.00)'
-1078             and strip(put(np0,8.1))='75.0';
-1079         select count(*) into :c7b from r7
-1080           where aebodsys='SOC1' and nsp2='2(66.67)';
-1081       quit;
+1171       proc sql noprint;
+1172         select count(*) into :c7 from r7
+1173           where aebodsys='_TOTAL_'
+1174             and nsp0='6(75.00)' and nsp1='3(60.00)' and nsp2='3(100.00)'
+1175             and strip(put(np0,8.1))='75.0';
+1176         select count(*) into :c7b from r7
+1177           where aebodsys='SOC1' and nsp2='2(66.67)';
+1178       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1082       %qc_check_eq(actual=&c7., expect=1, desc=C7 pctfmt 8.2 applied to total row);
+1179       %qc_check_eq(actual=&c7., expect=1, desc=C7 pctfmt 8.2 applied to total row);
 #####QC_PASS n=7 desc=C7 pctfmt 8.2 applied to total row
-1083       %qc_check_eq(actual=&c7b., expect=1, desc=C7 pctfmt 8.2 applied to subgroup);
+1180       %qc_check_eq(actual=&c7b., expect=1, desc=C7 pctfmt 8.2 applied to subgroup);
 #####QC_PASS n=7 desc=C7 pctfmt 8.2 applied to subgroup
-1084       
-1085       /*----------------------------------------------------------------------------
-1086        * CASE 8 : SORTCLASSNUM= selects the subgroup used for sorting
-1087        *--------------------------------------------------------------------------*/
-1088       %qc_case(desc=8 SORTCLASSNUM options);
+1181       
+1182       /*----------------------------------------------------------------------------
+1183        * CASE 8 : SORTCLASSNUM= selects the subgroup used for sorting
+1184        *--------------------------------------------------------------------------*/
+1185       %qc_case(desc=8 SORTCLASSNUM options);
 #####QC_CASE n=8 desc=8 SORTCLASSNUM options
-1089       %stat_countocc(data=adae, denom=adsl, out=r8a, class=trt, code=aebodsys, sortclassnum=1);
+1186       %stat_countocc(data=adae, denom=adsl, out=r8a, class=trt, code=aebodsys, sortclassnum=1);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
@@ -882,13 +893,13 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-14                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
+16                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
       CPU 时间          0.03 秒
       
 
@@ -905,7 +916,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R8A 有 4 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -917,20 +928,20 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1090       %stat_countocc(data=adae, denom=adsl, out=r8b, class=trt, code=aebodsys, sortclassnum=2);
+1187       %stat_countocc(data=adae, denom=adsl, out=r8b, class=trt, code=aebodsys, sortclassnum=2);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
       CPU 时间          0.03 秒
       
 
@@ -938,7 +949,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -946,11 +957,11 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R8B 有 4 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
-      
+      实际时间          0.01 秒
+17                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-15                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+      CPU 时间          0.00 秒
+      
 
 
 NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
@@ -961,20 +972,20 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1091       data _null_;
-1092         length _s $100;
-1093         do until(_e);
-1094           set r8a end=_e;
-1095           _s=catx(' ', _s, aebodsys);
-1096         end;
-1097         call symputx('c8a', _s);
-1098         _s='';
-1099         do until(_e2);
-1100           set r8b end=_e2;
-1101           _s=catx(' ', _s, aebodsys);
-1102         end;
-1103         call symputx('c8b', _s);
-1104       run;
+1188       data _null_;
+1189         length _s $100;
+1190         do until(_e);
+1191           set r8a end=_e;
+1192           _s=catx(' ', _s, aebodsys);
+1193         end;
+1194         call symputx('c8a', _s);
+1195         _s='';
+1196         do until(_e2);
+1197           set r8b end=_e2;
+1198           _s=catx(' ', _s, aebodsys);
+1199         end;
+1200         call symputx('c8b', _s);
+1201       run;
 
 NOTE: 从数据集 WORK.R8A. 读取了 4 个观测
 NOTE: 从数据集 WORK.R8B. 读取了 4 个观测
@@ -983,19 +994,19 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1105       %let c8aexp=_TOTAL_ SOC2 SOC1 SOC3;
-1106       %let c8bexp=_TOTAL_ SOC1 SOC2 SOC3;
-1107       %qc_check_eq(actual=&c8a., expect=&c8aexp., desc=C8 sort by first class);
+1202       %let c8aexp=_TOTAL_ SOC2 SOC1 SOC3;
+1203       %let c8bexp=_TOTAL_ SOC1 SOC2 SOC3;
+1204       %qc_check_eq(actual=&c8a., expect=&c8aexp., desc=C8 sort by first class);
 #####QC_PASS n=8 desc=C8 sort by first class
-1108       %qc_check_eq(actual=&c8b., expect=&c8bexp., desc=C8 sort by second class);
+1205       %qc_check_eq(actual=&c8b., expect=&c8bexp., desc=C8 sort by second class);
 #####QC_PASS n=8 desc=C8 sort by second class
-1109       
-1110       /*----------------------------------------------------------------------------
-1111        * CASE 9 : TEST=CHISQ - statistics variables and values
-1112        *--------------------------------------------------------------------------*/
-1113       %qc_case(desc=9 chi-square test option);
+1206       
+1207       /*----------------------------------------------------------------------------
+1208        * CASE 9 : TEST=CHISQ - statistics variables and values
+1209        *--------------------------------------------------------------------------*/
+1210       %qc_case(desc=9 chi-square test option);
 #####QC_CASE n=9 desc=9 chi-square test option
-1114       %stat_countocc(data=adae, denom=adsl, out=r9, class=trt, code=aebodsys, test=chisq);
+1211       %stat_countocc(data=adae, denom=adsl, out=r9, class=trt, code=aebodsys, test=chisq);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
@@ -1007,9 +1018,11 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
+18                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.02 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.04 秒
       
 
 
@@ -1017,17 +1030,15 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST_PREPARE 有 16 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
-16                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST_PREPARE. 读取了 16 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_CHISQ 有 4 个观测和 22 个变量。
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.02 秒
-      CPU 时间          0.00 秒
+      实际时间          0.04 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1035,7 +1046,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_CHISQ. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST 有 4 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1043,8 +1054,8 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 18 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1052,7 +1063,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R9 有 4 个观测和 18 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1064,35 +1075,35 @@ NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST_PREPARE (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-1115       %qc_expect_var(ds=r9, var=_testv_, type=N, desc=C9 statistic variable exists);
+19                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1212       %qc_expect_var(ds=r9, var=_testv_, type=N, desc=C9 statistic variable exists);
 #####QC_PASS n=9 desc=C9 statistic variable exists
-1116       %qc_expect_var(ds=r9, var=_testp_, type=N, desc=C9 p value variable exists);
+1213       %qc_expect_var(ds=r9, var=_testp_, type=N, desc=C9 p value variable exists);
 #####QC_PASS n=9 desc=C9 p value variable exists
-1117       %qc_expect_var(ds=r9, var=_testm_, type=C, desc=C9 method variable exists);
+1214       %qc_expect_var(ds=r9, var=_testm_, type=C, desc=C9 method variable exists);
 #####QC_PASS n=9 desc=C9 method variable exists
-1118       proc sql noprint;
-1119         select count(*) into :c9 from r9 where _testm_='Chisq';
-1120         select count(*) into :c9b from r9
-1121           where aebodsys='_TOTAL_' and strip(put(_testv_,8.4))='1.6000' and strip(put(_testp_,8.4))='0.2059';
-1122         select count(*) into :c9c from r9
-1123           where aebodsys='SOC2' and strip(put(_testv_,8.4))='0.0356' and strip(put(_testp_,8.4))='0.8504';
-1124       quit;
+1215       proc sql noprint;
+1216         select count(*) into :c9 from r9 where _testm_='Chisq';
+1217         select count(*) into :c9b from r9
+1218           where aebodsys='_TOTAL_' and strip(put(_testv_,8.4))='1.6000' and strip(put(_testp_,8.4))='0.2059';
+1219         select count(*) into :c9c from r9
+1220           where aebodsys='SOC2' and strip(put(_testv_,8.4))='0.0356' and strip(put(_testp_,8.4))='0.8504';
+1221       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1125       %_qc_label(ds=r9, var=_TESTV_, mac=c9lb);
-17                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
+1222       %_qc_label(ds=r9, var=_TESTV_, mac=c9lb);
 
 NOTE: 数据集 WORK._QC_META 有 18 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1102,21 +1113,21 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1126       %qc_check_eq(actual=&c9lb., expect=Statistics, desc=C9 statistic label);
+1223       %qc_check_eq(actual=&c9lb., expect=Statistics, desc=C9 statistic label);
 #####QC_PASS n=9 desc=C9 statistic label
-1127       %qc_check_eq(actual=&c9., expect=4, desc=C9 chi-square method on every row);
+1224       %qc_check_eq(actual=&c9., expect=4, desc=C9 chi-square method on every row);
 #####QC_PASS n=9 desc=C9 chi-square method on every row
-1128       %qc_check_eq(actual=&c9b., expect=1, desc=C9 chi-square value of grand total row);
+1225       %qc_check_eq(actual=&c9b., expect=1, desc=C9 chi-square value of grand total row);
 #####QC_PASS n=9 desc=C9 chi-square value of grand total row
-1129       %qc_check_eq(actual=&c9c., expect=1, desc=C9 chi-square value of SOC2 row);
+1226       %qc_check_eq(actual=&c9c., expect=1, desc=C9 chi-square value of SOC2 row);
 #####QC_PASS n=9 desc=C9 chi-square value of SOC2 row
-1130       
-1131       /*----------------------------------------------------------------------------
-1132        * CASE 10 : TEST=FISHER - exact test, statistic is missing
-1133        *--------------------------------------------------------------------------*/
-1134       %qc_case(desc=10 Fisher exact test option);
+1227       
+1228       /*----------------------------------------------------------------------------
+1229        * CASE 10 : TEST=FISHER - exact test, statistic is missing
+1230        *--------------------------------------------------------------------------*/
+1231       %qc_case(desc=10 Fisher exact test option);
 #####QC_CASE n=10 desc=10 Fisher exact test option
-1135       %stat_countocc(data=adae, denom=adsl, out=r10, class=trt, code=aebodsys, test=FISHER);
+1232       %stat_countocc(data=adae, denom=adsl, out=r10, class=trt, code=aebodsys, test=FISHER);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
@@ -1127,10 +1138,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
+20                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
       
 
 
@@ -1145,17 +1158,15 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST_PREPARE. 读取了 16 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_CHISQ 有 4 个观测和 22 个变量。
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.04 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_CHISQ. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST 有 4 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-18                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -1164,15 +1175,15 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 18 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R10 有 4 个观测和 18 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -1187,52 +1198,52 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
+21                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-1136       proc sql noprint;
-1137         select count(*) into :c10 from r10 where _testm_='Fisher';
-1138         select count(*) into :c10b from r10 where missing(_testv_);
-1139         select count(*) into :c10c from r10
-1140           where aebodsys='_TOTAL_' and strip(put(_testp_,8.4))='0.4643';
-1141         select count(*) into :c10d from r10
-1142           where aebodsys='SOC2' and strip(put(_testp_,8.4))='1.0000';
-1143       quit;
+
+1233       proc sql noprint;
+1234         select count(*) into :c10 from r10 where _testm_='Fisher';
+1235         select count(*) into :c10b from r10 where missing(_testv_);
+1236         select count(*) into :c10c from r10
+1237           where aebodsys='_TOTAL_' and strip(put(_testp_,8.4))='0.4643';
+1238         select count(*) into :c10d from r10
+1239           where aebodsys='SOC2' and strip(put(_testp_,8.4))='1.0000';
+1240       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1144       %qc_check_eq(actual=&c10., expect=4, desc=C10 Fisher method on every row);
+1241       %qc_check_eq(actual=&c10., expect=4, desc=C10 Fisher method on every row);
 #####QC_PASS n=10 desc=C10 Fisher method on every row
-1145       %qc_check_eq(actual=&c10b., expect=4, desc=C10 Fisher statistic is missing);
+1242       %qc_check_eq(actual=&c10b., expect=4, desc=C10 Fisher statistic is missing);
 #####QC_PASS n=10 desc=C10 Fisher statistic is missing
-1146       %qc_check_eq(actual=&c10c., expect=1, desc=C10 Fisher p value of grand total row);
+1243       %qc_check_eq(actual=&c10c., expect=1, desc=C10 Fisher p value of grand total row);
 #####QC_PASS n=10 desc=C10 Fisher p value of grand total row
-1147       %qc_check_eq(actual=&c10d., expect=1, desc=C10 Fisher exact p equals 1);
+1244       %qc_check_eq(actual=&c10d., expect=1, desc=C10 Fisher exact p equals 1);
 #####QC_PASS n=10 desc=C10 Fisher exact p equals 1
-1148       
-1149       /*----------------------------------------------------------------------------
-1150        * CASE 11 : TEST=AUTO - falls back to Fisher on small tables, keeps Chisq
-1151        *           when the chi-square assumptions hold
-1152        *--------------------------------------------------------------------------*/
-1153       %qc_case(desc=11 automatic test selection);
+1245       
+1246       /*----------------------------------------------------------------------------
+1247        * CASE 11 : TEST=AUTO - falls back to Fisher on small tables, keeps Chisq
+1248        *           when the chi-square assumptions hold
+1249        *--------------------------------------------------------------------------*/
+1250       %qc_case(desc=11 automatic test selection);
 #####QC_CASE n=11 desc=11 automatic test selection
-1154       %stat_countocc(data=adae, denom=adsl, out=r11a, class=trt, code=aebodsys, test=auto);
+1251       %stat_countocc(data=adae, denom=adsl, out=r11a, class=trt, code=aebodsys, test=auto);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-19                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.01 秒
+      实际时间          0.04 秒
+      CPU 时间          0.04 秒
       
 
 
@@ -1240,14 +1251,16 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST_PREPARE 有 16 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST_PREPARE. 读取了 16 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_CHISQ 有 4 个观测和 22 个变量。
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.00 秒
+22                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      实际时间          0.04 秒
       CPU 时间          0.01 秒
       
 
@@ -1255,8 +1268,8 @@ NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_CHISQ. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST 有 4 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
@@ -1264,15 +1277,15 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 18 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R11A 有 4 个观测和 18 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -1285,63 +1298,63 @@ NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST_PREPARE (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-1155       data ae_big;
-1156         length usubjid $10 trt $3 cod $20;
-20                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-1157         do i=1 to 100;
-1158           usubjid=cats('A',i); trt='A';
-1159           if i<=50 then do; cod='X'; output; end;
-1160         end;
-1161         do i=1 to 100;
-1162           usubjid=cats('B',i); trt='B';
-1163           if i<=80 then do; cod='X'; output; end;
-1164         end;
-1165       run;
+1252       data ae_big;
+1253         length usubjid $10 trt $3 cod $20;
+1254         do i=1 to 100;
+1255           usubjid=cats('A',i); trt='A';
+1256           if i<=50 then do; cod='X'; output; end;
+1257         end;
+1258         do i=1 to 100;
+1259           usubjid=cats('B',i); trt='B';
+1260           if i<=80 then do; cod='X'; output; end;
+1261         end;
+1262       run;
 
 NOTE: 数据集 WORK.AE_BIG 有 130 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
+23                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-1166       data dm_big;
-1167         length usubjid $10 trt $3;
-1168         do i=1 to 100; usubjid=cats('A',i); trt='A'; output; end;
-1169         do i=1 to 100; usubjid=cats('B',i); trt='B'; output; end;
-1170       run;
+
+1263       data dm_big;
+1264         length usubjid $10 trt $3;
+1265         do i=1 to 100; usubjid=cats('A',i); trt='A'; output; end;
+1266         do i=1 to 100; usubjid=cats('B',i); trt='B'; output; end;
+1267       run;
 
 NOTE: 数据集 WORK.DM_BIG 有 200 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-1171       %stat_countocc(data=ae_big, denom=dm_big, out=r11b, class=trt, code=cod, test=auto);
+1268       %stat_countocc(data=ae_big, denom=dm_big, out=r11b, class=trt, code=cod, test=auto);
 
 NOTE: 从数据集 WORK.AE_BIG. 读取了 130 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 260 个观测和 4 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 4 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
-      CPU 时间          0.04 秒
+      实际时间          0.03 秒
+      CPU 时间          0.03 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST_PREPARE 有 8 个观测和 6 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
+      实际时间          0.01 秒
       CPU 时间          0.00 秒
       
 
@@ -1349,27 +1362,27 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST_PREPARE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_CHISQ 有 2 个观测和 22 个变量。
 NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      实际时间          0.04 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_CHISQ. 读取了 2 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_TEST 有 2 个观测和 5 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-21                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-      CPU 时间          0.00 秒
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
       
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 4 个观测
 NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST. 读取了 2 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 2 个观测和 18 个变量。
+24                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1388,34 +1401,33 @@ NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST_PREPARE (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
-1172       proc sql noprint;
-1173         select count(*) into :c11a from r11a where _testm_='Fisher';
-1174         select count(*) into :c11b from r11b where _testm_='Chisq' and strip(put(_testv_,8.4))='19.7802' and
-1174     ! _testp_<0.001;
-1175       quit;
+1269       proc sql noprint;
+1270         select count(*) into :c11a from r11a where _testm_='Fisher';
+1271         select count(*) into :c11b from r11b where _testm_='Chisq' and strip(put(_testv_,8.4))='19.7802' and _testp_<0.001;
+1272       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1176       %qc_check_eq(actual=&c11a., expect=4, desc=C11 AUTO falls back to Fisher on small table);
+1273       %qc_check_eq(actual=&c11a., expect=4, desc=C11 AUTO falls back to Fisher on small table);
 #####QC_PASS n=11 desc=C11 AUTO falls back to Fisher on small table
-1177       %qc_check_eq(actual=&c11b., expect=2, desc=C11 AUTO keeps chi-square on large table);
+1274       %qc_check_eq(actual=&c11b., expect=2, desc=C11 AUTO keeps chi-square on large table);
 #####QC_PASS n=11 desc=C11 AUTO keeps chi-square on large table
-1178       
-1179       /*----------------------------------------------------------------------------
-1180        * CASE 12 : single class level with TEST=CHISQ - warning branch, no test vars
-1181        *--------------------------------------------------------------------------*/
-1182       %qc_case(desc=12 single class level skips hypothesis test);
+1275       
+1276       /*----------------------------------------------------------------------------
+1277        * CASE 12 : single class level with TEST=CHISQ - warning branch, no test vars
+1278        *--------------------------------------------------------------------------*/
+1279       %qc_case(desc=12 single class level skips hypothesis test);
 #####QC_CASE n=12 desc=12 single class level skips hypothesis test
-1183       data ae_one;
-1184         set ae3code;
-1185         where trt='A';
-1186       run;
+1280       data ae_one;
+1281         set ae3code;
+1282         where trt='A';
+1283       run;
 
 NOTE: 从数据集 WORK.AE3CODE. 读取了 2 个观测
       WHERE trt='A';
@@ -1425,22 +1437,22 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1187       data dm_one;
-22                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
+1284       data dm_one;
+25                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
 
-1188         set dm3code;
-1189         where trt='A';
-1190       run;
+1285         set dm3code;
+1286         where trt='A';
+1287       run;
 
 NOTE: 从数据集 WORK.DM3CODE. 读取了 2 个观测
       WHERE trt='A';
 NOTE: 数据集 WORK.DM_ONE 有 2 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-1191       %stat_countocc(data=ae_one, denom=dm_one, out=r12, class=trt, code=soc, test=CHISQ);
+1288       %stat_countocc(data=ae_one, denom=dm_one, out=r12, class=trt, code=soc, test=CHISQ);
 
 NOTE: 从数据集 WORK.AE_ONE. 读取了 2 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 4 个观测和 5 个变量。
@@ -1453,7 +1465,7 @@ NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘�
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 3 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.02 秒
       CPU 时间          0.01 秒
       
 
@@ -1463,7 +1475,7 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 3 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 3 个观测和 11 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
@@ -1483,36 +1495,36 @@ NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       CPU 时间          0.01 秒
       
 
-1192       %qc_expect_nobs(ds=r12, expect=3, desc=C12 result produced for single class level);
+1289       %qc_expect_nobs(ds=r12, expect=3, desc=C12 result produced for single class level);
 #####QC_PASS n=12 desc=C12 result produced for single class level
-1193       proc sql noprint;
-1194         select count(*) into :c12v from dictionary.columns
-1195           where libname='WORK' and memname='R12'
-1196             and upcase(name) in ('_TESTV_','_TESTP_','_TESTM_');
-1197         select count(*) into :c12 from r12
-1198           where soc='_TOTAL_' and ns0=2 and ns1=2 and strip(put(np0,8.1))='100.0';
-1199       quit;
+1290       proc sql noprint;
+26                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1291         select count(*) into :c12v from dictionary.columns
+1292           where libname='WORK' and memname='R12'
+1293             and upcase(name) in ('_TESTV_','_TESTP_','_TESTM_');
+1294         select count(*) into :c12 from r12
+1295           where soc='_TOTAL_' and ns0=2 and ns1=2 and strip(put(np0,8.1))='100.0';
+1296       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
-23                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
       CPU 时间          0.00 秒
       
 
-1200       %qc_check_eq(actual=&c12v., expect=0, desc=C12 no test variables for single class level);
+1297       %qc_check_eq(actual=&c12v., expect=0, desc=C12 no test variables for single class level);
 #####QC_PASS n=12 desc=C12 no test variables for single class level
-1201       %qc_check_eq(actual=&c12., expect=1, desc=C12 counts still computed);
+1298       %qc_check_eq(actual=&c12., expect=1, desc=C12 counts still computed);
 #####QC_PASS n=12 desc=C12 counts still computed
-1202       
-1203       /*----------------------------------------------------------------------------
-1204        * CASE 13 : custom CLASS= and SUBJECT=
-1205        *--------------------------------------------------------------------------*/
-1206       %qc_case(desc=13 custom class and subject variables);
+1299       
+1300       /*----------------------------------------------------------------------------
+1301        * CASE 13 : custom CLASS= and SUBJECT=
+1302        *--------------------------------------------------------------------------*/
+1303       %qc_case(desc=13 custom class and subject variables);
 #####QC_CASE n=13 desc=13 custom class and subject variables
-1207       data ae_cs;
-1208         length subjid $10 sex $1 pt $10;
-1209         input subjid $ sex $ pt $;
-1210         datalines;
+1304       data ae_cs;
+1305         length subjid $10 sex $1 pt $10;
+1306         input subjid $ sex $ pt $;
+1307         datalines;
 
 NOTE: 数据集 WORK.AE_CS 有 4 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1520,12 +1532,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1215       ;
-1216       run;
-1217       data dm_cs;
-1218         length subjid $10 sex $1;
-1219         input subjid $ sex $;
-1220         datalines;
+1312       ;
+1313       run;
+1314       data dm_cs;
+1315         length subjid $10 sex $1;
+1316         input subjid $ sex $;
+1317         datalines;
 
 NOTE: 数据集 WORK.DM_CS 有 4 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1533,9 +1545,9 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1225       ;
-1226       run;
-1227       %stat_countocc(data=ae_cs, denom=dm_cs, out=r13, class=sex, code=pt, subject=subjid);
+1322       ;
+1323       run;
+1324       %stat_countocc(data=ae_cs, denom=dm_cs, out=r13, class=sex, code=pt, subject=subjid);
 
 NOTE: 从数据集 WORK.AE_CS. 读取了 4 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 8 个观测和 3 个变量。
@@ -1546,10 +1558,12 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
 NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 6 行，5 列。
+27                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.02 秒
-      CPU 时间          0.01 秒
+      实际时间          0.03 秒
+      CPU 时间          0.03 秒
       
 
 
@@ -1562,8 +1576,6 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
 
 
 NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 3 个观测
-24                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
 NOTE: 数据集 WORK.R13 有 3 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
@@ -1576,42 +1588,44 @@ NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
-1228       %qc_expect_nobs(ds=r13, expect=3, desc=C13 custom class and subject accepted);
+1325       %qc_expect_nobs(ds=r13, expect=3, desc=C13 custom class and subject accepted);
 #####QC_PASS n=13 desc=C13 custom class and subject accepted
-1229       data _null_;
-1230         length _s $60;
-1231         do until(_e);
-1232           set r13 end=_e;
-1233           _s=catx(' ', _s, pt);
-1234         end;
-1235         call symputx('c13seq', _s);
-1236       run;
+1326       data _null_;
+1327         length _s $60;
+1328         do until(_e);
+1329           set r13 end=_e;
+1330           _s=catx(' ', _s, pt);
+1331         end;
+1332         call symputx('c13seq', _s);
+1333       run;
 
 NOTE: 从数据集 WORK.R13. 读取了 3 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.00 秒
+      CPU 时间          0.01 秒
       
 
-1237       %let c13exp=_TOTAL_ HEAD BODY;
-1238       %qc_check_eq(actual=&c13seq., expect=&c13exp., desc=C13 row order by subject counts);
+1334       %let c13exp=_TOTAL_ HEAD BODY;
+1335       %qc_check_eq(actual=&c13seq., expect=&c13exp., desc=C13 row order by subject counts);
 #####QC_PASS n=13 desc=C13 row order by subject counts
-1239       proc sql noprint;
-1240         select count(*) into :c13 from r13
-1241           where pt='_TOTAL_' and ns0=3 and ns1=2 and ns2=1
-1242             and strip(put(np1,8.1))='100.0' and strip(put(np2,8.1))='50.0';
-1243         select count(*) into :c13b from r13
-1244           where pt='BODY' and ns1=1 and ns2=0;
-1245       quit;
+1336       proc sql noprint;
+1337         select count(*) into :c13 from r13
+1338           where pt='_TOTAL_' and ns0=3 and ns1=2 and ns2=1
+1339             and strip(put(np1,8.1))='100.0' and strip(put(np2,8.1))='50.0';
+1340         select count(*) into :c13b from r13
+1341           where pt='BODY' and ns1=1 and ns2=0;
+1342       quit;
+28                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1246       %_qc_label(ds=r13, var=NS1, mac=c13lb);
+1343       %_qc_label(ds=r13, var=NS1, mac=c13lb);
 
 NOTE: 数据集 WORK._QC_META 有 15 个观测和 41 个变量。
 NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
@@ -1623,29 +1637,112 @@ NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
 NOTE: 从数据集 WORK._QC_META. 读取了 15 个观测
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1344       %qc_check_eq(actual=&c13lb., expect=Number of Subjects of F, desc=C13 class label from custom class);
+#####QC_PASS n=13 desc=C13 class label from custom class
+1345       %qc_check_eq(actual=&c13., expect=1, desc=C13 custom class and subject counts);
+#####QC_PASS n=13 desc=C13 custom class and subject counts
+1346       %qc_check_eq(actual=&c13b., expect=1, desc=C13 subject counted once despite two events);
+#####QC_PASS n=13 desc=C13 subject counted once despite two events
+1347       
+1348       /*----------------------------------------------------------------------------
+1349        * CASE 14 : library-qualified OUT=
+1350        *--------------------------------------------------------------------------*/
+1351       %qc_case(desc=14 library qualified OUT);
+#####QC_CASE n=14 desc=14 library qualified OUT
+1352       libname qcstat "&_QCRES_.";
+NOTE: 已成功分配逻辑库引用名“QCSTAT”，如下所示: 
+       引擎:        V9 
+       物理名: C:\Users\hao\OneDrive\project\clinical-statistical-programmer\clinical-sasuser\codehub\macro\qc\_results
+1353       %stat_countocc(data=adae, denom=adsl, out=qcstat.sc_lib, class=trt, code=aebodsys);
+
+NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.03 秒
       CPU 时间          0.01 秒
       
 
-1247       %qc_check_eq(actual=&c13lb., expect=Number of Subjects of F, desc=C13 class label from custom class);
-#####QC_PASS n=13 desc=C13 class label from custom class
-1248       %qc_check_eq(actual=&c13., expect=1, desc=C13 custom class and subject counts);
-#####QC_PASS n=13 desc=C13 custom class and subject counts
-25                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
 
-1249       %qc_check_eq(actual=&c13b., expect=1, desc=C13 subject counted once despite two events);
-#####QC_PASS n=13 desc=C13 subject counted once despite two events
-1250       
-1251       /*----------------------------------------------------------------------------
-1252        * CASE 14 : library-qualified OUT=
-1253        *--------------------------------------------------------------------------*/
-1254       %qc_case(desc=14 library qualified OUT);
-#####QC_CASE n=14 desc=14 library qualified OUT
-1255       libname qcstat "&_QCRES_.";
-NOTE: 已成功分配逻辑库引用名“QCSTAT”，如下所示: 
-       引擎:        V9 
-       物理名: C:\Users\sasuser\OneDrive\project\cl
-      inical-statistical-programmer\clinical-sasuser\codehub\macro\qc\_results
-1256       %stat_countocc(data=adae, denom=adsl, out=qcstat.sc_lib, class=trt, code=aebodsys);
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+29                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
+NOTE: 数据集 QCSTAT.SC_LIB 有 4 个观测和 15 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1354       %qc_expect_ds(ds=qcstat.sc_lib, desc=C14 library qualified output exists);
+#####QC_PASS n=14 desc=C14 library qualified output exists
+1355       %qc_expect_var(ds=qcstat.sc_lib, var=ns1, type=N, desc=C14 library qualified output structure);
+#####QC_PASS n=14 desc=C14 library qualified output structure
+1356       %qc_expect_nobs(ds=qcstat.sc_lib, expect=4, desc=C14 library qualified output rows);
+#####QC_PASS n=14 desc=C14 library qualified output rows
+1357       /* cleanup: do not leave the permanent output in qc/_results */
+1358       proc datasets lib=qcstat nolist nowarn;
+1359         delete sc_lib;
+1360       quit;
+
+NOTE: 正在删除 QCSTAT.SC_LIB (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1361       libname qcstat clear;
+NOTE: 已取消对逻辑库引用名 QCSTAT 的分配。
+1362       
+1363       /*----------------------------------------------------------------------------
+1364        * CASE 15 : denominator level order does not change the class mapping
+1365        *--------------------------------------------------------------------------*/
+1366       %qc_case(desc=15 denominator physical order has no effect);
+#####QC_CASE n=15 desc=15 denominator physical order has no effect
+1367       data adsl_rev;
+1368         set adsl(where=(usubjid in ('S6','S7','S8','S9')))
+1369             adsl(where=(usubjid in ('S1','S2','S3','S4','S5')));
+1370       run;
+
+NOTE: 从数据集 WORK.ADSL. 读取了 4 个观测
+      WHERE usubjid in ('S6', 'S7', 'S8', 'S9');
+NOTE: 从数据集 WORK.ADSL. 读取了 5 个观测
+      WHERE usubjid in ('S1', 'S2', 'S3', 'S4', 'S5');
+NOTE: 数据集 WORK.ADSL_REV 有 9 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+30                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      
+
+1371       %stat_countocc(data=adae, denom=adsl_rev, out=r15, class=trt, code=aebodsys);
 
 NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
@@ -1659,90 +1756,6 @@ NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
 
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.02 秒
-      CPU 时间          0.03 秒
-      
-
-
-NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
-NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-
-NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
-NOTE: 数据集 QCSTAT.SC_LIB 有 4 个观测和 15 个变量。
-NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.01 秒
-      
-
-
-NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
-NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
-NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
-NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-1257       %qc_expect_ds(ds=qcstat.sc_lib, desc=C14 library qualified output exists);
-#####QC_PASS n=14 desc=C14 library qualified output exists
-1258       %qc_expect_var(ds=qcstat.sc_lib, var=ns1, type=N, desc=C14 library qualified output structure);
-#####QC_PASS n=14 desc=C14 library qualified output structure
-1259       %qc_expect_nobs(ds=qcstat.sc_lib, expect=4, desc=C14 library qualified output rows);
-#####QC_PASS n=14 desc=C14 library qualified output rows
-1260       /* cleanup: do not leave the permanent output in qc/_results */
-1261       proc datasets lib=qcstat nolist nowarn;
-1262         delete sc_lib;
-1263       quit;
-
-26                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-NOTE: 正在删除 QCSTAT.SC_LIB (memtype=DATA)。
-NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-1264       libname qcstat clear;
-NOTE: 已取消对逻辑库引用名 QCSTAT 的分配。
-1265       
-1266       /*----------------------------------------------------------------------------
-1267        * CASE 15 : denominator level order does not change the class mapping
-1268        *--------------------------------------------------------------------------*/
-1269       %qc_case(desc=15 denominator physical order has no effect);
-#####QC_CASE n=15 desc=15 denominator physical order has no effect
-1270       data adsl_rev;
-1271         set adsl(where=(usubjid in ('S6','S7','S8','S9')))
-1272             adsl(where=(usubjid in ('S1','S2','S3','S4','S5')));
-1273       run;
-
-NOTE: 从数据集 WORK.ADSL. 读取了 4 个观测
-      WHERE usubjid in ('S6', 'S7', 'S8', 'S9');
-NOTE: 从数据集 WORK.ADSL. 读取了 5 个观测
-      WHERE usubjid in ('S1', 'S2', 'S3', 'S4', 'S5');
-NOTE: 数据集 WORK.ADSL_REV 有 9 个观测和 2 个变量。
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-1274       %stat_countocc(data=adae, denom=adsl_rev, out=r15, class=trt, code=aebodsys);
-
-NOTE: 从数据集 WORK.ADAE. 读取了 8 个观测
-NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 4 个变量。
-NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.00 秒
-      CPU 时间          0.00 秒
-      
-
-NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
-NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 8 行，5 列。
-
-NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
-      实际时间          0.01 秒
       CPU 时间          0.01 秒
       
 
@@ -1750,7 +1763,7 @@ NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
 NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 8 个观测
 NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 4 个观测和 15 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
-      实际时间          0.01 秒
+      实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
@@ -1759,50 +1772,50 @@ NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 4 个观测
 NOTE: 数据集 WORK.R15 有 4 个观测和 15 个变量。
 NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
       实际时间          0.00 秒
-      CPU 时间          0.01 秒
+      CPU 时间          0.00 秒
       
 
 
 NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
 NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
-27                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
 NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1275       proc sql noprint;
-1276         select count(*) into :c15 from r15
-1277           where aebodsys='SOC1' and ns1=1 and ns2=2 and ne1=1 and ne2=2
-1278             and nsp1='1(20.0)' and nsp2='2(66.7)';
-1279         select count(*) into :c15b from r15
-1280           where aebodsys='_TOTAL_' and nsp1='3(60.0)' and nsp2='3(100.0)';
-1281       quit;
+1372       proc sql noprint;
+1373         select count(*) into :c15 from r15
+1374           where aebodsys='SOC1' and ns1=1 and ns2=2 and ne1=1 and ne2=2
+1375             and nsp1='1(20.0)' and nsp2='2(66.7)';
+1376         select count(*) into :c15b from r15
+1377           where aebodsys='_TOTAL_' and nsp1='3(60.0)' and nsp2='3(100.0)';
+1378       quit;
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1282       %qc_check_eq(actual=&c15., expect=1, desc=C15 subgroup counts unchanged by denominator order);
+1379       %qc_check_eq(actual=&c15., expect=1, desc=C15 subgroup counts unchanged by denominator order);
 #####QC_PASS n=15 desc=C15 subgroup counts unchanged by denominator order
-1283       %qc_check_eq(actual=&c15b., expect=1, desc=C15 total counts unchanged by denominator order);
+31                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1380       %qc_check_eq(actual=&c15b., expect=1, desc=C15 total counts unchanged by denominator order);
 #####QC_PASS n=15 desc=C15 total counts unchanged by denominator order
-1284       
-1285       /*----------------------------------------------------------------------------
-1286        * CASE 16 : CODE= variable shorter than UNCODE= / TOTCODELAB= must warn
-1287        *   SAS truncates the assigned text silently, which makes the total row
-1288        *   unusable (it is no longer recognised as the _TOTAL_ level), so the macro
-1289        *   reports a WARNING for each affected parameter.
-1290        *--------------------------------------------------------------------------*/
-1291       %qc_case(desc=16 short CODE variable triggers truncation warnings);
+1381       
+1382       /*----------------------------------------------------------------------------
+1383        * CASE 16 : CODE= variable shorter than UNCODE= / TOTCODELAB= must warn
+1384        *   SAS truncates the assigned text silently, which makes the total row
+1385        *   unusable (it is no longer recognised as the _TOTAL_ level), so the macro
+1386        *   reports a WARNING for each affected parameter.
+1387        *--------------------------------------------------------------------------*/
+1388       %qc_case(desc=16 short CODE variable triggers truncation warnings);
 #####QC_CASE n=16 desc=16 short CODE variable triggers truncation warnings
-1292       data adae_short;
-1293         length usubjid $10 trt $3 cod $5;
-1294         usubjid='S1'; trt='A'; cod='X'; output;
-1295         usubjid='S2'; trt='A'; cod='Y'; output;
-1296       run;
+1389       data adae_short;
+1390         length usubjid $10 trt $3 cod $5;
+1391         usubjid='S1'; trt='A'; cod='X'; output;
+1392         usubjid='S2'; trt='A'; cod='Y'; output;
+1393       run;
 
 NOTE: 数据集 WORK.ADAE_SHORT 有 2 个观测和 3 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1810,11 +1823,11 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1297       data adsl_short;
-1298         length usubjid $10 trt $3;
-1299         usubjid='S1'; trt='A'; output;
-1300         usubjid='S2'; trt='A'; output;
-1301       run;
+1394       data adsl_short;
+1395         length usubjid $10 trt $3;
+1396         usubjid='S1'; trt='A'; output;
+1397         usubjid='S2'; trt='A'; output;
+1398       run;
 
 NOTE: 数据集 WORK.ADSL_SHORT 有 2 个观测和 2 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
@@ -1822,78 +1835,1184 @@ NOTE: “DATA 语句”所用时间（总处理时间）:
       CPU 时间          0.00 秒
       
 
-1302       %let _zlog=%sysfunc(pathname(work))\qc_zero18.log;
-1303       proc printto log="&_zlog." new; run;
+1399       %let _zlog=%sysfunc(pathname(work))\qc_zero18.log;
+1400       proc printto log="&_zlog." new; run;
 
 NOTE: “PROCEDURE PRINTTO”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1306       data _null_;
-1307         _u=0; _t=0;
-1308         infile "&_zlog." lrecl=32767 end=_e;
-1309         do until(_e);
-1310           input;
-1311           if index(_infile_,'WARNING: Parameter UNCODE= greater than COD')>0 then _u+1;
-1312           if index(_infile_,'WARNING: Parameter TOTCODELAB= greater than COD')>0 then _t+1;
-1313         end;
-1314         call symputx('_c18u',_u,'G');
-1315         call symputx('_c18t',_t,'G');
-1316       run;
+1403       data _null_;
+1404         _u=0; _t=0;
+1405         infile "&_zlog." lrecl=32767 end=_e;
+1406         do until(_e);
+1407           input;
+1408           if index(_infile_,'WARNING: Parameter UNCODE= greater than COD')>0 then _u+1;
+1409           if index(_infile_,'WARNING: Parameter TOTCODELAB= greater than COD')>0 then _t+1;
+1410         end;
+1411         call symputx('_c18u',_u,'G');
+1412         call symputx('_c18t',_t,'G');
+1413       run;
 
-NOTE: INFILE "C:\Users\sasuser\AppData\Local\Temp\SAS Temporary Files\_TD17872_HJG251215144921_\qc_zero18.log" 是:
-      文件名=C:\Users\sasuser\AppData\Local\Temp\SAS Temporary Files\_TD17872_HJG251215144921_\qc_zero18.log,
+NOTE: INFILE "C:\Users\hao\AppData\Local\Temp\SAS Temporary Files\_TD22636_BEIJING_\qc_zero18.log" 是:
+      文件名=C:\Users\hao\AppData\Local\Temp\SAS Temporary Files\_TD22636_BEIJING_\qc_zero18.log,
       RECFM=V,LRECL=32767,
-      文件大小（字节）=2095,
-      上次修改时间=2026年12月17日 03时54分00秒,
-      创建时间=2026年12月17日 03时54分00秒
+      文件大小（字节）=2105,
+      上次修改时间=2026年12月27日 16时16分58秒,
+      创建时间=2026年12月27日 16时16分58秒
 
-29                                                      SAS 系统       2026年12月17日 星期四 上午03时53分00秒
-
-NOTE: 53 records were read from the infile "C:\Users\sasuser\AppData\Local\Temp\SAS Temporary 
-      Files\_TD17872_HJG251215144921_\qc_zero18.log".
+NOTE: 53 records were read from the infile "C:\Users\hao\AppData\Local\Temp\SAS Temporary Files\_TD22636_BEIJING_\qc_zero18.log".
       最小记录长度是 0。
-      最大记录长度是 123。
+      最大记录长度是 133。
+33                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1317       %qc_check(cond=%sysevalf(&_c18u.>=1), desc=C16 UNCODE truncation warning raised);
+1414       %qc_check(cond=%sysevalf(&_c18u.>=1), desc=C16 UNCODE truncation warning raised);
 #####QC_PASS n=16 desc=C16 UNCODE truncation warning raised
-1318       %qc_check(cond=%sysevalf(&_c18t.>=1), desc=C16 TOTCODELAB truncation warning raised);
+1415       %qc_check(cond=%sysevalf(&_c18t.>=1), desc=C16 TOTCODELAB truncation warning raised);
 #####QC_PASS n=16 desc=C16 TOTCODELAB truncation warning raised
-1319       %qc_expect_nobs(ds=z18, expect=3, desc=C16 result still produced);
+1416       %qc_expect_nobs(ds=z18, expect=3, desc=C16 result still produced);
 #####QC_PASS n=16 desc=C16 result still produced
-1320       proc sql noprint;
-1321         select count(*) into :_c18tot from z18 where cod='_TOTA';
-1322       quit;
+1417       proc sql noprint;
+1418         select count(*) into :_c18tot from z18 where cod='_TOTA';
+1419       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1420       %qc_check_eq(actual=&_c18tot., expect=1, desc=C16 total level truncated to _TOTA);
+#####QC_PASS n=16 desc=C16 total level truncated to _TOTA
+1421       data _null_;
+1422         if filename('zq18','&_zlog.')=0 then do;
+1423           _rc=fdelete('zq18');
+1424           _rc=filename('zq18','');
+1425         end;
+1426       run;
+
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1427       
+1428       /*----------------------------------------------------------------------------
+1429        * CASE 17 : STRATA= with STRATA_NS_STAT=EACH - one row per code combination
+1430        *           and strata level, strata total row, zero cells, order, cleanup
+1431        *   trt A : S1..S4 (denominator 4), trt B : S5..S8 (denominator 4)
+1432        *   S1 has PT1 in EARLY and LATE plus PT2 in LATE -> spans strata levels
+1433        *--------------------------------------------------------------------------*/
+1434       %qc_case(desc=17 STRATA EACH counts percents order and zero cells);
+#####QC_CASE n=17 desc=17 STRATA EACH counts percents order and zero cells
+1435       data ae_str;
+1436         length usubjid $10 trt $3 pt $10 stratum $10;
+1437         input usubjid $ trt $ pt $ stratum $;
+1438         datalines;
+
+NOTE: 数据集 WORK.AE_STR 有 7 个观测和 4 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1446       ;
+1447       run;
+1448       data dm_str;
+1449         length usubjid $10 trt $3;
+1450         input usubjid $ trt $;
+34                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1451         datalines;
+
+NOTE: 数据集 WORK.DM_STR 有 8 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1460       ;
+1461       run;
+1462       %stat_countocc(data=ae_str, denom=dm_str, out=s17, class=trt, code=pt,
+1463                      strata=stratum, strata_ns_stat=EACH);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 没有选择任何行。
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 28 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.01 秒
+      
+
+
+35                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 18 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
+NOTE: 数据集 WORK.S17 有 9 个观测和 17 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1464       %qc_expect_ds(ds=s17, desc=C17 output dataset exists);
+#####QC_PASS n=17 desc=C17 output dataset exists
+1465       %qc_expect_nobs(ds=s17, expect=9, desc=C17 three code rows times three strata rows);
+#####QC_PASS n=17 desc=C17 three code rows times three strata rows
+1466       %qc_expect_var(ds=s17, var=_strata_, type=C, desc=C17 strata variable exists as char);
+#####QC_PASS n=17 desc=C17 strata variable exists as char
+1467       %qc_expect_var(ds=s17, var=_strata_type_, type=N, desc=C17 strata type variable exists);
+#####QC_PASS n=17 desc=C17 strata type variable exists
+1468       proc sql noprint;
+1469         select count(*) into :c17ord from dictionary.columns
+1470           where libname='WORK' and memname='S17' and upcase(name)='_STRATA_ORD_';
+1471         select count(*) into :c17tot from s17
+1472           where pt='_TOTAL_' and _strata_='_TOTAL_' and _strata_type_=1
+1473             and ns0=5 and ns1=3 and ns2=2 and ne0=7 and ne1=5 and ne2=2
+1474             and nsp0='5(62.5)' and nsp1='3(75.0)' and nsp2='2(50.0)';
+1475         select count(*) into :c17early from s17
+1476           where pt='_TOTAL_' and _strata_='EARLY' and _strata_type_=2
+1477             and ns0=2 and ns1=2 and ns2=0 and ne0=2 and ne1=2 and ne2=0
+1478             and nsp0='2(25.0)' and nsp1='2(50.0)' and nsp2='0(0.0)';
+1479         select count(*) into :c17late from s17
+1480           where pt='_TOTAL_' and _strata_='LATE' and _strata_type_=2
+1481             and ns0=4 and ns1=2 and ns2=2 and ne0=5 and ne1=3 and ne2=2
+1482             and nsp0='4(50.0)' and nsp1='2(50.0)' and nsp2='2(50.0)';
+1483         select count(*) into :c17pt1 from s17
+1484           where pt='PT1' and _strata_='_TOTAL_' and ns0=3 and ne0=4
+1485             and ns1=2 and ne1=3 and ns2=1 and ne2=1;
+1486         select count(*) into :c17pt1e from s17
+1487           where pt='PT1' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+1488             and ne0=2 and ne1=2 and ne2=0;
+1489         select count(*) into :c17pt1l from s17
+1490           where pt='PT1' and _strata_='LATE' and ns0=2 and ns1=1 and ns2=1
+1491             and ne0=2 and ne1=1 and ne2=1;
+36                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1492         select count(*) into :c17zero from s17
+1493           where pt='PT2' and _strata_='EARLY' and ns0=0 and ns1=0 and ns2=0
+1494             and ne0=0 and nsp0='0(0.0)' and nsp1='0(0.0)' and nsp2='0(0.0)';
+1495         select count(*) into :c17type1 from s17 where _strata_type_=1;
+1496         select count(*) into :c17type2 from s17 where _strata_type_=2;
+1497         select count(*) into :c17tmp from dictionary.tables
+1498           where libname='WORK' and memname like 'STAT_COUNTOCC%';
+1499       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+1500       data _null_;
+1501         length _s $300;
+1502         do until(_e);
+1503           set s17 end=_e;
+1504           _s=catx(' ', _s, cats(pt, '/', strip(_strata_)));
+1505         end;
+1506         call symputx('c17seq', _s);
+1507       run;
+
+NOTE: 从数据集 WORK.S17. 读取了 9 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1508       %let c17exp=_TOTAL_/_TOTAL_ _TOTAL_/EARLY _TOTAL_/LATE PT1/_TOTAL_ PT1/EARLY PT1/LATE PT2/_TOTAL_ PT2/EARLY PT2/LATE;
+1509       %qc_check_eq(actual=&c17ord., expect=0, desc=C17 strata order helper variable dropped);
+#####QC_PASS n=17 desc=C17 strata order helper variable dropped
+1510       %qc_check_eq(actual=&c17tot., expect=1, desc=C17 grand total row counts and percents);
+#####QC_PASS n=17 desc=C17 grand total row counts and percents
+1511       %qc_check_eq(actual=&c17early., expect=1, desc=C17 grand total EARLY row);
+#####QC_PASS n=17 desc=C17 grand total EARLY row
+1512       %qc_check_eq(actual=&c17late., expect=1, desc=C17 grand total LATE row);
+#####QC_PASS n=17 desc=C17 grand total LATE row
+1513       %qc_check_eq(actual=&c17pt1., expect=1, desc=C17 PT1 total row);
+#####QC_PASS n=17 desc=C17 PT1 total row
+1514       %qc_check_eq(actual=&c17pt1e., expect=1, desc=C17 PT1 EARLY row);
+#####QC_PASS n=17 desc=C17 PT1 EARLY row
+1515       %qc_check_eq(actual=&c17pt1l., expect=1, desc=C17 PT1 LATE row);
+#####QC_PASS n=17 desc=C17 PT1 LATE row
+1516       %qc_check_eq(actual=&c17zero., expect=1, desc=C17 PT2 EARLY zero cell row);
+#####QC_PASS n=17 desc=C17 PT2 EARLY zero cell row
+1517       %qc_check_eq(actual=&c17type1., expect=3, desc=C17 one total row per code combination);
+#####QC_PASS n=17 desc=C17 one total row per code combination
+1518       %qc_check_eq(actual=&c17type2., expect=6, desc=C17 two strata level rows per code combination);
+#####QC_PASS n=17 desc=C17 two strata level rows per code combination
+1519       %qc_check_eq(actual=&c17tmp., expect=0, desc=C17 intermediate datasets removed);
+#####QC_PASS n=17 desc=C17 intermediate datasets removed
+1520       %qc_check_eq(actual=&c17seq., expect=&c17exp., desc=C17 strata rows total first then levels);
+#####QC_PASS n=17 desc=C17 strata rows total first then levels
+1521       
+1522       /*----------------------------------------------------------------------------
+1523        * CASE 18 : STRATA_NS_STAT=FIRST - a subject with occurrences in several
+1524        *           strata levels is counted in the first strata level only; the
+1525        *           option value is case-insensitive (passed in lower case)
+37                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1526        *--------------------------------------------------------------------------*/
+1527       %qc_case(desc=18 STRATA_NS_STAT FIRST counts subjects in first strata);
+#####QC_CASE n=18 desc=18 STRATA_NS_STAT FIRST counts subjects in first strata
+1528       %stat_countocc(data=ae_str, denom=dm_str, out=s18, class=trt, code=pt,
+1529                      strata=stratum, strata_ns_stat=first);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 没有选择任何行。
 NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.01 秒
       
 
-1323       %qc_check_eq(actual=&_c18tot., expect=1, desc=C16 total level truncated to _TOTA);
-#####QC_PASS n=16 desc=C16 total level truncated to _TOTA
-1324       data _null_;
-1325         if filename('zq18','&_zlog.')=0 then do;
-1326           _rc=fdelete('zq18');
-1327           _rc=filename('zq18','');
-1328         end;
-1329       run;
 
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 28 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 表 WORK.STAT_COUNTOCC_COUNT 创建完成，有 28 行，4 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.01 秒
+      
+
+
+38                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 18 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
+NOTE: 数据集 WORK.S18 有 9 个观测和 17 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_COUNT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1530       %qc_expect_nobs(ds=s18, expect=9, desc=C18 same row structure as EACH);
+#####QC_PASS n=18 desc=C18 same row structure as EACH
+1531       proc sql noprint;
+1532         select count(*) into :c18p1e from s18
+1533           where pt='PT1' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+1534             and ne0=3 and ne1=3 and ne2=0 and nsp0='2(25.0)' and nsp1='2(50.0)';
+1535         select count(*) into :c18p1l from s18
+1536           where pt='PT1' and _strata_='LATE' and ns0=1 and ns1=0 and ns2=1
+1537             and ne0=1 and ne1=0 and ne2=1 and nsp0='1(12.5)' and nsp2='1(25.0)';
+1538         select count(*) into :c18te from s18
+1539           where pt='_TOTAL_' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+1540             and ne0=4 and ne1=4 and ne2=0;
+1541         select count(*) into :c18tl from s18
+1542           where pt='_TOTAL_' and _strata_='LATE' and ns0=3 and ns1=1 and ns2=2
+1543             and ne0=3 and ne1=1 and ne2=2;
+1544         select count(*) into :c18tot from s18
+1545           where pt='_TOTAL_' and _strata_='_TOTAL_' and ns0=5 and ne0=7;
+1546         select sum(ns0) into :c18sum from s18
+1547           where pt='_TOTAL_' and _strata_type_=2;
+1548         select sum(ne0) into :c18ev from s18
+1549           where pt='_TOTAL_' and _strata_type_=2;
+1550         select sum(ns0) into :c18p1sum from s18
+1551           where pt='PT1' and _strata_type_=2;
+1552         select sum(ne0) into :c18p1ev from s18
+1553           where pt='PT1' and _strata_type_=2;
+1554       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+39                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1555       %qc_check_eq(actual=&c18p1e., expect=1, desc=C18 PT1 EARLY counts events of multi strata subject);
+#####QC_PASS n=18 desc=C18 PT1 EARLY counts events of multi strata subject
+1556       %qc_check_eq(actual=&c18p1l., expect=1, desc=C18 PT1 LATE excludes multi strata subject);
+#####QC_PASS n=18 desc=C18 PT1 LATE excludes multi strata subject
+1557       %qc_check_eq(actual=&c18te., expect=1, desc=C18 grand total EARLY);
+#####QC_PASS n=18 desc=C18 grand total EARLY
+1558       %qc_check_eq(actual=&c18tl., expect=1, desc=C18 grand total LATE);
+#####QC_PASS n=18 desc=C18 grand total LATE
+1559       %qc_check_eq(actual=&c18tot., expect=1, desc=C18 grand total row unchanged);
+#####QC_PASS n=18 desc=C18 grand total row unchanged
+1560       %qc_check_eq(actual=&c18sum., expect=5, desc=C18 subject counted once across strata levels);
+#####QC_PASS n=18 desc=C18 subject counted once across strata levels
+1561       %qc_check_eq(actual=&c18ev., expect=7, desc=C18 events preserved across strata levels);
+#####QC_PASS n=18 desc=C18 events preserved across strata levels
+1562       %qc_check_eq(actual=&c18p1sum., expect=3, desc=C18 PT1 subject counted once across strata);
+#####QC_PASS n=18 desc=C18 PT1 subject counted once across strata
+1563       %qc_check_eq(actual=&c18p1ev., expect=4, desc=C18 PT1 events preserved across strata);
+#####QC_PASS n=18 desc=C18 PT1 events preserved across strata
+1564       
+1565       /*----------------------------------------------------------------------------
+1566        * CASE 19 : STRATA_NS_STAT=LAST (explicit and default) - a subject with
+1567        *           occurrences in several strata levels is counted in the last
+1568        *           strata level only; omitting the option must equal LAST
+1569        *--------------------------------------------------------------------------*/
+1570       %qc_case(desc=19 STRATA_NS_STAT LAST and default);
+#####QC_CASE n=19 desc=19 STRATA_NS_STAT LAST and default
+1571       %stat_countocc(data=ae_str, denom=dm_str, out=s19a, class=trt, code=pt,
+1572                      strata=stratum, strata_ns_stat=LAST);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 没有选择任何行。
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+40                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 28 个观测和 7 个变量。
 NOTE: “DATA 语句”所用时间（总处理时间）:
       实际时间          0.00 秒
       CPU 时间          0.00 秒
       
 
-1330       
-1331       %qc_end;
-#####QC_RESULT prog=stat_countocc_test macro=stat_countocc STATUS=PASS ncase=16 npass=75 nfail=0
+NOTE: 表 WORK.STAT_COUNTOCC_COUNT 创建完成，有 28 行，4 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 18 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
+NOTE: 数据集 WORK.S19A 有 9 个观测和 17 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_COUNT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1573       %stat_countocc(data=ae_str, denom=dm_str, out=s19b, class=trt, code=pt,
+1574                      strata=stratum);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+41                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+
+NOTE: 没有选择任何行。
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_STR. 读取了 7 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 28 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 表 WORK.STAT_COUNTOCC_COUNT 创建完成，有 28 行，4 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 18 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
+NOTE: 数据集 WORK.S19B 有 9 个观测和 17 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+42                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_COUNT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+1575       %qc_expect_nobs(ds=s19a, expect=9, desc=C19 LAST row count);
+#####QC_PASS n=19 desc=C19 LAST row count
+1576       %qc_expect_nobs(ds=s19b, expect=9, desc=C19 default row count);
+#####QC_PASS n=19 desc=C19 default row count
+1577       proc sql noprint;
+1578         select count(*) into :c19p1e from s19a
+1579           where pt='PT1' and _strata_='EARLY' and ns0=1 and ns1=1 and ns2=0
+1580             and ne0=1 and ne1=1 and ne2=0;
+1581         select count(*) into :c19p1l from s19a
+1582           where pt='PT1' and _strata_='LATE' and ns0=2 and ns1=1 and ns2=1
+1583             and ne0=3 and ne1=2 and ne2=1;
+1584         select count(*) into :c19te from s19a
+1585           where pt='_TOTAL_' and _strata_='EARLY' and ns0=1 and ns1=1 and ns2=0
+1586             and ne0=1 and ne1=1 and ne2=0;
+1587         select count(*) into :c19tl from s19a
+1588           where pt='_TOTAL_' and _strata_='LATE' and ns0=4 and ns1=2 and ns2=2
+1589             and ne0=6 and ne1=4 and ne2=2;
+1590         select sum(ns0) into :c19sum from s19a
+1591           where pt='_TOTAL_' and _strata_type_=2;
+1592         select sum(ne0) into :c19ev from s19a
+1593           where pt='_TOTAL_' and _strata_type_=2;
+1594       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1595       proc compare base=s19a compare=s19b out=s19cmp outnoequal noprint;
+1596       run;
+
+NOTE: 从数据集 WORK.S19A. 读取了 9 个观测
+NOTE: 从数据集 WORK.S19B. 读取了 9 个观测
+NOTE: 数据集 WORK.S19CMP 有 0 个观测和 19 个变量。
+NOTE: “PROCEDURE COMPARE”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+1597       %qc_check_eq(actual=&c19p1e., expect=1, desc=C19 PT1 EARLY row);
+#####QC_PASS n=19 desc=C19 PT1 EARLY row
+1598       %qc_check_eq(actual=&c19p1l., expect=1, desc=C19 PT1 LATE row);
+#####QC_PASS n=19 desc=C19 PT1 LATE row
+43                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1599       %qc_check_eq(actual=&c19te., expect=1, desc=C19 grand total EARLY row);
+#####QC_PASS n=19 desc=C19 grand total EARLY row
+1600       %qc_check_eq(actual=&c19tl., expect=1, desc=C19 grand total LATE row);
+#####QC_PASS n=19 desc=C19 grand total LATE row
+1601       %qc_check_eq(actual=&c19sum., expect=5, desc=C19 subject counted once across strata levels);
+#####QC_PASS n=19 desc=C19 subject counted once across strata levels
+1602       %qc_check_eq(actual=&c19ev., expect=7, desc=C19 events preserved across strata levels);
+#####QC_PASS n=19 desc=C19 events preserved across strata levels
+1603       %qc_expect_nobs(ds=s19cmp, expect=0, desc=C19 default STRATA_NS_STAT equals LAST);
+#####QC_PASS n=19 desc=C19 default STRATA_NS_STAT equals LAST
+1604       
+1605       /*----------------------------------------------------------------------------
+1606        * CASE 20 : STRATA variable with a custom format - all format-defined
+1607        *           levels appear (even if absent from the data), formatted values
+1608        *           are used, and level order follows the format
+1609        *--------------------------------------------------------------------------*/
+1610       %qc_case(desc=20 strata variable with custom format keeps all format levels);
+#####QC_CASE n=20 desc=20 strata variable with custom format keeps all format levels
+1611       proc format;
+1612         value qcstfmt 1='LOW' 2='MID' 3='HIGH';
+NOTE: 输出格式 QCSTFMT 已输出。
+1613       run;
+
+NOTE: “PROCEDURE FORMAT”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.01 秒
+      
+
+1614       data ae_sfmt;
+1615         length usubjid $10 trt $3 pt $10;
+1616         input usubjid $ trt $ pt $ stn;
+1617         format stn qcstfmt.;
+1618         datalines;
+
+NOTE: 数据集 WORK.AE_SFMT 有 4 个观测和 4 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1623       ;
+1624       run;
+1625       data dm_sfmt;
+1626         length usubjid $10 trt $3;
+1627         input usubjid $ trt $;
+1628         datalines;
+
+NOTE: 数据集 WORK.DM_SFMT 有 5 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+1634       ;
+1635       run;
+1636       %stat_countocc(data=ae_sfmt, denom=dm_sfmt, out=s20, class=trt, code=pt,
+1637                      strata=stn, strata_ns_stat=EACH);
+
+44                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_SFMT. 读取了 4 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 4 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.03 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 4 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 4 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_SFMT. 读取了 4 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 16 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 24 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 24 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 12 个观测和 18 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 12 个观测
+NOTE: 数据集 WORK.S20 有 12 个观测和 17 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+45                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+1638       %qc_expect_nobs(ds=s20, expect=12, desc=C20 unused format level adds zero row);
+#####QC_PASS n=20 desc=C20 unused format level adds zero row
+1639       proc sql noprint;
+1640         select count(*) into :c20low from s20
+1641           where pt='_TOTAL_' and _strata_='LOW' and ns0=2 and ns1=1 and ns2=1
+1642             and ne0=2 and nsp1='1(33.3)' and nsp2='1(50.0)';
+1643         select count(*) into :c20mid from s20
+1644           where pt='_TOTAL_' and _strata_='MID' and ns0=2 and ns1=1 and ns2=1;
+1645         select count(*) into :c20high from s20
+1646           where pt='_TOTAL_' and _strata_='HIGH' and ns0=0 and ne0=0 and nsp0='0(0.0)';
+1647         select count(*) into :c20raw from s20
+1648           where _strata_ in ('1','2');
+1649         select count(*) into :c20pt1h from s20
+1650           where pt='PT1' and _strata_='HIGH' and ns0=0;
+1651       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1652       data _null_;
+1653         length _s $200;
+1654         do until(_e);
+1655           set s20 end=_e;
+1656           _s=catx(' ', _s, cats(pt, '/', strip(_strata_)));
+1657         end;
+1658         call symputx('c20seq', _s);
+1659       run;
+
+NOTE: 从数据集 WORK.S20. 读取了 12 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1660       %let c20exp=_TOTAL_/_TOTAL_ _TOTAL_/LOW _TOTAL_/MID _TOTAL_/HIGH PT1/_TOTAL_ PT1/LOW PT1/MID PT1/HIGH PT2/_TOTAL_ PT2/LOW
+1660     !  PT2/MID PT2/HIGH;
+1661       %qc_check_eq(actual=&c20low., expect=1, desc=C20 LOW level counts);
+#####QC_PASS n=20 desc=C20 LOW level counts
+1662       %qc_check_eq(actual=&c20mid., expect=1, desc=C20 MID level counts);
+#####QC_PASS n=20 desc=C20 MID level counts
+1663       %qc_check_eq(actual=&c20high., expect=1, desc=C20 HIGH level is zero);
+#####QC_PASS n=20 desc=C20 HIGH level is zero
+1664       %qc_check_eq(actual=&c20raw., expect=0, desc=C20 formatted values used instead of raw codes);
+#####QC_PASS n=20 desc=C20 formatted values used instead of raw codes
+1665       %qc_check_eq(actual=&c20pt1h., expect=1, desc=C20 zero row present for every code);
+46                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+#####QC_PASS n=20 desc=C20 zero row present for every code
+1666       %qc_check_eq(actual=&c20seq., expect=&c20exp., desc=C20 strata levels follow format order);
+#####QC_PASS n=20 desc=C20 strata levels follow format order
+1667       
+1668       /*----------------------------------------------------------------------------
+1669        * CASE 21 : multi-variable CODE= hierarchy crossed with STRATA= and custom
+1670        *           TOTCODELAB= (the strata total row uses the same total label)
+1671        *--------------------------------------------------------------------------*/
+1672       %qc_case(desc=21 multi code hierarchy crossed with strata and custom total label);
+#####QC_CASE n=21 desc=21 multi code hierarchy crossed with strata and custom total label
+1673       data ae_mc;
+1674         length usubjid $10 trt $3 soc $10 pt $10 stratum $10;
+1675         input usubjid $ trt $ soc $ pt $ stratum $;
+1676         datalines;
+
+NOTE: 数据集 WORK.AE_MC 有 6 个观测和 5 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1683       ;
+1684       run;
+1685       data dm_mc;
+1686         length usubjid $10 trt $3;
+1687         input usubjid $ trt $;
+1688         datalines;
+
+NOTE: 数据集 WORK.DM_MC 有 6 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+1695       ;
+1696       run;
+1697       %stat_countocc(data=ae_mc, denom=dm_mc, out=s21, class=trt, code=soc pt,
+1698                      strata=stratum, strata_ns_stat=EACH, totcodelab=TOTAL);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 没有选择任何行。
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_MC. 读取了 6 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+47                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_MC. 读取了 6 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 36 个观测和 8 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 36 行，10 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.03 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 36 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 18 个观测和 21 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 18 个观测
+NOTE: 数据集 WORK.S21 有 18 个观测和 20 个变量。
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+1699       %qc_expect_nobs(ds=s21, expect=18, desc=C21 six code rows times three strata rows);
+#####QC_PASS n=21 desc=C21 six code rows times three strata rows
+1700       proc sql noprint;
+1701         select count(*) into :c21g from s21
+1702           where soc='TOTAL' and pt='TOTAL' and _strata_='TOTAL' and _strata_type_=1
+1703             and ns0=5 and ns1=2 and ns2=3 and ne0=6 and ne1=3 and ne2=3
+48                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1704             and nsp0='5(83.3)' and nsp1='2(66.7)' and nsp2='3(100.0)';
+1705         select count(*) into :c21s1 from s21
+1706           where soc='SOC1' and pt='PT1' and _strata_='TOTAL'
+1707             and ns0=2 and ns1=2 and ns2=0 and ne0=2 and ne1=2;
+1708         select count(*) into :c21s1l from s21
+1709           where soc='SOC1' and pt='PT1' and _strata_='LATE' and ns0=0 and ne0=0;
+1710         select count(*) into :c21s2e from s21
+1711           where soc='SOC2' and pt='PT3' and _strata_='EARLY'
+1712             and ns0=2 and ns2=2 and ne0=2 and ne2=2;
+1713         select count(*) into :c21s2t from s21
+1714           where soc='SOC2' and pt='TOTAL' and _strata_='TOTAL' and _strata_type_=1
+1715             and ns0=3 and ns1=0 and ns2=3 and ne0=3;
+1716       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1717       data _null_;
+1718         length _s $600;
+1719         do until(_e);
+1720           set s21 end=_e;
+1721           _s=catx(' ', _s, cats(soc, '/', pt, '/', strip(_strata_)));
+1722         end;
+1723         call symputx('c21seq', _s);
+1724       run;
+
+NOTE: 从数据集 WORK.S21. 读取了 18 个观测
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1725       %let c21exp=TOTAL/TOTAL/TOTAL TOTAL/TOTAL/EARLY TOTAL/TOTAL/LATE SOC2/TOTAL/TOTAL SOC2/TOTAL/EARLY SOC2/TOTAL/LATE
+1725     ! SOC2/PT3/TOTAL SOC2/PT3/EARLY SOC2/PT3/LATE SOC1/TOTAL/TOTAL SOC1/TOTAL/EARLY SOC1/TOTAL/LATE SOC1/PT1/TOTAL
+1725     ! SOC1/PT1/EARLY SOC1/PT1/LATE SOC1/PT2/TOTAL SOC1/PT2/EARLY SOC1/PT2/LATE;
+1726       %qc_check_eq(actual=&c21g., expect=1, desc=C21 grand total row counts);
+#####QC_PASS n=21 desc=C21 grand total row counts
+1727       %qc_check_eq(actual=&c21s1., expect=1, desc=C21 SOC1 PT1 total row);
+#####QC_PASS n=21 desc=C21 SOC1 PT1 total row
+1728       %qc_check_eq(actual=&c21s1l., expect=1, desc=C21 SOC1 PT1 LATE zero row);
+#####QC_PASS n=21 desc=C21 SOC1 PT1 LATE zero row
+1729       %qc_check_eq(actual=&c21s2e., expect=1, desc=C21 SOC2 PT3 EARLY row);
+#####QC_PASS n=21 desc=C21 SOC2 PT3 EARLY row
+1730       %qc_check_eq(actual=&c21s2t., expect=1, desc=C21 SOC2 total row);
+#####QC_PASS n=21 desc=C21 SOC2 total row
+1731       %qc_check_eq(actual=&c21seq., expect=&c21exp., desc=C21 code hierarchy and strata order);
+#####QC_PASS n=21 desc=C21 code hierarchy and strata order
+1732       
+1733       /*----------------------------------------------------------------------------
+1734        * CASE 22 : hypothesis test with STRATA= - statistics are computed for each
+1735        *           code combination within each strata level and for the strata total
+1736        *--------------------------------------------------------------------------*/
+1737       %qc_case(desc=22 hypothesis test computed within each strata row);
+#####QC_CASE n=22 desc=22 hypothesis test computed within each strata row
+1738       data ae_ch;
+1739         length usubjid $10 trt $3 pt $10 stratum $10;
+1740         input usubjid $ trt $ pt $ stratum $;
+49                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1741         datalines;
+
+NOTE: 数据集 WORK.AE_CH 有 11 个观测和 4 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1753       ;
+1754       run;
+1755       data dm_ch;
+1756         length usubjid $10 trt $3;
+1757         input usubjid $ trt $;
+1758         datalines;
+
+NOTE: 数据集 WORK.DM_CH 有 11 个观测和 2 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1770       ;
+1771       run;
+1772       %stat_countocc(data=ae_ch, denom=dm_ch, out=s22, class=trt, code=pt,
+1773                      strata=stratum, test=CHISQ);
+
+NOTE: 数据集 WORK.STAT_COUNTOCC_META 有 1 个观测和 41 个变量。
+NOTE: “PROCEDURE CONTENTS”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 没有选择任何行。
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_CH. 读取了 11 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “PROCEDURE SUMMARY”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_STRATA_LVL. 读取了 3 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_STRATA_LVL 有 3 个观测和 3 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.AE_CH. 读取了 11 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_DATA 有 44 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+50                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+      实际时间          0.01 秒
+      CPU 时间          0.00 秒
+      
+
+NOTE: 表 WORK.STAT_COUNTOCC_COUNT 创建完成，有 44 行，4 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.02 秒
+      CPU 时间          0.01 秒
+      
+
+NOTE: 执行该查询涉及到执行无法优化的一个或多个笛卡尔乘积连接。
+NOTE: 表 WORK.STAT_COUNTOCC_FREQ 创建完成，有 18 行，8 列。
+
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.04 秒
+      CPU 时间          0.04 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_TEST_PREPARE 有 36 个观测和 9 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: A row or column sum is zero for 表“trt-_status_”. No statistics are computed for this table.
+NOTE: 上述消息针对以下 BY 组: 
+      _pt_type_=1 pt=_TOTAL_ _strata_type_=1 _strata_ord_=0
+NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST_PREPARE. 读取了 36 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_CHISQ 有 9 个观测和 24 个变量。
+NOTE: “PROCEDURE FREQ”所用时间（总处理时间）:
+      实际时间          0.04 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_CHISQ. 读取了 9 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_TEST 有 9 个观测和 7 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_FREQ. 读取了 18 个观测
+NOTE: 从数据集 WORK.STAT_COUNTOCC_TEST. 读取了 9 个观测
+NOTE: 数据集 WORK.STAT_COUNTOCC_RESULT 有 9 个观测和 21 个变量。
+NOTE: “DATA 语句”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 从数据集 WORK.STAT_COUNTOCC_RESULT. 读取了 9 个观测
+NOTE: 数据集 WORK.S22 有 9 个观测和 20 个变量。
+51                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+NOTE: “PROCEDURE SORT”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+
+NOTE: 正在删除 WORK.STAT_COUNTOCC_CHISQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_COUNT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_DATA (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_FREQ (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_META (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_RESULT (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_STRATA_LVL (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST (memtype=DATA)。
+NOTE: 正在删除 WORK.STAT_COUNTOCC_TEST_PREPARE (memtype=DATA)。
+NOTE: “PROCEDURE DATASETS”所用时间（总处理时间）:
+      实际时间          0.01 秒
+      CPU 时间          0.01 秒
+      
+
+1774       %qc_expect_nobs(ds=s22, expect=9, desc=C22 strata crossed test output rows);
+#####QC_PASS n=22 desc=C22 strata crossed test output rows
+1775       %qc_expect_var(ds=s22, var=_testv_, type=N, desc=C22 test statistic exists);
+#####QC_PASS n=22 desc=C22 test statistic exists
+1776       %qc_expect_var(ds=s22, var=_testp_, type=N, desc=C22 test p value exists);
+#####QC_PASS n=22 desc=C22 test p value exists
+1777       %qc_expect_var(ds=s22, var=_testm_, type=C, desc=C22 test method exists);
+#####QC_PASS n=22 desc=C22 test method exists
+1778       proc sql noprint;
+1779         select count(*) into :c22m from s22 where _testm_='Chisq';
+1780         select count(*) into :c22p1e from s22
+1781           where pt='PT1' and _strata_='EARLY'
+1782             and strip(put(_testv_,8.4))='0.7486' and strip(put(_testp_,8.4))='0.3869';
+1783         select count(*) into :c22p1l from s22
+1784           where pt='PT1' and _strata_='LATE'
+1785             and strip(put(_testv_,8.4))='0.2444' and strip(put(_testp_,8.4))='0.6210';
+1786         select count(*) into :c22p1t from s22
+1787           where pt='PT1' and _strata_='_TOTAL_'
+1788             and strip(put(_testv_,8.4))='0.1100' and strip(put(_testp_,8.4))='0.7401';
+1789         select count(*) into :c22gt from s22
+1790           where pt='_TOTAL_' and _strata_='_TOTAL_' and _testm_='Chisq'
+1791             and missing(_testv_) and missing(_testp_);
+1792       quit;
+NOTE: “PROCEDURE SQL”所用时间（总处理时间）:
+      实际时间          0.00 秒
+      CPU 时间          0.00 秒
+      
+
+1793       %qc_check_eq(actual=&c22m., expect=9, desc=C22 chi-square method on every row);
+#####QC_PASS n=22 desc=C22 chi-square method on every row
+1794       %qc_check_eq(actual=&c22p1e., expect=1, desc=C22 PT1 EARLY chi-square values);
+#####QC_PASS n=22 desc=C22 PT1 EARLY chi-square values
+1795       %qc_check_eq(actual=&c22p1l., expect=1, desc=C22 PT1 LATE chi-square values);
+#####QC_PASS n=22 desc=C22 PT1 LATE chi-square values
+1796       %qc_check_eq(actual=&c22p1t., expect=1, desc=C22 PT1 total chi-square values);
+#####QC_PASS n=22 desc=C22 PT1 total chi-square values
+1797       %qc_check_eq(actual=&c22gt., expect=1, desc=C22 grand total chi-square not estimable);
+#####QC_PASS n=22 desc=C22 grand total chi-square not estimable
+52                                                           SAS 系统            2026年12月27日 星期日 下午04时16分00秒
+
+1798       
+1799       %qc_end;
+#####QC_RESULT prog=stat_countocc_test macro=stat_countocc STATUS=PASS ncase=22 npass=133 nfail=0
 #####QC_END
 NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
 NOTE: “SAS 系统”所用时间:
-      实际时间          1.56 秒
-      CPU 时间          1.49 秒
+      实际时间          3.61 秒
+      CPU 时间          3.23 秒
       

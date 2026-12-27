@@ -1,9 +1,9 @@
 # 项目进展
 
-> 状态快照（更新于 2026-12-17）+ 变更记录。每次有实质进展时追加到「变更记录」，
+> 状态快照（更新于 2026-12-27）+ 变更记录。每次有实质进展时追加到「变更记录」，
 > 并同步修订上面的状态数字。
 
-## 状态快照（2026-12-17）
+## 状态快照（2026-12-27）
 
 ### 仓库结构
 
@@ -23,7 +23,7 @@
 
 ### 验收测试 `codehub\macro\qc`
 
-- 覆盖 **22** 个宏、**242** 个测试程序（正测试 22 / 负测试 201 / 缺陷回归 19）。
+- 覆盖 **22** 个宏、**244** 个测试程序（正测试 22 / 负测试 203 / 缺陷回归 19）。
 - 框架 `_framework\` 4 个文件（`qc_env.sas`、`qc_framework.sas`、`qc_sandbox.sas`、
   `qc_testdata.sas`）；汇总器 `run_all.ps1`；报告在 `_results\`
   （当前 18 个文件：9 组 txt + html 报告）。
@@ -35,7 +35,7 @@
 | dir | 3 | 3 | 19 |
 | lib | 2 | 2 | 13 |
 | file | 1 | 1 | 4 |
-| stat | 4 | 4 | 90 |
+| stat | 4 | 4 | 92 |
 | cdisc | 3 | 3 | 47 |
 | opensource | 12 | 0 | 0（外部代码，默认不验收） |
 
@@ -70,7 +70,12 @@
 
 ### 最近一次验收结果
 
-- 最近一次定向：`qc_summary_20261217_035422_stat_countocc-stat_rateci`
+- 最近一次定向：`qc_summary_20261227_161700_stat_countocc`
+  （2026-12-27 16:17:00），20 个测试程序全部 PASS（0 FAIL / 0 ERROR / 0 DEFECT / 0 FIXED）：
+  - `stat_countocc` 整体 **PASS**：正测试 22 个用例 / 133 条断言全部通过（新增
+    `STRATA=` / `STRATA_NS_STAT=` 用例 C17–C22），负测试 19/19 PASS（新增
+    `err_18` / `err_19`）
+- 上一次定向：`qc_summary_20261217_035422_stat_countocc-stat_rateci`
   （2026-12-17 03:54:22），43 个测试程序，39 PASS、0 FAIL、0 ERROR、0 DEFECT、4 FIXED：
   - `stat_countocc` 整体 **PASS**：正测试 16 个用例 / 75 条断言全部通过，负测试 17/17 PASS
   - `stat_rateci` 整体 **PASS**：正测试 17 个用例 / 80 条断言全部通过，负测试 20/20 PASS，
@@ -81,13 +86,13 @@
     负测试 11/11 PASS；缺陷回归 `bug_tempdel` 为 FIXED。
 - 最近一次全量：`qc_summary_20261127_120706`（2026-11-27 12:07:06），22 个宏、
   当时 240 个测试，221 PASS、0 FAIL、0 ERROR、1 DEFECT、18 FIXED；
-  除 `stat_summaryc` 外全部 PASS。当前测试程序已增至 242 个，待全量重跑。
+  除 `stat_summaryc` 外全部 PASS。当前测试程序已增至 244 个，待全量重跑。
 
 ## 待办
 
 1. **修复 `stat_summaryc` 全缺失列缺陷**：`VAR=` 全缺失时 `PROC FREQ` 不生成 crosstabfreqs，
    需在 2.3 前判空并直接构造总计行（报告 REVISION 列已给出指引）。
-2. **全量重跑 `run_all.ps1`**：当前有 242 个测试程序，全量结论仍停留在 240 个测试时
+2. **全量重跑 `run_all.ps1`**：当前有 244 个测试程序，全量结论仍停留在 240 个测试时
    （2026-11-27）；`ds_splitvar` 已于 2026-12-17 完成定向验收。
 3. **`gen_gallery_html.sas` 路径仍为绝对路径**：顶部 `prog_path` / `html_path` / `tmpl_*`
    绑定本机目录，跨机或搬移后需手改；可参照 `qc_env.sas` 改为从 SYSIN 推导。
@@ -100,6 +105,18 @@
    `codehub\script\docx2pdf\node.exe`（88.2 MB）已随初始提交上传，如需瘦身需重写历史或迁移 LFS。
 
 ## 变更记录
+
+### 2026-12-27
+
+- `stat_countocc` 更新（新增 `STRATA=` / `STRATA_NS_STAT=` 选项）后的验收测试补充与定向复测：
+  - 正测试 `stat_countocc_test.sas` 新增 C17–C22：EACH 分层计数/占比/零单元格/排序与中间数据集清理、
+    FIRST 与 LAST（含默认值）跨层受试者计数、自定义格式层级补全与格式顺序、多 CODE 层级交叉 +
+    自定义 `TOTCODELAB=`、分层下 `TEST=CHISQ`；断言由 75 条增至 133 条。
+  - 新增负测试 `stat_countocc_err_18.sas`（`STRATA=` 变量不在 `DATA=`）与
+    `stat_countocc_err_19.sas`（`STRATA_NS_STAT=` 非法值）。
+  - 定向运行 `run_all.ps1 -Macro stat_countocc`：20 个测试程序全部 PASS（0 FAIL / 0 ERROR /
+    0 DEFECT / 0 FIXED），报告 `qc_summary_20261227_161700_stat_countocc`；同步测试总数
+    242 → 244（负测试 201 → 203）、stat 主题 90 → 92。
 
 ### 2026-12-17
 

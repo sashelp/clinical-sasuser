@@ -1,0 +1,32 @@
+﻿SAS Macro Acceptance Test Summary
+Generated : 2026-12-27 16:17:00
+MACRO filter: stat_countocc
+Total tests: 20   PASS: 20   FAIL: 0   ERROR: 0   DEFECT: 0   FIXED: 0
+
+Macro Summary
+THEME        MACRO            POSITIVE   NEGATIVE               BUG_TRACK        VERDICT
+-----        -----            --------   --------               --------         -------
+stat         stat_countocc    PASS       19/19 PASS             -                PASS
+
+STATUS   KIND            FILE                                                 DESCRIPTION                                      NCASE    NFAIL    DETAIL                                         REVISION
+------   ------------    ----                                                 -----------                                      -----    -----    -------                                        --------
+PASS     negative        stat\stat_countocc\stat_countocc_err_01.sas          Negative test: DATA= empty                       1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_02.sas          Negative test: DATA= dataset does not exist      1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_03.sas          Negative test: OUT= empty                        1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_04.sas          Negative test: DENOM= empty                      1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_05.sas          Negative test: DENOM= dataset does not exist     1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_06.sas          Negative test: CLASS= empty                      1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_07.sas          Negative test: CLASS= variable not in DATA=      1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_08.sas          Negative test: CLASS= variable not in DENOM=     1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_09.sas          Negative test: CODE= empty                       1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_10.sas          Negative test: CODE= variable does not exist     1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_11.sas          Negative test: SUBJECT= empty                    1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_12.sas          Negative test: SUBJECT= variable not in DATA=    1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_13.sas          Negative test: SUBJECT= variable not in DENOM=   1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_14.sas          Negative test: TEST= empty                       1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_15.sas          Negative test: TEST= invalid value               1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_16.sas          Negative test: DATA= dataset has 0 observations  1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_17.sas          Negative test: DENOM= dataset has 0 observations 1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_18.sas          Negative test: STRATA= variable not in DATA=     1        0                                                       -
+PASS     negative        stat\stat_countocc\stat_countocc_err_19.sas          Negative test: STRATA_NS_STAT= invalid value     1        0                                                       -
+PASS     positive        stat\stat_countocc\stat_countocc_test.sas            Positive (functional) acceptance tests           22       0                                                       -

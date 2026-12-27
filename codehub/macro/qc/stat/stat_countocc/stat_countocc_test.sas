@@ -1,4 +1,4 @@
-/*==============================================================================
+﻿/*==============================================================================
  * stat_countocc_test.sas - Positive (functional) acceptance tests
  *==============================================================================
  * Macro under test : %stat_countocc
@@ -12,9 +12,14 @@
  *                     single class level warning path, numeric CLASS=,
  *                     custom CLASS= / SUBJECT=, output labels, sort order,
  *                     library-qualified OUT=, intermediate cleanup,
- *                     CODE= truncation warnings (UNCODE= / TOTCODELAB=).
+ *                     CODE= truncation warnings (UNCODE= / TOTCODELAB=),
+ *                     STRATA= / STRATA_NS_STAT= (EACH / FIRST / LAST
+ *                     default), custom format strata levels, strata crossed
+ *                     with multi-variable code hierarchy and TOTCODELAB=,
+ *                     hypothesis test per strata row.
  *                     The 0-observation abort paths are negative tests
- *                     (stat_countocc_err_16 / err_17).
+ *                     (stat_countocc_err_16 / err_17); invalid STRATA= /
+ *                     STRATA_NS_STAT= are stat_countocc_err_18 / err_19.
  *============================================================================*/
 /*--- bootstrap: derive repo root from SYSIN, no absolute paths (qc_env.sas) ---*/
 %let _qcboot_=%sysfunc(getoption(sysin));
@@ -594,5 +599,376 @@ data _null_;
     _rc=filename('zq18','');
   end;
 run;
+
+/*----------------------------------------------------------------------------
+ * CASE 17 : STRATA= with STRATA_NS_STAT=EACH - one row per code combination
+ *           and strata level, strata total row, zero cells, order, cleanup
+ *   trt A : S1..S4 (denominator 4), trt B : S5..S8 (denominator 4)
+ *   S1 has PT1 in EARLY and LATE plus PT2 in LATE -> spans strata levels
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=17 STRATA EACH counts percents order and zero cells);
+data ae_str;
+  length usubjid $10 trt $3 pt $10 stratum $10;
+  input usubjid $ trt $ pt $ stratum $;
+  datalines;
+S1 A PT1 EARLY
+S1 A PT1 LATE
+S1 A PT2 LATE
+S2 A PT1 EARLY
+S3 A PT2 LATE
+S5 B PT1 LATE
+S6 B PT2 LATE
+;
+run;
+data dm_str;
+  length usubjid $10 trt $3;
+  input usubjid $ trt $;
+  datalines;
+S1 A
+S2 A
+S3 A
+S4 A
+S5 B
+S6 B
+S7 B
+S8 B
+;
+run;
+%stat_countocc(data=ae_str, denom=dm_str, out=s17, class=trt, code=pt,
+               strata=stratum, strata_ns_stat=EACH);
+%qc_expect_ds(ds=s17, desc=C17 output dataset exists);
+%qc_expect_nobs(ds=s17, expect=9, desc=C17 three code rows times three strata rows);
+%qc_expect_var(ds=s17, var=_strata_, type=C, desc=C17 strata variable exists as char);
+%qc_expect_var(ds=s17, var=_strata_type_, type=N, desc=C17 strata type variable exists);
+proc sql noprint;
+  select count(*) into :c17ord from dictionary.columns
+    where libname='WORK' and memname='S17' and upcase(name)='_STRATA_ORD_';
+  select count(*) into :c17tot from s17
+    where pt='_TOTAL_' and _strata_='_TOTAL_' and _strata_type_=1
+      and ns0=5 and ns1=3 and ns2=2 and ne0=7 and ne1=5 and ne2=2
+      and nsp0='5(62.5)' and nsp1='3(75.0)' and nsp2='2(50.0)';
+  select count(*) into :c17early from s17
+    where pt='_TOTAL_' and _strata_='EARLY' and _strata_type_=2
+      and ns0=2 and ns1=2 and ns2=0 and ne0=2 and ne1=2 and ne2=0
+      and nsp0='2(25.0)' and nsp1='2(50.0)' and nsp2='0(0.0)';
+  select count(*) into :c17late from s17
+    where pt='_TOTAL_' and _strata_='LATE' and _strata_type_=2
+      and ns0=4 and ns1=2 and ns2=2 and ne0=5 and ne1=3 and ne2=2
+      and nsp0='4(50.0)' and nsp1='2(50.0)' and nsp2='2(50.0)';
+  select count(*) into :c17pt1 from s17
+    where pt='PT1' and _strata_='_TOTAL_' and ns0=3 and ne0=4
+      and ns1=2 and ne1=3 and ns2=1 and ne2=1;
+  select count(*) into :c17pt1e from s17
+    where pt='PT1' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+      and ne0=2 and ne1=2 and ne2=0;
+  select count(*) into :c17pt1l from s17
+    where pt='PT1' and _strata_='LATE' and ns0=2 and ns1=1 and ns2=1
+      and ne0=2 and ne1=1 and ne2=1;
+  select count(*) into :c17zero from s17
+    where pt='PT2' and _strata_='EARLY' and ns0=0 and ns1=0 and ns2=0
+      and ne0=0 and nsp0='0(0.0)' and nsp1='0(0.0)' and nsp2='0(0.0)';
+  select count(*) into :c17type1 from s17 where _strata_type_=1;
+  select count(*) into :c17type2 from s17 where _strata_type_=2;
+  select count(*) into :c17tmp from dictionary.tables
+    where libname='WORK' and memname like 'STAT_COUNTOCC%';
+quit;
+data _null_;
+  length _s $300;
+  do until(_e);
+    set s17 end=_e;
+    _s=catx(' ', _s, cats(pt, '/', strip(_strata_)));
+  end;
+  call symputx('c17seq', _s);
+run;
+%let c17exp=_TOTAL_/_TOTAL_ _TOTAL_/EARLY _TOTAL_/LATE PT1/_TOTAL_ PT1/EARLY PT1/LATE PT2/_TOTAL_ PT2/EARLY PT2/LATE;
+%qc_check_eq(actual=&c17ord., expect=0, desc=C17 strata order helper variable dropped);
+%qc_check_eq(actual=&c17tot., expect=1, desc=C17 grand total row counts and percents);
+%qc_check_eq(actual=&c17early., expect=1, desc=C17 grand total EARLY row);
+%qc_check_eq(actual=&c17late., expect=1, desc=C17 grand total LATE row);
+%qc_check_eq(actual=&c17pt1., expect=1, desc=C17 PT1 total row);
+%qc_check_eq(actual=&c17pt1e., expect=1, desc=C17 PT1 EARLY row);
+%qc_check_eq(actual=&c17pt1l., expect=1, desc=C17 PT1 LATE row);
+%qc_check_eq(actual=&c17zero., expect=1, desc=C17 PT2 EARLY zero cell row);
+%qc_check_eq(actual=&c17type1., expect=3, desc=C17 one total row per code combination);
+%qc_check_eq(actual=&c17type2., expect=6, desc=C17 two strata level rows per code combination);
+%qc_check_eq(actual=&c17tmp., expect=0, desc=C17 intermediate datasets removed);
+%qc_check_eq(actual=&c17seq., expect=&c17exp., desc=C17 strata rows total first then levels);
+
+/*----------------------------------------------------------------------------
+ * CASE 18 : STRATA_NS_STAT=FIRST - a subject with occurrences in several
+ *           strata levels is counted in the first strata level only; the
+ *           option value is case-insensitive (passed in lower case)
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=18 STRATA_NS_STAT FIRST counts subjects in first strata);
+%stat_countocc(data=ae_str, denom=dm_str, out=s18, class=trt, code=pt,
+               strata=stratum, strata_ns_stat=first);
+%qc_expect_nobs(ds=s18, expect=9, desc=C18 same row structure as EACH);
+proc sql noprint;
+  select count(*) into :c18p1e from s18
+    where pt='PT1' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+      and ne0=3 and ne1=3 and ne2=0 and nsp0='2(25.0)' and nsp1='2(50.0)';
+  select count(*) into :c18p1l from s18
+    where pt='PT1' and _strata_='LATE' and ns0=1 and ns1=0 and ns2=1
+      and ne0=1 and ne1=0 and ne2=1 and nsp0='1(12.5)' and nsp2='1(25.0)';
+  select count(*) into :c18te from s18
+    where pt='_TOTAL_' and _strata_='EARLY' and ns0=2 and ns1=2 and ns2=0
+      and ne0=4 and ne1=4 and ne2=0;
+  select count(*) into :c18tl from s18
+    where pt='_TOTAL_' and _strata_='LATE' and ns0=3 and ns1=1 and ns2=2
+      and ne0=3 and ne1=1 and ne2=2;
+  select count(*) into :c18tot from s18
+    where pt='_TOTAL_' and _strata_='_TOTAL_' and ns0=5 and ne0=7;
+  select sum(ns0) into :c18sum from s18
+    where pt='_TOTAL_' and _strata_type_=2;
+  select sum(ne0) into :c18ev from s18
+    where pt='_TOTAL_' and _strata_type_=2;
+  select sum(ns0) into :c18p1sum from s18
+    where pt='PT1' and _strata_type_=2;
+  select sum(ne0) into :c18p1ev from s18
+    where pt='PT1' and _strata_type_=2;
+quit;
+%qc_check_eq(actual=&c18p1e., expect=1, desc=C18 PT1 EARLY counts events of multi strata subject);
+%qc_check_eq(actual=&c18p1l., expect=1, desc=C18 PT1 LATE excludes multi strata subject);
+%qc_check_eq(actual=&c18te., expect=1, desc=C18 grand total EARLY);
+%qc_check_eq(actual=&c18tl., expect=1, desc=C18 grand total LATE);
+%qc_check_eq(actual=&c18tot., expect=1, desc=C18 grand total row unchanged);
+%qc_check_eq(actual=&c18sum., expect=5, desc=C18 subject counted once across strata levels);
+%qc_check_eq(actual=&c18ev., expect=7, desc=C18 events preserved across strata levels);
+%qc_check_eq(actual=&c18p1sum., expect=3, desc=C18 PT1 subject counted once across strata);
+%qc_check_eq(actual=&c18p1ev., expect=4, desc=C18 PT1 events preserved across strata);
+
+/*----------------------------------------------------------------------------
+ * CASE 19 : STRATA_NS_STAT=LAST (explicit and default) - a subject with
+ *           occurrences in several strata levels is counted in the last
+ *           strata level only; omitting the option must equal LAST
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=19 STRATA_NS_STAT LAST and default);
+%stat_countocc(data=ae_str, denom=dm_str, out=s19a, class=trt, code=pt,
+               strata=stratum, strata_ns_stat=LAST);
+%stat_countocc(data=ae_str, denom=dm_str, out=s19b, class=trt, code=pt,
+               strata=stratum);
+%qc_expect_nobs(ds=s19a, expect=9, desc=C19 LAST row count);
+%qc_expect_nobs(ds=s19b, expect=9, desc=C19 default row count);
+proc sql noprint;
+  select count(*) into :c19p1e from s19a
+    where pt='PT1' and _strata_='EARLY' and ns0=1 and ns1=1 and ns2=0
+      and ne0=1 and ne1=1 and ne2=0;
+  select count(*) into :c19p1l from s19a
+    where pt='PT1' and _strata_='LATE' and ns0=2 and ns1=1 and ns2=1
+      and ne0=3 and ne1=2 and ne2=1;
+  select count(*) into :c19te from s19a
+    where pt='_TOTAL_' and _strata_='EARLY' and ns0=1 and ns1=1 and ns2=0
+      and ne0=1 and ne1=1 and ne2=0;
+  select count(*) into :c19tl from s19a
+    where pt='_TOTAL_' and _strata_='LATE' and ns0=4 and ns1=2 and ns2=2
+      and ne0=6 and ne1=4 and ne2=2;
+  select sum(ns0) into :c19sum from s19a
+    where pt='_TOTAL_' and _strata_type_=2;
+  select sum(ne0) into :c19ev from s19a
+    where pt='_TOTAL_' and _strata_type_=2;
+quit;
+proc compare base=s19a compare=s19b out=s19cmp outnoequal noprint;
+run;
+%qc_check_eq(actual=&c19p1e., expect=1, desc=C19 PT1 EARLY row);
+%qc_check_eq(actual=&c19p1l., expect=1, desc=C19 PT1 LATE row);
+%qc_check_eq(actual=&c19te., expect=1, desc=C19 grand total EARLY row);
+%qc_check_eq(actual=&c19tl., expect=1, desc=C19 grand total LATE row);
+%qc_check_eq(actual=&c19sum., expect=5, desc=C19 subject counted once across strata levels);
+%qc_check_eq(actual=&c19ev., expect=7, desc=C19 events preserved across strata levels);
+%qc_expect_nobs(ds=s19cmp, expect=0, desc=C19 default STRATA_NS_STAT equals LAST);
+
+/*----------------------------------------------------------------------------
+ * CASE 20 : STRATA variable with a custom format - all format-defined
+ *           levels appear (even if absent from the data), formatted values
+ *           are used, and level order follows the format
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=20 strata variable with custom format keeps all format levels);
+proc format;
+  value qcstfmt 1='LOW' 2='MID' 3='HIGH';
+run;
+data ae_sfmt;
+  length usubjid $10 trt $3 pt $10;
+  input usubjid $ trt $ pt $ stn;
+  format stn qcstfmt.;
+  datalines;
+S1 A PT1 1
+S2 A PT2 2
+S3 B PT1 1
+S4 B PT2 2
+;
+run;
+data dm_sfmt;
+  length usubjid $10 trt $3;
+  input usubjid $ trt $;
+  datalines;
+S1 A
+S2 A
+S3 A
+S4 B
+S5 B
+;
+run;
+%stat_countocc(data=ae_sfmt, denom=dm_sfmt, out=s20, class=trt, code=pt,
+               strata=stn, strata_ns_stat=EACH);
+%qc_expect_nobs(ds=s20, expect=12, desc=C20 unused format level adds zero row);
+proc sql noprint;
+  select count(*) into :c20low from s20
+    where pt='_TOTAL_' and _strata_='LOW' and ns0=2 and ns1=1 and ns2=1
+      and ne0=2 and nsp1='1(33.3)' and nsp2='1(50.0)';
+  select count(*) into :c20mid from s20
+    where pt='_TOTAL_' and _strata_='MID' and ns0=2 and ns1=1 and ns2=1;
+  select count(*) into :c20high from s20
+    where pt='_TOTAL_' and _strata_='HIGH' and ns0=0 and ne0=0 and nsp0='0(0.0)';
+  select count(*) into :c20raw from s20
+    where _strata_ in ('1','2');
+  select count(*) into :c20pt1h from s20
+    where pt='PT1' and _strata_='HIGH' and ns0=0;
+quit;
+data _null_;
+  length _s $200;
+  do until(_e);
+    set s20 end=_e;
+    _s=catx(' ', _s, cats(pt, '/', strip(_strata_)));
+  end;
+  call symputx('c20seq', _s);
+run;
+%let c20exp=_TOTAL_/_TOTAL_ _TOTAL_/LOW _TOTAL_/MID _TOTAL_/HIGH PT1/_TOTAL_ PT1/LOW PT1/MID PT1/HIGH PT2/_TOTAL_ PT2/LOW PT2/MID PT2/HIGH;
+%qc_check_eq(actual=&c20low., expect=1, desc=C20 LOW level counts);
+%qc_check_eq(actual=&c20mid., expect=1, desc=C20 MID level counts);
+%qc_check_eq(actual=&c20high., expect=1, desc=C20 HIGH level is zero);
+%qc_check_eq(actual=&c20raw., expect=0, desc=C20 formatted values used instead of raw codes);
+%qc_check_eq(actual=&c20pt1h., expect=1, desc=C20 zero row present for every code);
+%qc_check_eq(actual=&c20seq., expect=&c20exp., desc=C20 strata levels follow format order);
+
+/*----------------------------------------------------------------------------
+ * CASE 21 : multi-variable CODE= hierarchy crossed with STRATA= and custom
+ *           TOTCODELAB= (the strata total row uses the same total label)
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=21 multi code hierarchy crossed with strata and custom total label);
+data ae_mc;
+  length usubjid $10 trt $3 soc $10 pt $10 stratum $10;
+  input usubjid $ trt $ soc $ pt $ stratum $;
+  datalines;
+S1 A SOC1 PT1 EARLY
+S1 A SOC1 PT2 LATE
+S2 A SOC1 PT1 EARLY
+S3 B SOC2 PT3 LATE
+S4 B SOC2 PT3 EARLY
+S5 B SOC2 PT3 EARLY
+;
+run;
+data dm_mc;
+  length usubjid $10 trt $3;
+  input usubjid $ trt $;
+  datalines;
+S1 A
+S2 A
+S3 A
+S4 B
+S5 B
+S6 B
+;
+run;
+%stat_countocc(data=ae_mc, denom=dm_mc, out=s21, class=trt, code=soc pt,
+               strata=stratum, strata_ns_stat=EACH, totcodelab=TOTAL);
+%qc_expect_nobs(ds=s21, expect=18, desc=C21 six code rows times three strata rows);
+proc sql noprint;
+  select count(*) into :c21g from s21
+    where soc='TOTAL' and pt='TOTAL' and _strata_='TOTAL' and _strata_type_=1
+      and ns0=5 and ns1=2 and ns2=3 and ne0=6 and ne1=3 and ne2=3
+      and nsp0='5(83.3)' and nsp1='2(66.7)' and nsp2='3(100.0)';
+  select count(*) into :c21s1 from s21
+    where soc='SOC1' and pt='PT1' and _strata_='TOTAL'
+      and ns0=2 and ns1=2 and ns2=0 and ne0=2 and ne1=2;
+  select count(*) into :c21s1l from s21
+    where soc='SOC1' and pt='PT1' and _strata_='LATE' and ns0=0 and ne0=0;
+  select count(*) into :c21s2e from s21
+    where soc='SOC2' and pt='PT3' and _strata_='EARLY'
+      and ns0=2 and ns2=2 and ne0=2 and ne2=2;
+  select count(*) into :c21s2t from s21
+    where soc='SOC2' and pt='TOTAL' and _strata_='TOTAL' and _strata_type_=1
+      and ns0=3 and ns1=0 and ns2=3 and ne0=3;
+quit;
+data _null_;
+  length _s $600;
+  do until(_e);
+    set s21 end=_e;
+    _s=catx(' ', _s, cats(soc, '/', pt, '/', strip(_strata_)));
+  end;
+  call symputx('c21seq', _s);
+run;
+%let c21exp=TOTAL/TOTAL/TOTAL TOTAL/TOTAL/EARLY TOTAL/TOTAL/LATE SOC2/TOTAL/TOTAL SOC2/TOTAL/EARLY SOC2/TOTAL/LATE SOC2/PT3/TOTAL SOC2/PT3/EARLY SOC2/PT3/LATE SOC1/TOTAL/TOTAL SOC1/TOTAL/EARLY SOC1/TOTAL/LATE SOC1/PT1/TOTAL SOC1/PT1/EARLY SOC1/PT1/LATE SOC1/PT2/TOTAL SOC1/PT2/EARLY SOC1/PT2/LATE;
+%qc_check_eq(actual=&c21g., expect=1, desc=C21 grand total row counts);
+%qc_check_eq(actual=&c21s1., expect=1, desc=C21 SOC1 PT1 total row);
+%qc_check_eq(actual=&c21s1l., expect=1, desc=C21 SOC1 PT1 LATE zero row);
+%qc_check_eq(actual=&c21s2e., expect=1, desc=C21 SOC2 PT3 EARLY row);
+%qc_check_eq(actual=&c21s2t., expect=1, desc=C21 SOC2 total row);
+%qc_check_eq(actual=&c21seq., expect=&c21exp., desc=C21 code hierarchy and strata order);
+
+/*----------------------------------------------------------------------------
+ * CASE 22 : hypothesis test with STRATA= - statistics are computed for each
+ *           code combination within each strata level and for the strata total
+ *--------------------------------------------------------------------------*/
+%qc_case(desc=22 hypothesis test computed within each strata row);
+data ae_ch;
+  length usubjid $10 trt $3 pt $10 stratum $10;
+  input usubjid $ trt $ pt $ stratum $;
+  datalines;
+S1 A PT1 EARLY
+S2 A PT1 EARLY
+S3 A PT2 EARLY
+S4 B PT1 EARLY
+S5 B PT2 EARLY
+S6 B PT2 EARLY
+S7 A PT1 LATE
+S8 A PT2 LATE
+S9 B PT1 LATE
+S10 B PT1 LATE
+S11 B PT2 LATE
+;
+run;
+data dm_ch;
+  length usubjid $10 trt $3;
+  input usubjid $ trt $;
+  datalines;
+S1 A
+S2 A
+S3 A
+S7 A
+S8 A
+S4 B
+S5 B
+S6 B
+S9 B
+S10 B
+S11 B
+;
+run;
+%stat_countocc(data=ae_ch, denom=dm_ch, out=s22, class=trt, code=pt,
+               strata=stratum, test=CHISQ);
+%qc_expect_nobs(ds=s22, expect=9, desc=C22 strata crossed test output rows);
+%qc_expect_var(ds=s22, var=_testv_, type=N, desc=C22 test statistic exists);
+%qc_expect_var(ds=s22, var=_testp_, type=N, desc=C22 test p value exists);
+%qc_expect_var(ds=s22, var=_testm_, type=C, desc=C22 test method exists);
+proc sql noprint;
+  select count(*) into :c22m from s22 where _testm_='Chisq';
+  select count(*) into :c22p1e from s22
+    where pt='PT1' and _strata_='EARLY'
+      and strip(put(_testv_,8.4))='0.7486' and strip(put(_testp_,8.4))='0.3869';
+  select count(*) into :c22p1l from s22
+    where pt='PT1' and _strata_='LATE'
+      and strip(put(_testv_,8.4))='0.2444' and strip(put(_testp_,8.4))='0.6210';
+  select count(*) into :c22p1t from s22
+    where pt='PT1' and _strata_='_TOTAL_'
+      and strip(put(_testv_,8.4))='0.1100' and strip(put(_testp_,8.4))='0.7401';
+  select count(*) into :c22gt from s22
+    where pt='_TOTAL_' and _strata_='_TOTAL_' and _testm_='Chisq'
+      and missing(_testv_) and missing(_testp_);
+quit;
+%qc_check_eq(actual=&c22m., expect=9, desc=C22 chi-square method on every row);
+%qc_check_eq(actual=&c22p1e., expect=1, desc=C22 PT1 EARLY chi-square values);
+%qc_check_eq(actual=&c22p1l., expect=1, desc=C22 PT1 LATE chi-square values);
+%qc_check_eq(actual=&c22p1t., expect=1, desc=C22 PT1 total chi-square values);
+%qc_check_eq(actual=&c22gt., expect=1, desc=C22 grand total chi-square not estimable);
 
 %qc_end;

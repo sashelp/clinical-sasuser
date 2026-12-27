@@ -10,6 +10,13 @@
 *Param(Req) : (PCTFMT=8.1)          Format for displaying percentages
 *Param(Opt) : (UNCODE=UNCODED)      Text to impute missing value of CODE= variables 
 *Param(Opt) : (TOTCODELAB=_TOTAL_)  Text to display on cumulative row of CODE= variables 
+*Param(Opt) : (STRATA=)             Optional stratification variable, summary is produced for
+                                    each combination of CODE= and STRATA=
+*Param(Opt) : (STRATA_NS_STAT=LAST) How to count subjects across strata levels within each
+                                    CODE= and CLASS= combination, following values are valid:
+              EACH    : Count subjects in each strata level
+              FIRST   : Count subjects in the first strata level
+              LAST    : Count subjects in the last strata level
 *Param(Opt) : (TEST=NONE)           Hypothesis test to test difference between subgroups,
                                     following values are vaild:
               NONE    : Not request tests
@@ -30,6 +37,10 @@
               specify sort by which subgroup by SORTCLASSNUM= option
 *Detail     : In all levels of one code, the total level always sorted as first level, the 
               uncoded level always sorted as last level
+*Detail     : When STRATA= is specified, the summary is crossed with all strata levels and a
+              total row with STRATA=&totcodelab is produced for each code combination. If the
+              strata variable has a custom format, all levels defined by the format are used,
+              otherwise all levels in the input dataset are used
 *Note       : Only one class variable is supported in CLASS= option
 *Note       : Multiple variables can be specified in CODE= option with space as delimiter,
               like: AEBODSYS AEDECOD or ATC1 ATC2 ATC3
@@ -40,11 +51,13 @@
 *History    : 2026-10-29, Luo Hao, Add PCTFMT= option to control the format of percentage output
 *History    : 2026-11-09, Luo Hao, Add DEBUG= option to save intermediate datasets for debug
 *History    : 2026-12-17, Luo Hao, Fix issue: Add local macro variable declaration: i
+*History    : 2026-12-27, Luo Hao, Add STRATA= and STRATA_NS_STAT= options
 */
 
 %macro stat_countocc(data=,out=_data_,denom=&data,code=,class=,subject=USUBJID,uncode=UNCODED,totcodelab=_TOTAL_,
-  test=NONE,sortclassnum=0,pctfmt=8.1,debug=0)/minoperator;
-%local errtext ncode code_sortvar classnlevel _denos_ i;
+  test=NONE,sortclassnum=0,pctfmt=8.1,debug=0,strata=,strata_ns_stat=LAST)/minoperator;
+%local errtext ncode code_comma code_sortvar classnlevel _denos_ i byvar lastbyvar ngrp countdata
+  strata_drop strata_sort strata_tot_cond strata_agg _fmt_ _custfmt_;
 /*1. Exception capture and handling*/
 %if %quote(&data.)= %then %let errtext=ERROR: Parameter DATA= not specified.;
 %else %if %sysfunc(exist(%qscan(&data.,1,())))=0 %then %let errtext=ERROR: Dataset %quote(&data.) not exist.;
@@ -65,6 +78,10 @@
 %else %if (&debug. in 0 1)=0 %then %let errtext=ERROR: Invalid value of DEBUG=, expecting one of the following: 0, 1.;
 %else %if %ds_attr(data=&data.,attr=nlobsf)=0 %then %let errtext=ERROR: Dataset %quote(&data.) has 0 observations.;
 %else %if %ds_attr(data=&denom.,attr=nlobsf)=0 %then %let errtext=ERROR: Dataset %quote(&denom.) has 0 observations.;
+%else %if &strata.^= %then %do;
+  %if %var_exist(data=&data.,var=&strata.)=0 %then %let errtext=ERROR: Variable %quote(&strata.) not exist in dataset specified by DATA=.;
+  %else %if (%qupcase(&strata_ns_stat.) in EACH FIRST LAST)=0 %then %let errtext=ERROR: Invalid value of STRATA_NS_STAT=, expecting one of: EACH, FIRST, LAST.;
+%end;
 
 %exception:
 %if %bquote(&errtext.)^= %then %do;
@@ -74,26 +91,90 @@
 
 %let code=%cmpres(&code.);
 %let ncode=%sysfunc(countw(&code.));
+%let code_comma=%sysfunc(tranwrd(&code.,%str( ),%str(,)));
 %let code_sortvar=%sysfunc(prxchange(s/(\w+)/_$1_type_ $1/,-1,&code.));
+%let strata_ns_stat=%upcase(&strata_ns_stat.);
+%let strata_agg=%sysfunc(ifc(&strata_ns_stat.=FIRST,min,max));
+%let byvar=&code_sortvar.;
+%let ngrp=%eval(2*&ncode.+1);
+%let countdata=stat_countocc_data;
+%let strata_drop=;
+%let strata_sort=;
+%let strata_tot_cond=;
+%if &strata.^= %then %do;
+  %let byvar=&byvar. _strata_type_ _strata_ord_;
+  %let ngrp=%eval(&ngrp.+3);
+  %let strata_drop=(drop=_strata_ord_);
+  %let strata_sort=_strata_type_ _strata_ord_;
+  %let strata_tot_cond=and _strata_type_=1;
+%end;
+%let lastbyvar=%scan(&byvar.,-1);
 
-/*2. Core processing*/
+/*2. Prepare strata levels*/
+%if &strata.^= %then %do;
+  proc contents data=&data. memtype=data out=stat_countocc_meta(where=(upcase(name)=upcase("&strata."))) noprint;
+  run;
+
+  proc sql noprint;
+    select '1' into :_custfmt_ from stat_countocc_meta where format in (select fmtname from dictionary.formats where source='C');
+  quit;
+
+  proc summary data=&data. %if &_custfmt_.=1 %then completetypes;;
+    class &strata. /%if &_custfmt_.=1 %then preloadfmt;;
+    output out=stat_countocc_strata_lvl;
+  run;
+
+  data stat_countocc_strata_lvl(keep=_strata_ _strata_type_ _strata_ord_ index=(_strata_));
+    set stat_countocc_strata_lvl;
+    if _type_=1 then _strata_=vvalue(&strata.);
+    else _strata_="&totcodelab";
+    _strata_type_=_type_+1;
+    _strata_ord_=_n_-1;
+  run;
+%end;
+
+/*3. Core processing*/
 data stat_countocc_data;
   set &data.;
   %do i=1 %to &ncode.;
     if %scan(&code.,&i.)='' then %scan(&code.,&i.)="&uncode";
-    if _n_=1 then do;
-      if lengthn("&uncode")>vlength(%scan(&code.,&i.)) then putlog "WARNING: Parameter UNCODE= greater than %upcase(%scan(&code.,&i.)), truncation will occur and cause unstable results.";
-    end;
+    if _n_=1 and lengthn("&uncode")>vlength(%scan(&code.,&i.)) then putlog "WARNING: Parameter UNCODE= greater than %upcase(%scan(&code.,&i.)), truncation will occur and cause unstable results.";
   %end;
-  output;
-  %do i=1 %to &ncode.;
-    %scan(&code.,-&i.)="&totcodelab";
-    if _n_=1 then do;
-      if lengthn("&totcodelab")>vlength(%scan(&code.,-&i.)) then putlog "WARNING: Parameter TOTCODELAB= greater than %upcase(%scan(&code.,-&i.)), truncation will occur and cause unstable results.";
-    end;
-    output;
+  %do i=0 %to &ncode.;
+    %if &i.>0 %then %do;
+      %scan(&code.,-&i.)="&totcodelab";
+      if _n_=1 and lengthn("&totcodelab")>vlength(%scan(&code.,-&i.)) then putlog "WARNING: Parameter TOTCODELAB= greater than %upcase(%scan(&code.,-&i.)), truncation will occur and cause unstable results.";
+    %end;
+    %if &strata.^= %then %do;
+      _strata_=vvalue(&strata.);
+      set stat_countocc_strata_lvl key=_strata_ / unique;
+      output;
+      _strata_="&totcodelab";
+      _strata_type_=1;
+      _strata_ord_=0;
+      output;
+    %end;
+    %else output;;
   %end;
 run;
+
+%if &strata.^= and &strata_ns_stat. in FIRST LAST %then %do;
+  proc sql;
+    create table stat_countocc_count as
+    select %do i=1 %to &ncode.; c.%scan(&code.,&i.), %end; c.&class., c.&subject.,
+      case when c._strata_ord_=0 then 0
+      else coalesce(a._strata_ord_,c._strata_ord_) end as _strata_ord_
+    from stat_countocc_data as c
+    left join (
+      select &code_comma., &class., &subject., &strata_agg.(_strata_ord_) as _strata_ord_
+      from stat_countocc_data
+      where _strata_ord_>0
+      group by &code_comma., &class., &subject.
+    ) as a
+      on %sysfunc(prxchange(%quote(s/(\w+)/c.$1=a.$1 and/),-1,&code.)) c.&class.=a.&class. and c.&subject.=a.&subject.;
+  quit;
+  %let countdata=stat_countocc_count;
+%end;
 
 proc sql noprint;
   create table stat_countocc_freq as select
@@ -101,12 +182,17 @@ proc sql noprint;
       %let this_code=%scan(&code.,&i.);
       ifn(a.&this_code.="&totcodelab",1,ifn(a.&this_code.^="&uncode",2,3)) as _&this_code._type_, a.&this_code., 
     %end;
+    %if &strata.^= %then %str(s._strata_, s._strata_type_, s._strata_ord_,);
     b.&class.,
     count(distinct c.&subject.) as _n_subject_, count(c.&subject.) as _n_event_
-  from (select distinct %sysfunc(tranwrd(&code.,%str( ),%str(,))) from stat_countocc_data) as a
+  from (select distinct &code_comma. from &countdata.) as a
   cross join (select distinct &class. from &denom. where missing(&class.)=0) as b
-  left join stat_countocc_data as c on %sysfunc(prxchange(%quote(s/(\w+)/a.$1=c.$1 and/),-1,&code.)) b.&class.=c.&class.
-  group by 1 %do i=2 %to %eval(2*&ncode.+1); ,&i. %end;
+  %if &strata.^= %then %str(cross join stat_countocc_strata_lvl as s);
+  left join &countdata. as c on %sysfunc(prxchange(%quote(s/(\w+)/a.$1=c.$1 and/),-1,&code.))
+    %if &strata.^= %then %str(s._strata_ord_=c._strata_ord_ and);
+    b.&class.=c.&class.
+  group by 1 %do i=2 %to &ngrp.; ,&i %end;
+  order by %sysfunc(tranwrd(&byvar.,%str( ),%str(,))), &class.;
   ;
 
   select &class., count(distinct &subject.) into :class1-, :_denos_ separated by ','
@@ -117,9 +203,9 @@ quit;
 %if %upcase(&test.)^=NONE and &classnlevel.>1 %then %do;
   %let test=%upcase(&test.);
   data stat_countocc_test_prepare;
-    do _n_=1 by 1 until(last.%scan(&code.,-1));
+    do _n_=1 by 1 until(last.&lastbyvar.);
       set stat_countocc_freq;
-      by &code_sortvar.;
+      by &byvar.;
       _status_=1;
       output;
       array _deno_[&classnlevel.]_temporary_(&_denos_.);
@@ -130,14 +216,14 @@ quit;
   run;
 
   proc freq data=stat_countocc_test_prepare noprint;
-    by &code_sortvar.;
+    by &byvar.;
     tables _status_*&class./chisq(warn=output) fisher nowarn;
     weight _n_subject_/zeros;
     output out=stat_countocc_chisq chisq fisher;
   run;
 
-  data stat_countocc_test(keep=&code_sortvar. _testv_ _testp_ _testm_);
-    if 0 then set stat_countocc_freq(keep=&code_sortvar.);
+  data stat_countocc_test(keep=&byvar. _testv_ _testp_ _testm_);
+    if 0 then set stat_countocc_freq(keep=&byvar.);
     set stat_countocc_chisq;
     if "&test."='FISHER' or ("&test."='AUTO' and warn_pchi=1) then do;
       _testv_=.N;
@@ -155,9 +241,9 @@ quit;
 %else %if %upcase(&test.)^=NONE %then %put WARNING: No statistics are computed because %quote(&class.) has fewer than 2 nonmissing levels.;
 
 data stat_countocc_result(drop=_n_subject_ _n_event_ &class.);
-  do _n_=1 by 1 until(last.%scan(&code.,-1));
+  do _n_=1 by 1 until(last.&lastbyvar.);
     set stat_countocc_freq;
-    by &code_sortvar.;
+    by &byvar.;
 
     array _ns_[0:&classnlevel.] ns0-ns&classnlevel.;
     array _ne_[0:&classnlevel.] ne0-ne&classnlevel.;
@@ -171,9 +257,9 @@ data stat_countocc_result(drop=_n_subject_ _n_event_ &class.);
   end;
 
   %if %upcase(&test.)^=NONE and &classnlevel.>1 %then %do;
-    do until(last.%scan(&code.,-1));
+    do until(last.&lastbyvar.);
       set stat_countocc_test;
-      by &code_sortvar.;
+      by &byvar.;
     end;
   %end;
 
@@ -184,25 +270,31 @@ data stat_countocc_result(drop=_n_subject_ _n_event_ &class.);
 
   %do i=1 %to %eval(&ncode.-1);
     retain _%scan(&code.,&i.)_ns_;
-    if %scan(&code.,%eval(&i.+1))="&totcodelab" then _%scan(&code.,&i.)_ns_=_ns_[&sortclassnum.];
+    if %scan(&code.,%eval(&i.+1))="&totcodelab" &strata_tot_cond. then _%scan(&code.,&i.)_ns_=_ns_[&sortclassnum.];
   %end;
-  _%scan(&code.,-1)_ns_=_ns_[&sortclassnum.];
+  %if &strata.^= %then %do;
+    retain _%scan(&code.,-1)_ns_;
+    if _strata_type_=1 then _%scan(&code.,-1)_ns_=_ns_[&sortclassnum.];
+  %end;
+  %else %do;
+    _%scan(&code.,-1)_ns_=_ns_[&sortclassnum.];
+  %end;
   label %do i=1 %to &classnlevel.;
     ns&i.="Number of Subjects of %superq(class&i)" ne&i.="Number of Events of %superq(class&i)"
     np&i.="Percent of Subjects of %superq(class&i)" nsp&i.="Number and Percent of Subjects of %superq(class&i)"
   %end;
   ns0="Number of Subjects" ne0="Number of Events" np0="Percent of Subjects" nsp0="Number and Percent of Subjects";
-run; 
+run;
 
-
-proc sort out=&out.;
+proc sort data=stat_countocc_result out=&out.&strata_drop.;
   by %do i=1 %to &ncode.;
        %let this_code=%scan(&code.,&i.);
        _&this_code._type_ descending _&this_code._ns_ &this_code.
-     %end;;
+     %end;
+     &strata_sort.;
 run;
 
-/*3. Cleanup and exit*/
+/*4. Cleanup and exit*/
 %if &debug.=0 %then %do;
   proc datasets nolist memtype=data;
     delete stat_countocc:;
